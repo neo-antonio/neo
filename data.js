@@ -1,0 +1,1162 @@
+/* =========================================================
+   SITE CONTENT
+   Images load from the assets folder next to index.html,
+   e.g. "assets/project/eatshimo.jpg". Keep the same file names.
+   ========================================================= */
+window.SITE_DATA = {
+  "site": {
+    "name": "Neo Antonio",
+    "role": "Digital Marketing Specialist",
+    "kicker": "Digital Marketing Solutions",
+    "headline": "Neo Antonio",
+    "intro": "I help grow and sustain your brand with user acquisition, customer lifecycle management, and performance marketing powered by martech and automations.",
+    "heroImage": "assets/onigiri_office.jpeg",
+    "logo": "assets/icons/onigiri-logo.png",
+    "email": "neoantonio.work@gmail.com",
+    "links": [
+      {
+        "label": "LinkedIn",
+        "icon": "linkedin",
+        "url": "https://www.linkedin.com/in/neoantonio/"
+      },
+      {
+        "label": "GitHub",
+        "icon": "github",
+        "url": "https://github.com/neo-antonio"
+      },
+      {
+        "label": "Blog",
+        "icon": "blog",
+        "url": "https://neushimo.com"
+      }
+    ],
+    "cvUrl": "",
+    "resumeUrl": ""
+  },
+  "services": [
+    {
+      "id": "paid-media",
+      "title": "Paid Advertising",
+      "cover": "",
+      "description": "End-to-end paid acquisition across Google, Meta and TikTok: account setup, conversion tracking, campaign structure, creative testing, budgeting and scaling. Built a Google Ads account from scratch with GTM tracking for Rapide.ph, ran 100+ Meta ads a month across four brands at Blue Aurora Solutions, and drove first-time purchasers for Pick.A.Roo at Agile Digital Ventures.",
+      "screenshots": [],
+      "achievements": [
+        {
+          "value": "11.2x",
+          "icon": "",
+          "label": "ROAS on B2C Google Ads*"
+        },
+        {
+          "value": "₱220",
+          "icon": "",
+          "label": "CAC across Meta, TikTok & Google"
+        },
+        {
+          "value": "100+",
+          "icon": "",
+          "label": "ads published monthly"
+        }
+      ],
+      "tools": [
+        "Google Ads",
+        "Meta Ads",
+        "TikTok Ads",
+        "Google Tag Manager",
+        "AppsFlyer"
+      ],
+      "skills": [
+        "Media Buying",
+        "User Acquisition",
+        "Conversion Tracking"
+      ],
+      "experience": [
+        "Rapide.ph",
+        "Blue Aurora Solutions Inc.",
+        "Agile Digital Ventures Inc."
+      ],
+      "projects": [],
+      "certificates": [],
+      "disclaimer": "*lower",
+      "icon": "megaphone",
+      "tint": "rose",
+      "lead": "Acquire customers profitably.",
+      "text": "Search, social and app campaigns built from scratch, tracked properly and scaled on ROAS."
+    },
+    {
+      "id": "analytics",
+      "title": "Analytics & Report",
+      "cover": "",
+      "description": "Tracking setup, funnel analysis and reporting that teams can act on. Analyzing conversion drop-offs in GA4, product behavior and heatmaps in Amplitude, and building dashboards in Looker Studio, PowerBI and AppScript web apps.",
+      "screenshots": [
+        {
+          "src": "assets/Court-Vision-Thumbnails-5-.png",
+          "title": "",
+          "caption": "",
+          "disclaimer": "",
+          "projects": [],
+          "brands": []
+        }
+      ],
+      "achievements": [],
+      "tools": [
+        "GA4",
+        "Amplitude",
+        "Google Tag Manager",
+        "Looker Studio",
+        "PowerBI",
+        "AppScript"
+      ],
+      "skills": [
+        "Funnel Analysis",
+        "Dashboards",
+        "Forecasting"
+      ],
+      "experience": [
+        "Rapide.ph",
+        "Blue Aurora Solutions Inc.",
+        "Agile Digital Ventures Inc."
+      ],
+      "projects": [],
+      "certificates": [],
+      "disclaimer": "",
+      "icon": "chart",
+      "tint": "blue",
+      "lead": "Know what is working.",
+      "text": "Tracking, funnel analysis and dashboards your team can act on, without manual pulls."
+    },
+    {
+      "id": "offline-b2b",
+      "title": "Offline Ads & B2B Partnerships",
+      "cover": "",
+      "description": "Revenue from brand partnerships: offline sampling projects, in-app ad space sold through Osmos, KOL and influencer contracts, and the research and pitch decks behind them.",
+      "screenshots": [],
+      "achievements": [
+        {
+          "value": "₱1.5M",
+          "icon": "",
+          "label": "in projects and contracts led"
+        }
+      ],
+      "tools": [
+        "Osmos",
+        "Canva"
+      ],
+      "skills": [
+        "Sampling",
+        "Ad Sales",
+        "Influencer Contracts",
+        "Pitch Decks"
+      ],
+      "experience": [
+        "Agile Digital Ventures Inc.",
+        "Blue Aurora Solutions Inc."
+      ],
+      "projects": [],
+      "certificates": [],
+      "disclaimer": "",
+      "icon": "handshake",
+      "tint": "peach",
+      "lead": "Grow beyond digital.",
+      "text": "Sampling programs, in-app ad sales and KOL partnerships that bring in revenue."
+    },
+    {
+      "id": "lifecycle",
+      "title": "Customer Lifecycle",
+      "cover": "",
+      "description": "Retention through email, push notifications, SMS and voucher flows, triggered by user behavior and tracked in Klaviyo and MoEngage.",
+      "screenshots": [],
+      "achievements": [],
+      "tools": [
+        "Klaviyo",
+        "MoEngage"
+      ],
+      "skills": [
+        "Email Marketing",
+        "Push & SMS",
+        "Voucher Flows"
+      ],
+      "experience": [
+        "Agile Digital Ventures Inc."
+      ],
+      "projects": [],
+      "certificates": [],
+      "disclaimer": "",
+      "icon": "loop",
+      "tint": "mint",
+      "lead": "Keep customers coming back.",
+      "text": "Email, push, SMS and voucher flows triggered by real customer behavior."
+    },
+    {
+      "id": "creatives",
+      "title": "Creatives & Design",
+      "cover": "",
+      "description": "Ad creatives, social posts and short-form vertical videos, plus AI-generated images and video for fast creative testing. Published 300+ posts and stories a month as interim social media manager, and designed the brands for Churro Crema and Court Vision.",
+      "screenshots": [],
+      "achievements": [
+        {
+          "value": "300+",
+          "icon": "",
+          "label": "posts and stories monthly"
+        },
+        {
+          "value": "100+",
+          "icon": "",
+          "label": "ads ideated and published monthly"
+        }
+      ],
+      "tools": [
+        "Canva",
+        "Higgsfield",
+        "NanoBana",
+        "GPT Flare",
+        "Veo",
+        "Seedance"
+      ],
+      "skills": [
+        "Graphic Design",
+        "Short Form Video",
+        "AI Media Generation"
+      ],
+      "experience": [
+        "Blue Aurora Solutions Inc.",
+        "Churro Crema",
+        "Court Vision"
+      ],
+      "projects": [],
+      "certificates": [],
+      "disclaimer": "",
+      "icon": "pen",
+      "tint": "lilac",
+      "lead": "Creative that performs.",
+      "text": "Ad creatives, social posts, short-form video and AI-generated media for fast testing."
+    },
+    {
+      "id": "copy-seo",
+      "title": "Copywriting & SEO",
+      "cover": "",
+      "description": "Writing, publishing and optimizing content for search and AI answer engines. Founded and runs neushimo.com on WordPress, monitored in Google Search Console.",
+      "screenshots": [],
+      "achievements": [
+        {
+          "value": "~500",
+          "icon": "assets/Neo-s-Ad-Edits-1-.png",
+          "label": "weekly active visitors"
+        }
+      ],
+      "tools": [
+        "WordPress",
+        "Google Search Console"
+      ],
+      "skills": [
+        "Copywriting",
+        "SEO",
+        "AEO"
+      ],
+      "experience": [
+        "Neushimo"
+      ],
+      "projects": [],
+      "certificates": [],
+      "disclaimer": "",
+      "icon": "text",
+      "tint": "sage",
+      "lead": "Get found.",
+      "text": "Content written and optimized for search and AI answer engines."
+    }
+  ],
+  "projects": [
+    {
+      "id": "eatshimo",
+      "title": "Eatshimo",
+      "cover": "assets/project/eatshimo.jpg",
+      "summary": "A food and nutrition tracker for logging meals, macros and daily intake, with an AI food lookup.",
+      "status": "stable",
+      "version": "4.2",
+      "buttons": [
+        {
+          "type": "download",
+          "style": "dark",
+          "icon": "android",
+          "label": "Install APK",
+          "url": "assets/project/apk/eatshimo v4.2.apk",
+          "scanUrl": "",
+          "scanLabel": ""
+        },
+        {
+          "type": "link",
+          "style": "soft",
+          "icon": "globe",
+          "label": "Web App",
+          "url": "https://neo-antonio.github.io/eatshimo/index.html",
+          "scanUrl": "",
+          "scanLabel": ""
+        },
+        {
+          "type": "link",
+          "style": "round",
+          "icon": "github",
+          "label": "GitHub",
+          "url": "https://github.com/neo-antonio/eatshimo",
+          "scanUrl": "",
+          "scanLabel": ""
+        }
+      ],
+      "description": "A food and nutrition tracker for logging meals, macros and daily intake, with an AI food lookup and a library of saved foods.",
+      "screenshots": [],
+      "achievements": [],
+      "tools": [],
+      "skills": [
+        "Web Apps"
+      ],
+      "experience": [],
+      "certificates": [],
+      "disclaimer": "",
+      "projects": []
+    },
+    {
+      "id": "shrimgen",
+      "title": "ShrimGen",
+      "cover": "assets/project/shrimgen.jpg",
+      "summary": "Run an offline AI chatbot in your browser with models like Llama, Qwen and Gemma.",
+      "status": "stable",
+      "version": "1.0",
+      "buttons": [
+        {
+          "type": "download",
+          "style": "dark",
+          "icon": "android",
+          "label": "Install APK",
+          "url": "assets/project/apk/shrimgen v1.0.apk"
+        },
+        {
+          "type": "link",
+          "style": "soft",
+          "icon": "globe",
+          "label": "Web App",
+          "url": "https://neo-antonio.github.io/shrimgen/index.html"
+        },
+        {
+          "type": "link",
+          "style": "round",
+          "icon": "github",
+          "label": "GitHub",
+          "url": "https://github.com/neo-antonio/shrimgen"
+        }
+      ],
+      "description": "ShrimGen lets you run an offline AI chatbot right in your browser, using models like Llama, Qwen and Gemma.",
+      "screenshots": [
+        {
+          "src": "https://neushimo.com/wp-content/uploads/2026/09/shrimgen-features-3.png",
+          "title": "",
+          "caption": "",
+          "disclaimer": "",
+          "projects": [],
+          "brands": []
+        },
+        {
+          "src": "https://neushimo.com/wp-content/uploads/2026/09/shrimgen-features-2.png",
+          "title": "",
+          "caption": "",
+          "disclaimer": "",
+          "projects": [],
+          "brands": []
+        },
+        {
+          "src": "https://neushimo.com/wp-content/uploads/2026/09/shrimgen-features-4.png",
+          "title": "",
+          "caption": "",
+          "disclaimer": "",
+          "projects": [],
+          "brands": []
+        },
+        {
+          "src": "https://neushimo.com/wp-content/uploads/2026/09/shrimgen-features-1.png",
+          "title": "",
+          "caption": "",
+          "disclaimer": "",
+          "projects": [],
+          "brands": []
+        },
+        {
+          "src": "https://neushimo.com/wp-content/uploads/2026/09/shrimgen-features-6.png",
+          "title": "",
+          "caption": "",
+          "disclaimer": "",
+          "projects": [],
+          "brands": []
+        }
+      ],
+      "achievements": [],
+      "tools": [
+        "AppScript",
+        "Claude Code"
+      ],
+      "skills": [
+        "Web Apps",
+        "Automation"
+      ],
+      "experience": [],
+      "certificates": [],
+      "disclaimer": "",
+      "projects": []
+    },
+    {
+      "id": "memojap",
+      "title": "MemoJap",
+      "cover": "assets/project/memojap.jpg",
+      "summary": "Learn Japanese with flashcards, grammar lessons, kanji writing and real JLPT questions.",
+      "status": "beta",
+      "version": "0.16",
+      "buttons": [
+        {
+          "type": "link",
+          "style": "dark",
+          "icon": "globe",
+          "label": "Web App",
+          "url": "https://neo-antonio.github.io/memojap/index.html"
+        },
+        {
+          "type": "preview",
+          "style": "soft",
+          "icon": "",
+          "label": "Preview",
+          "url": "https://neo-antonio.github.io/memojap/index.html"
+        },
+        {
+          "type": "link",
+          "style": "round",
+          "icon": "github",
+          "label": "GitHub",
+          "url": "https://github.com/neo-antonio/memojap"
+        }
+      ],
+      "description": "Learn Japanese with flashcards, grammar lessons, kanji writing and real JLPT questions.",
+      "screenshots": [],
+      "achievements": [],
+      "tools": [],
+      "skills": [],
+      "experience": [],
+      "certificates": [],
+      "disclaimer": "",
+      "projects": []
+    }
+  ],
+  "certificates": [
+    {
+      "id": "kn8qxyl",
+      "title": "AI-Powered Performance Ads",
+      "issuer": "Google",
+      "date": "Dec 2025",
+      "logo": {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Google_Favicon_2025.svg/960px-Google_Favicon_2025.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail&_=20251015042304",
+        "zoom": 0.8,
+        "x": 0,
+        "y": -1
+      },
+      "tools": [
+        "Google Ads"
+      ],
+      "verifyUrl": "https://skillshop.credential.net/d2e39fd2-6b7f-4901-a85a-ecc8b3a4115e",
+      "credentialId": "168237459",
+      "pdf": ""
+    },
+    {
+      "id": "5eww0od",
+      "title": "Google Analytics Certification",
+      "issuer": "Google",
+      "date": "Apr 2026",
+      "logo": {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Google_Favicon_2025.svg/960px-Google_Favicon_2025.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail&_=20251015042304",
+        "zoom": 0.8,
+        "x": 0,
+        "y": -1
+      },
+      "tools": [
+        "Google Analytics (GA4)"
+      ],
+      "verifyUrl": "https://skillshop.credential.net/448cf874-bf7b-4e2a-ac63-8f70c9106e75#acc.p7dhna6B",
+      "credentialId": "178970488",
+      "pdf": ""
+    },
+    {
+      "id": "5hc73s7",
+      "title": "Visual Graphic Design NC III",
+      "issuer": "Technical Education and Skills Development Authority (TESDA)",
+      "date": "Mar 2025",
+      "logo": {
+        "src": "https://upload.wikimedia.org/wikipedia/commons/e/ef/TESDA_Seal.svg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+        "zoom": 0.95,
+        "x": 0,
+        "y": 0
+      },
+      "tools": [
+        "Adobe Express",
+        "Adobe Photoshop"
+      ],
+      "verifyUrl": "https://e-tesda.gov.ph/mod/customcert/view.php?id=63481&downloadown=1",
+      "credentialId": "EPIXUE2V4U",
+      "pdf": ""
+    },
+    {
+      "id": "r3pw3sd",
+      "title": "Klaviyo Product Certificate",
+      "issuer": "Klaviyo",
+      "date": "Feb 2026",
+      "logo": {
+        "src": "https://mms.businesswire.com/media/20220323005313/en/1398264/4/Klaviyo_primary_mark_poppy-SQ.jpg",
+        "zoom": 1.25,
+        "x": 0,
+        "y": 0
+      },
+      "tools": [
+        "Klaviyo"
+      ],
+      "verifyUrl": "https://credential.klaviyo.com/10edc0e4-c8ce-4a3c-91cb-08f96a39f299",
+      "credentialId": "174009363",
+      "pdf": "assets/klaviyo-product-certificate.pdf"
+    },
+    {
+      "id": "python-mimo",
+      "title": "Python AI Development",
+      "issuer": "Mimo",
+      "date": "Apr 2025",
+      "logo": {
+        "src": "assets/mimo.webp",
+        "zoom": 1,
+        "x": 0,
+        "y": -2
+      },
+      "tools": [
+        "Python"
+      ],
+      "verifyUrl": "",
+      "credentialId": "",
+      "pdf": "assets/mimo python ai dev certificate.pdf"
+    },
+    {
+      "id": "pdz2g52",
+      "title": "Power BI (Drag, Drop & Visualize)",
+      "issuer": "ZScore Academy",
+      "date": "Apr 2026",
+      "logo": {
+        "src": "assets/zscore-academy.jpg",
+        "zoom": 1.2,
+        "x": 0,
+        "y": 0
+      },
+      "tools": [
+        "PowerBI"
+      ],
+      "verifyUrl": "",
+      "credentialId": "cert_j7c28xms",
+      "pdf": ""
+    }
+  ],
+  "experience": [
+    {
+      "title": "Corporate Experience",
+      "items": [
+        {
+          "company": "Para Xpress Technology Services Inc.",
+          "url": "https://www.xpress.ph/",
+          "location": "Pasig, Philippines",
+          "period": "Nov 2026 - Present",
+          "duration": "2 mos",
+          "current": true,
+          "brands": [
+            {
+              "name": "Xpress Super App",
+              "url": "https://www.xpress.ph/"
+            }
+          ],
+          "roles": [
+            {
+              "title": "Digital Marketing Specialist",
+              "period": "",
+              "summary": "In charge of passenger acquisition and generating demand through paid media, campaigns and customer lifecycle flows. Manages performance marketing in paid ads, including programmatic and DSP channels, and helps ideate social media content."
+            }
+          ],
+          "screenshots": [],
+          "achievements": [],
+          "tools": [],
+          "skills": [],
+          "projects": [],
+          "certificates": []
+        },
+        {
+          "company": "Golden Point Auto Care Inc.",
+          "url": "https://rapide.ph/",
+          "location": "Makati City, Philippines",
+          "period": "Feb 2026 - Present",
+          "duration": "11 mos",
+          "current": true,
+          "brands": [
+            {
+              "name": "Rapide.ph",
+              "url": "https://rapide.ph/"
+            }
+          ],
+          "roles": [
+            {
+              "title": "Google Ads Specialist",
+              "period": "",
+              "summary": "Freelance consultant for B2C Google Ads campaigns, achieving a ₱215 CPA and 11.2x ROAS that generated ₱1.6M gross revenue. Set up the Google Ads account from scratch with GTM conversion tracking, started with Search and scaled with Performance Max, and analyzed funnel performance and conversion drop-offs in GA4."
+            }
+          ],
+          "screenshots": [],
+          "achievements": [],
+          "tools": [],
+          "skills": [],
+          "projects": [],
+          "certificates": []
+        },
+        {
+          "company": "Blue Aurora Solutions Inc.",
+          "url": "",
+          "location": "Makati, Philippines",
+          "period": "Apr 2026 - Nov 2026",
+          "duration": "8 mos",
+          "current": false,
+          "brands": [
+            {
+              "name": "FlowerStore.ph",
+              "url": "https://flowerstore.ph/"
+            },
+            {
+              "name": "Potico.ph",
+              "url": "https://potico.ph/"
+            },
+            {
+              "name": "Potico.sg",
+              "url": "https://potico.sg/"
+            },
+            {
+              "name": "Bull Audio",
+              "url": "https://bullaudio.ph/"
+            }
+          ],
+          "roles": [
+            {
+              "title": "Performance Marketing Associate",
+              "period": "",
+              "summary": "Handled both organic and paid channels. Interim Facebook Social Media Manager for 3 months, publishing 300+ posts and stories monthly. Ideated, requested, edited and published 100+ ads monthly, keeping CPA below $5 and CIR below 20% in Meta Ads. Also involved in TikTok and Google Ads campaigns, KOL and influencer marketing, content shoots and campaign planning."
+            }
+          ],
+          "screenshots": [],
+          "achievements": [],
+          "tools": [],
+          "skills": [],
+          "projects": [],
+          "certificates": []
+        },
+        {
+          "company": "Agile Digital Ventures Inc.",
+          "url": "",
+          "location": "Taguig, Philippines",
+          "period": "Jul 2025 - Apr 2026",
+          "duration": "10 mos",
+          "current": false,
+          "brands": [
+            {
+              "name": "Pick.A.Roo",
+              "url": "https://pickaroo.com/"
+            },
+            {
+              "name": "Boozy.ph",
+              "url": "https://pickaroo.com/boozy/products/boozy-makati"
+            }
+          ],
+          "roles": [
+            {
+              "title": "Ads and Partnerships Lead",
+              "period": "Mar 2026 - Apr 2026 · 2 mos",
+              "summary": "Expanded role to drive revenue through B2B partnerships and ad sales while continuing performance marketing. Led ₱1.5M worth of projects and contracts across offline sampling projects and in-app ad space collaborations."
+            },
+            {
+              "title": "Performance Marketing Associate",
+              "period": "Jul 2025 - Mar 2026 · 9 mos",
+              "summary": "Managed end-to-end user acquisition campaigns across Meta, TikTok and Google Ads, driving 100+ monthly first-time purchasers at ₱220 CAC and 13x ROAS. Managed budgeting, testing and funnel optimization, and assisted retention campaigns while tracking performance in GA4, Klaviyo and MoEngage."
+            }
+          ],
+          "screenshots": [],
+          "achievements": [],
+          "tools": [],
+          "skills": [],
+          "projects": [],
+          "certificates": []
+        }
+      ],
+      "display": "list"
+    },
+    {
+      "title": "Other Brands I've Built and Worked With",
+      "items": [
+        {
+          "company": "Neushimo",
+          "url": "https://neushimo.com",
+          "location": "",
+          "period": "Dec 2025 - Present",
+          "duration": "1 yr 1 mo",
+          "current": true,
+          "brands": [],
+          "roles": [
+            {
+              "title": "Founder & Content Manager",
+              "period": "",
+              "summary": "Founded and manages neushimo.com, a blog and content platform with ~500 weekly active visitors. Responsible for the full web design, content creation and site management, overseeing every part of the platform's operation and user experience."
+            }
+          ],
+          "screenshots": [],
+          "achievements": [],
+          "tools": [],
+          "skills": [],
+          "projects": [],
+          "certificates": []
+        },
+        {
+          "company": "Churro Crema",
+          "url": "https://www.facebook.com/churrocremafood",
+          "location": "Manila, Philippines",
+          "period": "Aug 2024 - Jul 2025",
+          "duration": "1 yr",
+          "current": false,
+          "brands": [],
+          "roles": [
+            {
+              "title": "Business Owner",
+              "period": "",
+              "summary": "Founded and managed a sole proprietorship food business in Tondo that generated ₱150,000+ in sales as part of an OJT requirement. Led marketing, social media and design in Canva, while handling operations, basic accounting and staff management. Gained end-to-end experience in business operations, customer engagement and sales."
+            }
+          ],
+          "screenshots": [],
+          "achievements": [],
+          "tools": [],
+          "skills": [],
+          "projects": [],
+          "certificates": []
+        },
+        {
+          "company": "Court Vision",
+          "url": "https://www.facebook.com/courtvisioncollection/",
+          "location": "Manila, Philippines",
+          "period": "Aug 2026 - Present",
+          "duration": "5 mos",
+          "current": true,
+          "brands": [],
+          "roles": [
+            {
+              "title": "Co-founder & Brand Designer",
+              "period": "",
+              "summary": "A Manila-based NBA card collecting and reselling brand run by five friends. We buy, sell and trade NBA cards nationwide through Facebook, shipping locally via LBC, Lalamove and J&T and internationally via DHL, and share the hobby through vlogs. I designed the brand identity and social media posts, and built the app the team uses to track sales, trades and finances."
+            }
+          ],
+          "screenshots": [],
+          "achievements": [],
+          "tools": [],
+          "skills": [],
+          "projects": [],
+          "certificates": []
+        }
+      ],
+      "display": "cards"
+    }
+  ],
+  "stats": {
+    "title": "Let's grow together",
+    "subtitle": "Brands, campaigns and projects so far.",
+    "items": [
+      {
+        "label": "Brands",
+        "icon": "store",
+        "value": "11",
+        "text": "brands and startups helped",
+        "tint": "rose"
+      },
+      {
+        "label": "Open source",
+        "icon": "code",
+        "value": "14",
+        "text": "free open source projects and apps",
+        "tint": "blue"
+      },
+      {
+        "label": "Media",
+        "icon": "image",
+        "value": "1,600+",
+        "text": "media requested and published",
+        "tint": "sage"
+      },
+      {
+        "label": "Ad spend",
+        "icon": "wallet",
+        "value": "$150K",
+        "alt": "₱9.5M",
+        "text": "in ad spend managed",
+        "tint": "lilac"
+      },
+      {
+        "label": "Ad revenue",
+        "icon": "trend",
+        "value": "$750K",
+        "alt": "₱48M",
+        "text": "in ad revenues",
+        "tint": "mint"
+      },
+      {
+        "label": "B2B Partnerships",
+        "icon": "handshake",
+        "value": "$25K",
+        "text": "gross revenue from partnerships",
+        "tint": "peach",
+        "alt": "₱1.5M"
+      }
+    ]
+  },
+  "miniProjects": {
+    "title": "More projects",
+    "subtitle": "Smaller tools, internal apps and practice builds.",
+    "items": [
+      {
+        "id": "stashimo",
+        "title": "Stashimo",
+        "status": "stable",
+        "version": "1.0",
+        "summary": "Meal planner, grocery list, pantry tracker and salary planner in one app.",
+        "description": "Meal planner, grocery list, pantry tracker and salary planner in one app.",
+        "cover": "",
+        "screenshots": [],
+        "achievements": [],
+        "tools": [],
+        "skills": [],
+        "experience": [],
+        "certificates": [],
+        "disclaimer": "",
+        "buttons": [
+          {
+            "type": "link",
+            "style": "round",
+            "icon": "github",
+            "label": "GitHub",
+            "url": "https://github.com/neo-antonio/stashimo"
+          },
+          {
+            "type": "link",
+            "style": "round",
+            "icon": "open",
+            "label": "Open in new tab",
+            "url": "https://neo-antonio.github.io/stashimo/index.html"
+          }
+        ]
+      },
+      {
+        "id": "niktin",
+        "title": "Niktin",
+        "status": "stable",
+        "version": "1.0",
+        "summary": "A web page for filtering ad data in CSV and Excel files, with a database saved on your device.",
+        "description": "A web page for filtering ad data in CSV and Excel files, with a database saved on your device.",
+        "cover": "",
+        "screenshots": [],
+        "achievements": [],
+        "tools": [],
+        "skills": [],
+        "experience": [],
+        "certificates": [],
+        "disclaimer": "",
+        "buttons": [
+          {
+            "type": "link",
+            "style": "round",
+            "icon": "github",
+            "label": "GitHub",
+            "url": "https://github.com/neo-antonio/niktin"
+          },
+          {
+            "type": "link",
+            "style": "round",
+            "icon": "open",
+            "label": "Open in new tab",
+            "url": "https://neo-antonio.github.io/niktin/niktin.html"
+          }
+        ]
+      },
+      {
+        "id": "startpage",
+        "title": "Startpage",
+        "status": "beta",
+        "version": "0.16",
+        "summary": "A custom desktop browser start page for quick access to shortcuts and files.",
+        "description": "A custom desktop browser start page for quick access to shortcuts and files.",
+        "cover": "",
+        "screenshots": [],
+        "achievements": [],
+        "tools": [],
+        "skills": [],
+        "experience": [],
+        "certificates": [],
+        "disclaimer": "",
+        "buttons": [
+          {
+            "type": "link",
+            "style": "round",
+            "icon": "github",
+            "label": "GitHub",
+            "url": "https://github.com/neo-antonio/startpage"
+          },
+          {
+            "type": "link",
+            "style": "round",
+            "icon": "open",
+            "label": "Open in new tab",
+            "url": "https://neo-antonio.github.io/startpage/startpage.html"
+          }
+        ]
+      },
+      {
+        "id": "questbits",
+        "title": "Questbits",
+        "status": "beta",
+        "version": "0.6",
+        "summary": "Build and track habits RPG-style, with quests and a rewards system.",
+        "description": "Build and track habits RPG-style, with quests and a rewards system.",
+        "cover": "",
+        "screenshots": [],
+        "achievements": [],
+        "tools": [],
+        "skills": [],
+        "experience": [],
+        "certificates": [],
+        "disclaimer": "",
+        "buttons": [
+          {
+            "type": "link",
+            "style": "round",
+            "icon": "github",
+            "label": "GitHub",
+            "url": "https://github.com/neo-antonio/questbits"
+          },
+          {
+            "type": "link",
+            "style": "round",
+            "icon": "open",
+            "label": "Open in new tab",
+            "url": "https://neo-antonio.github.io/questbits/index.html"
+          }
+        ]
+      },
+      {
+        "id": "wermny",
+        "title": "Wermny",
+        "status": "beta",
+        "version": "0.8",
+        "summary": "A simple finance tracker with lend and borrow tracking.",
+        "description": "A simple finance tracker with lend and borrow tracking.",
+        "cover": "",
+        "screenshots": [],
+        "achievements": [],
+        "tools": [],
+        "skills": [],
+        "experience": [],
+        "certificates": [],
+        "disclaimer": "",
+        "buttons": [
+          {
+            "type": "link",
+            "style": "round",
+            "icon": "github",
+            "label": "GitHub",
+            "url": "https://github.com/neo-antonio/wermny"
+          },
+          {
+            "type": "link",
+            "style": "round",
+            "icon": "open",
+            "label": "Open in new tab",
+            "url": "https://neo-antonio.github.io/wermny/index.html"
+          }
+        ]
+      },
+      {
+        "id": "jobmiw",
+        "title": "Jobmiw",
+        "status": "beta",
+        "version": "0.17",
+        "summary": "A cute job application tracker that shows which applications you are most likely to land.",
+        "description": "A cute job application tracker that shows which applications you are most likely to land.",
+        "cover": "",
+        "screenshots": [],
+        "achievements": [],
+        "tools": [],
+        "skills": [],
+        "experience": [],
+        "certificates": [],
+        "disclaimer": "",
+        "buttons": [
+          {
+            "type": "link",
+            "style": "round",
+            "icon": "github",
+            "label": "GitHub",
+            "url": "https://github.com/neo-antonio/jobmiw"
+          },
+          {
+            "type": "link",
+            "style": "round",
+            "icon": "open",
+            "label": "Open in new tab",
+            "url": "https://neo-antonio.github.io/jobmiw/index.html"
+          }
+        ]
+      },
+      {
+        "id": "trakks",
+        "title": "Trakks",
+        "status": "alpha",
+        "version": "0.9",
+        "summary": "An internal ad dashboard built for Blue Aurora Solutions Inc.",
+        "description": "An internal ad dashboard built for Blue Aurora Solutions Inc.",
+        "cover": "",
+        "screenshots": [],
+        "achievements": [],
+        "tools": [],
+        "skills": [],
+        "experience": [],
+        "certificates": [],
+        "disclaimer": "",
+        "buttons": [
+          {
+            "type": "link",
+            "style": "round",
+            "icon": "github",
+            "label": "GitHub",
+            "url": "https://github.com/neo-antonio/trakks"
+          },
+          {
+            "type": "link",
+            "style": "round",
+            "icon": "open",
+            "label": "Open in new tab",
+            "url": "https://neo-antonio.github.io/trakks/index.html"
+          }
+        ]
+      },
+      {
+        "id": "cvrecgen",
+        "title": "Cvrecgen",
+        "status": "stable",
+        "version": "c90",
+        "summary": "An internal card portfolio tracker, receipt generator and CRM for Court Vision.",
+        "description": "An internal card portfolio tracker, receipt generator and CRM for Court Vision.",
+        "cover": "",
+        "screenshots": [],
+        "achievements": [],
+        "tools": [],
+        "skills": [],
+        "experience": [],
+        "certificates": [],
+        "disclaimer": "",
+        "buttons": [
+          {
+            "type": "link",
+            "style": "round",
+            "icon": "github",
+            "label": "GitHub",
+            "url": "https://github.com/neo-antonio/cvrecgen"
+          },
+          {
+            "type": "link",
+            "style": "round",
+            "icon": "open",
+            "label": "Open in new tab",
+            "url": "https://neo-antonio.github.io/cvrecgen/index.html"
+          }
+        ]
+      },
+      {
+        "id": "mimo-python",
+        "title": "Mimo Python",
+        "status": "poc",
+        "version": "",
+        "summary": "Python lesson projects built while following the Mimo app.",
+        "description": "Python lesson projects built while following the Mimo app.",
+        "cover": "",
+        "screenshots": [],
+        "achievements": [],
+        "tools": [],
+        "skills": [],
+        "experience": [],
+        "certificates": [],
+        "disclaimer": "",
+        "buttons": [
+          {
+            "type": "link",
+            "style": "round",
+            "icon": "github",
+            "label": "GitHub",
+            "url": "https://github.com/neo-antonio/mimo-python"
+          },
+          {
+            "type": "link",
+            "style": "round",
+            "icon": "open",
+            "label": "Open in new tab",
+            "url": "https://neo-antonio.github.io/mimo-python/index.html"
+          }
+        ]
+      },
+      {
+        "id": "python-calculator",
+        "title": "Python Calculator",
+        "status": "poc",
+        "version": "",
+        "summary": "A simple calculator written in Python.",
+        "description": "A simple calculator written in Python.",
+        "cover": "",
+        "screenshots": [],
+        "achievements": [],
+        "tools": [],
+        "skills": [],
+        "experience": [],
+        "certificates": [],
+        "disclaimer": "",
+        "buttons": [
+          {
+            "type": "link",
+            "style": "round",
+            "icon": "open",
+            "label": "Open in new tab",
+            "url": "https://colab.research.google.com/drive/1Na-JNzfuclNLyupyCoWiVEdvoG6LZo9C?usp=sharing"
+          }
+        ]
+      },
+      {
+        "id": "unit-converter",
+        "title": "Unit Converter",
+        "status": "poc",
+        "version": "",
+        "summary": "A km-to-miles converter page, built without AI help when I was first learning to code.",
+        "description": "A km-to-miles converter page, built without AI help when I was first learning to code.",
+        "cover": "",
+        "screenshots": [],
+        "achievements": [],
+        "tools": [],
+        "skills": [],
+        "experience": [],
+        "certificates": [],
+        "disclaimer": "",
+        "buttons": [
+          {
+            "type": "link",
+            "style": "round",
+            "icon": "open",
+            "label": "Open in new tab",
+            "url": "https://neo-antonio.github.io/mimo-fullstack-dev/2%20Unit%20Converter/"
+          }
+        ]
+      }
+    ],
+    "visible": 5,
+    "collapsible": true,
+    "startCollapsed": false
+  }
+};

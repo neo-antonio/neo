@@ -1,0 +1,669 @@
+/* =========================================================
+   Neo Antonio — Portfolio
+   Builds the page from window.SITE_DATA (data.js).
+   ========================================================= */
+(function () {
+  "use strict";
+
+  const D = window.SITE_DATA;
+
+  /* ---------------- helpers ---------------- */
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+  const esc = (s = "") =>
+    String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const slug = (s = "") => String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+  const clean = (a) => (Array.isArray(a) ? a.map((x) => String(x ?? "").trim()).filter(Boolean) : []);
+  const same = (a, b) => String(a).trim().toLowerCase() === String(b).trim().toLowerCase();
+  const getAt = (path) => String(path).split(".").reduce((o, k) => (o == null ? o : o[k]), D);
+  const rootOf = (path) => String(path).split(".")[0];
+  const ext = (url, inner, cls = "", attrs = "") =>
+    `<a class="${cls}" href="${esc(url)}" target="_blank" rel="noopener" ${attrs}>${inner}</a>`;
+
+  const svg = (d, extra = "") => `<svg viewBox="0 0 24 24" aria-hidden="true" ${extra}>${d}</svg>`;
+  const ICON = {
+    mail: svg('<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7.5 8 6 8-6"/>'),
+    linkedin: '<svg class="fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 8C7.33 8 8 7.33 8 6.5S7.33 5 6.5 5 5 5.67 5 6.5 5.67 8 6.5 8Z"/><path d="M5 10a1 1 0 0 1 1-1h1a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-8Z"/><path d="M11 19h1a1 1 0 0 0 1-1v-4.5c0-1.5 3-2.5 3-.5v5a1 1 0 0 0 1 1h1a1 1 0 0 0 1-1v-6c0-2-1.5-3-3.5-3S13 10.5 13 10.5V10a1 1 0 0 0-1-1h-1a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M20 1a3 3 0 0 1 3 3v16a3 3 0 0 1-3 3H4a3 3 0 0 1-3-3V4a3 3 0 0 1 3-3h16Zm0 2a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h16Z"/></svg>',
+    github: '<svg class="fill gh" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.5c.5.08.66-.23.66-.5v-1.69C6.73 19.91 6.14 18 6.14 18A2.69 2.69 0 0 0 5 16.5c-.91-.62.07-.6.07-.6a2.1 2.1 0 0 1 1.53 1 2.15 2.15 0 0 0 2.91.83 2.16 2.16 0 0 1 .63-1.34C8 16.17 5.62 15.31 5.62 11.5a3.87 3.87 0 0 1 1-2.71 3.58 3.58 0 0 1 .1-2.64s.84-.27 2.75 1a9.63 9.63 0 0 1 5 0c1.91-1.29 2.75-1 2.75-1a3.58 3.58 0 0 1 .1 2.64 3.87 3.87 0 0 1 1 2.71c0 3.82-2.34 4.66-4.57 4.91a2.39 2.39 0 0 1 .69 1.85V21c0 .27.16.59.67.5A10 10 0 0 0 12 2Z"/></svg>',
+    open: svg('<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>'),
+    blog: svg('<path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="m13.5 6.5 4 4"/>'),
+    send: svg('<path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/>'),
+    copy: svg('<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/>'),
+    check: svg('<path d="m5 12 5 5 9-10"/>'),
+    left: svg('<path d="m15 5-7 7 7 7"/>'),
+    right: svg('<path d="m9 5 7 7-7 7"/>'),
+    close: svg('<path d="M6 6l12 12M18 6 6 18"/>'),
+    expand: svg('<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>'),
+    clip: svg('<path d="m21 11.5-8.6 8.6a5.5 5.5 0 0 1-7.8-7.8l8.6-8.6a3.7 3.7 0 0 1 5.2 5.2l-8.6 8.6a1.8 1.8 0 0 1-2.6-2.6l7.9-7.9"/>'),
+    download: svg('<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>'),
+    desktop: svg('<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/>'),
+    phone: svg('<rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/>'),
+    pin: svg('<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>'),
+    // card icons
+    store: svg('<path d="M20 11.62V18a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-6.38M7.5 9.75a2.25 2.25 0 0 1-4.49.26c-.02-.17.01-.34.05-.5L4.11 5.5A2 2 0 0 1 6.05 4h11.9a2 2 0 0 1 1.94 1.5l1.05 4c.04.17.07.34.05.51a2.25 2.25 0 0 1-4.49-.26m-9 0a2.25 2.25 0 0 0 4.5 0m-4.5 0L8 4m4 5.75a2.25 2.25 0 0 0 4.5 0M12 9.75V4m4.5 5.75L16 4"/>'),
+    code: svg('<path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/>'),
+    wallet: '<svg class="fill" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M14.29 1.29a1 1 0 0 1 1.42 0l8 8a1 1 0 0 1 0 1.42L18 16.41V19a3 3 0 0 1-3 3H5a5 5 0 0 1-5-5V8a4 4 0 0 1 4-4h7.59l2.7-2.71ZM9.59 6H4a2 2 0 0 0-2 2v9a3 3 0 0 0 3 3h10a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1H5a2 2 0 0 1-2-2v-.5a1 1 0 0 1 2 0V8h2.59l2-2Zm.82 2H15a3 3 0 0 1 3 3v2.59L21.59 10 15 3.41l-2.29 2.3L10.41 8Z"/></svg>',
+    trend: svg('<path d="M3 17 9.5 10.5l4 4L21 7"/><path d="M15 7h6v6"/>'),
+    image: svg('<rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="m21 16-5-5-9 9"/>'),
+    handshake: '<svg class="fill" viewBox="0 0 512 512" aria-hidden="true"><path d="M454.31 249.71 512 206.99 462.14 38.94l-256.67 8.23-24.73 38.4-87.9-21.15L0 256.09l42.29 36.4-22.33 34.55a49.4 49.4 0 0 0 14.46 67.26c7.96 5.15 17.04 7.8 26.3 7.8 2.44 0 4.89-.19 7.33-.56a48.8 48.8 0 0 0 20.39 27.67c8.14 5.26 17.28 7.77 26.32 7.77 2.44 0 4.88-.2 7.28-.57a49 49 0 0 0 20.42 27.7c8.15 5.27 17.29 7.78 26.33 7.78 15.97 0 31.64-7.85 40.93-22.23l6.64-10.27 38.85 25.76.16.1c7.96 5.15 17.04 7.81 26.3 7.81 3.43 0 6.89-.37 10.32-1.1a48.4 48.4 0 0 0 30.64-21.16 48.7 48.7 0 0 0 7.74-24.79c2.49-.14 4.99-.47 7.47-1.01a48.4 48.4 0 0 0 30.64-21.16 48.6 48.6 0 0 0 7.78-24.79c2.48-.14 4.96-.47 7.43-1.01a48.4 48.4 0 0 0 30.64-21.16 48.8 48.8 0 0 0 7.74-24.81 48.6 48.6 0 0 0 44.81-58.77 48.6 48.6 0 0 0-12.61-23.29ZM223.82 79.56l213.95-6.86 36.06 121.53-47.96 35.51-182.6-119.62-52.86 79.13c-4.69 7.26-14.42 9.35-21.68 4.66-7.26-4.69-9.35-14.42-4.64-21.7l59.73-92.65ZM73.99 361.95c-4.7 7.26-14.42 9.35-21.68 4.66a15.6 15.6 0 0 1-4.66-21.68l32.97-51.02a15.7 15.7 0 0 1 21.68-4.66 15.6 15.6 0 0 1 4.65 21.67l-32.96 51.03Zm54.02 34.91c-4.69 7.26-14.42 9.35-21.68 4.66-7.26-4.69-9.35-14.42-4.65-21.68l32.97-51.02a15.7 15.7 0 0 1 21.68-4.66c7.26 4.69 9.35 14.42 4.66 21.68l-32.98 51.02Zm87-16.12-32.97 51.03c-4.7 7.26-14.42 9.35-21.68 4.66a15.6 15.6 0 0 1-4.66-21.68l32.97-51.02a15.7 15.7 0 0 1 21.68-4.67c7.26 4.7 9.35 14.42 4.66 21.68Zm217.48-88.7a15.6 15.6 0 0 1-21.68 4.66l-62.97-40.7-17.89 27.69 51.03 32.97a15.7 15.7 0 0 1-17.01 26.34l-51.03-32.97-17.89 27.69 40.09 25.9a15.7 15.7 0 0 1-17.02 26.34l-43.55-28.14-17.9 27.69 32.62 21.08a15.7 15.7 0 0 1-16.95 26.38l-39.08-25.91 8.44-13.07a48.7 48.7 0 0 0-48.09-74.47 48.6 48.6 0 0 0-54-34.91 48.5 48.5 0 0 0-78.81-23.47l-21.08-18.14 70.22-144.96 50.9 12.24-25.53 39.64a48.7 48.7 0 0 0 81.67 52.87l33.98-51.58 175.87 114.51a15.6 15.6 0 0 1 4.66 21.69Z"/></svg>',
+    megaphone: svg('<path d="M4 9.5h3l9-5v15l-9-5H4a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1z"/><path d="M7 14.5 8.5 20H11l-1-5"/><path d="M19 9.5a3.5 3.5 0 0 1 0 5"/>'),
+    chart: svg('<path d="M3 3v18h18"/><path d="M7 15v2M11 11v6M15 7v10M19 12v5"/>'),
+    loop: svg('<path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 20v-4h-4"/>'),
+    pen: svg('<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>'),
+    text: svg('<path d="M4 6h16M4 10h16M4 14h10M4 18h7"/>'),
+    arrow: svg('<path d="M5 12h14M13 6l6 6-6 6"/>'),
+  };
+  const BTN_ICONS = {
+    download: ICON.download,
+    github: ICON.github,
+    open: ICON.open,
+    globe: svg('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/>'),
+    android: '<svg class="fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.2 4.1 8.6 6.4A8.6 8.6 0 0 1 12 5.7c1.2 0 2.4.25 3.4.7l1.4-2.3a.45.45 0 0 1 .77.47L16.2 6.8A7.6 7.6 0 0 1 20 13H4a7.6 7.6 0 0 1 3.8-6.2L6.4 4.57a.45.45 0 0 1 .78-.47ZM8.6 9.3a.95.95 0 1 0 0 1.9.95.95 0 0 0 0-1.9Zm6.8 0a.95.95 0 1 0 0 1.9.95.95 0 0 0 0-1.9ZM4 14h16v4.5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5Z"/></svg>',
+    ios: '<svg class="fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.15-2.8.85-3.5.85-.73 0-1.85-.83-3.04-.81A4.5 4.5 0 0 0 4.66 9.6c-1.63 2.8-.42 7 1.17 9.3.78 1.12 1.7 2.38 2.9 2.33 1.17-.05 1.6-.75 3-.75s1.8.75 3.03.72c1.25-.02 2.04-1.14 2.8-2.27a9.8 9.8 0 0 0 1.27-2.6 3.9 3.9 0 0 1-2.43-3.73ZM14.1 5.8c.64-.78 1.07-1.85.95-2.92-.92.04-2.03.61-2.7 1.38-.59.68-1.11 1.78-.97 2.83 1.03.08 2.07-.52 2.72-1.29Z"/></svg>',
+    windows: '<svg class="fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.3 10.4 4.3v7.1H3Zm8.4-1.15L21 2.8v8.6h-9.6ZM3 12.6h7.4v7.1L3 18.7Zm8.4 0H21v8.6l-9.6-1.35Z"/></svg>',
+  };
+
+  /* images: files in /assets, or direct image/video links */
+  function mediaSrc(src = "") {
+    src = String(src).replace(/\.gifv(\?.*)?$/i, ".mp4$1");
+    if (!/^(https?:|data:|blob:|\/\/)/i.test(src)) src = src.split("/").map((p) => encodeURIComponent(decodeURIComponent(p))).join("/");
+    return src;
+  }
+  const isVideo = (s = "") => /\.(mp4|webm|mov|m4v|gifv)(\?.*)?$/i.test(s) || /^data:video\//.test(s);
+  function media(src, alt = "", cls = "") {
+    if (!src) return "";
+    const url = esc(mediaSrc(src));
+    return isVideo(src)
+      ? `<video class="${cls}" src="${url}" autoplay muted loop playsinline></video>`
+      : `<img class="${cls}" src="${url}" alt="${esc(alt)}" loading="lazy" />`;
+  }
+
+  /* =========================================================
+     HEADER
+     ========================================================= */
+  function linkChips(withEmail = true) {
+    const s = D.site;
+    return [
+      withEmail && s.email ? `<button type="button" class="chip-link" data-contact>${ICON.mail}<span>Email</span></button>` : "",
+      ...(s.links || []).map((l) => ext(l.url, `${ICON[l.icon] || ""}<span>${esc(l.label)}</span>`, "chip-link")),
+    ].join("");
+  }
+  function renderHeader() {
+    $("#headerLinks").innerHTML = linkChips();
+    $("#mobileMenu").innerHTML = `
+      <nav class="mobile-nav">${$$(".nav-pill").map((a) => `<a href="${a.getAttribute("href")}">${a.textContent}</a>`).join("")}</nav>
+      <div class="mobile-chips">${linkChips()}</div>`;
+    $("#year").textContent = new Date().getFullYear();
+  }
+
+  const menuBtn = $("#menuBtn");
+  const menu = $("#mobileMenu");
+  const setMenu = (open) => {
+    menu.hidden = !open;
+    menuBtn.setAttribute("aria-expanded", String(open));
+    menuBtn.classList.toggle("is-open", open);
+  };
+  menuBtn.addEventListener("click", () => setMenu(menu.hidden));
+  menu.addEventListener("click", (e) => { if (e.target.closest("a, button")) setMenu(false); });
+
+  // highlight the section you're in
+  const pills = $$(".nav-pill");
+  const io = new IntersectionObserver(
+    (entries) =>
+      entries.forEach((en) => {
+        if (!en.isIntersecting) return;
+        const id = en.target.id === "grow" || en.target.id === "services" ? "home" : en.target.id;
+        pills.forEach((p) => p.classList.toggle("is-active", p.getAttribute("href") === `#${id}`));
+      }),
+    { rootMargin: "-40% 0px -55% 0px" }
+  );
+  ["home", "grow", "services", "projects", "experience", "certificates"].forEach((id) => io.observe(document.getElementById(id)));
+
+  /* =========================================================
+     HERO + STATS + AREAS
+     ========================================================= */
+  function renderHero() {
+    const s = D.site;
+    $("#hero").innerHTML = `
+      <div class="hero-text">
+        <p class="kicker">${esc(s.kicker)}</p>
+        <h1 class="hero-title">${esc(s.headline || s.name)}</h1>
+        <p class="hero-intro">${esc(s.intro)}</p>
+        <div class="hero-actions">
+          <button type="button" class="btn-outline" data-contact>Get in touch</button>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">${s.heroImage ? `<img src="${esc(mediaSrc(s.heroImage))}" alt="" />` : ""}</div>`;
+  }
+
+  function renderStats() {
+    const st = D.stats || { items: [] };
+    $("#statsTitle").textContent = st.title || "";
+    $("#statsSub").textContent = st.subtitle || "";
+    $("#stats").innerHTML = st.items
+      .map(
+        (x) => `
+      <div class="stat tint-${esc(x.tint || "sage")}">
+        <p class="stat-label">${ICON[x.icon] || ""}${esc(x.label)}</p>
+        <p class="stat-value">${x.approx ? `<span class="stat-approx" title="approximately">~</span>` : ""}<span>${esc(x.value)}</span>${x.alt ? `<span class="stat-alt">(${esc(x.alt)})</span>` : ""}</p>
+        <p class="stat-text">${esc(x.text)}</p>
+      </div>`
+      )
+      .join("");
+  }
+
+  function renderAreas() {
+    $("#areas").innerHTML = D.services
+      .map(
+        (s, i) => `
+      <article class="area">
+        <div class="area-head">
+          <span class="area-icon tint-${esc(s.tint || "sage")}">${ICON[s.icon] || ""}</span>
+          <h3 class="area-title">${esc(s.title)}</h3>
+        </div>
+        ${clean(s.tools).length ? `<div class="tags">${clean(s.tools).map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>` : ""}
+        <p class="area-text">${s.lead ? `<strong>${esc(s.lead)}</strong> ` : ""}${esc(s.text || "")}</p>
+        <div class="area-foot">
+          <button type="button" class="btn-soft" data-open="services.${i}">See the work ${ICON.arrow}</button>
+        </div>
+      </article>`
+      )
+      .join("");
+  }
+
+  /* =========================================================
+     PROJECTS, EXPERIENCE, CERTIFICATES
+     ========================================================= */
+  const STATUS = { alpha: "Alpha", beta: "Beta", stable: "Stable", poc: "Proof of concept" };
+  const verText = (v) => { v = String(v || "").trim(); return !v ? "" : /^\d/.test(v) ? `v${v}` : v; };
+  const statusBadge = (p) => {
+    const parts = [p.status ? STATUS[p.status] || p.status : "", verText(p.version)].filter(Boolean).join(" ");
+    return parts ? `<span class="badge badge-${esc(p.status || "none")}">${esc(parts)}</span>` : "";
+  };
+  const dateBadge = (x) => (x.period ? `<span class="badge ${x.current ? "badge-current" : ""}">${esc(x.period)}</span>` : "");
+
+  function buttonIcon(b) {
+    const pick = b.icon || (b.type === "download" ? "download" : "none");
+    if (pick === "custom" && b.customIcon) return media(b.customIcon, "", "btn-custom-icon");
+    return BTN_ICONS[pick] || "";
+  }
+  // relative files (like assets/project/apk/eatshimo v4.2.apk) need their spaces encoded
+  const href = (u = "") => (/^(https?:|mailto:|data:|#)/i.test(u) ? u : mediaSrc(u));
+
+  function projectButtons(p) {
+    const btns = (p.buttons || []).filter((b) => b.label || b.url);
+    if (!btns.length) return "";
+    return `<div class="actions">${btns
+      .map((b, bi) => {
+        const style = b.style || (bi === 0 ? "dark" : "soft");
+        const label = esc(b.label || (b.type === "download" ? "Download" : b.type === "preview" ? "Preview" : "Open"));
+        const round = style === "round";
+        const inner = round ? buttonIcon(b) || label : `${buttonIcon(b)}<span>${label}</span>`;
+        const cls = `btn btn-${style}${b.icon === "custom" && b.keepColors ? " keep-colors" : ""}`;
+        const tip = round ? `aria-label="${label}" title="${label}"` : "";
+        if (b.type === "preview") return `<button class="${cls}" type="button" data-preview="${esc(b.url)}" data-title="${esc(p.title)}" ${tip}>${inner}</button>`;
+        if (b.type === "download")
+          // a plain same-tab download link: no new tab, so Chrome saves the file instead of opening a blank tab
+          return `<span class="dl-wrap"><a class="${cls}" href="${esc(href(b.url))}" download ${tip}>${inner}</a>${b.scanUrl ? ext(b.scanUrl, esc(b.scanLabel || "VirusTotal scan"), "scan-link") : ""}</span>`;
+        return ext(href(b.url), inner, cls, tip);
+      })
+      .join("")}</div>`;
+  }
+
+  const cover = (x) =>
+    x.cover
+      ? `<div class="cover">${media(x.cover, x.title || x.company)}</div>`
+      : `<div class="cover cover-empty"><img src="${esc(mediaSrc(D.site.logo || ""))}" alt="" /></div>`;
+
+  function card({ path, id, title, badge, text, meta, actions }) {
+    const item = getAt(path);
+    return `
+      <article class="card" id="${id}" data-open="${path}">
+        <button class="card-cover" type="button" data-open="${path}" aria-label="Open ${esc(title)}">${cover(item)}</button>
+        <div class="card-body">
+          <div class="card-top"><h3 class="card-title"><button type="button" data-open="${path}">${esc(title)}</button></h3>${badge || ""}</div>
+          ${text ? `<p class="card-text">${esc(text)}</p>` : ""}
+          ${meta ? `<p class="card-meta">${esc(meta)}</p>` : ""}
+          ${actions || ""}
+        </div>
+      </article>`;
+  }
+
+  function carousel(cards) {
+    return `
+      <button class="car-arrow car-prev" type="button" aria-label="Previous">${ICON.left}</button>
+      <div class="car-track">${cards.join("")}</div>
+      <button class="car-arrow car-next" type="button" aria-label="Next">${ICON.right}</button>`;
+  }
+  function wireCarousel(root) {
+    const track = $(".car-track", root);
+    const prev = $(".car-prev", root);
+    const next = $(".car-next", root);
+    const update = () => {
+      const max = track.scrollWidth - track.clientWidth - 2;
+      root.classList.toggle("is-scrollable", max > 0);
+      prev.disabled = track.scrollLeft <= 2;
+      next.disabled = track.scrollLeft >= max;
+    };
+    const step = () => (track.firstElementChild ? track.firstElementChild.getBoundingClientRect().width + 18 : track.clientWidth);
+    prev.onclick = () => track.scrollBy({ left: -step(), behavior: "smooth" });
+    next.onclick = () => track.scrollBy({ left: step(), behavior: "smooth" });
+    track.onscroll = update;
+    window.addEventListener("resize", update);
+    update();
+  }
+
+  function renderProjects() {
+    $("#projectCarousel").innerHTML = carousel(
+      D.projects.map((p, i) =>
+        card({ path: `projects.${i}`, id: `proj-${slug(p.title)}`, title: p.title, badge: statusBadge(p), text: p.summary, actions: projectButtons(p) })
+      )
+    );
+    const mini = D.miniProjects;
+    if (!mini || !(mini.items || []).length) { $("#miniProjects").innerHTML = ""; return; }
+    const visible = mini.visible || 99;
+    const hasMore = mini.items.length > visible;
+    $("#miniProjects").innerHTML = `
+      <div class="mini-head">
+        <h3 class="group-title">${esc(mini.title || "More projects")}</h3>
+        ${mini.subtitle ? `<p class="mini-sub">${esc(mini.subtitle)}</p>` : ""}
+        ${mini.collapsible ? `<button type="button" class="mini-toggle" id="miniToggle" aria-expanded="${!mini.startCollapsed}" aria-controls="miniBody">${ICON.left}<span>${mini.startCollapsed ? "Show" : "Hide"}</span></button>` : ""}
+      </div>
+      <div class="mini-body" id="miniBody"${mini.collapsible && mini.startCollapsed ? " hidden" : ""}>
+        <div class="list mini-list${hasMore ? " is-collapsed" : ""}">${mini.items
+          .map(
+            (m, i) => `
+          <div class="mini-row${i >= visible ? " mini-extra" : ""}" id="proj-${slug(m.title)}" data-open="miniProjects.items.${i}" tabindex="0" role="button" aria-label="Open ${esc(m.title)}">
+            <div class="mini-main">
+              <p class="mini-title">${esc(m.title)}</p>
+              <p class="mini-desc">${esc(m.summary || m.description)}</p>
+            </div>
+            <div class="mini-side">
+              ${statusBadge(m)}
+              ${projectButtons(m)}
+            </div>
+          </div>`
+          )
+          .join("")}</div>
+        ${hasMore ? `<div class="mini-more"><button type="button" class="btn btn-soft" id="miniMore">Load all ${mini.items.length} projects</button></div>` : ""}
+      </div>`;
+    const list = $(".mini-list");
+    const more = $("#miniMore");
+    if (more)
+      more.onclick = () => {
+        const collapsed = list.classList.toggle("is-collapsed");
+        more.textContent = collapsed ? `Load all ${mini.items.length} projects` : "Show fewer";
+        if (collapsed) $("#miniProjects").scrollIntoView({ block: "start" });
+      };
+    const toggle = $("#miniToggle");
+    if (toggle)
+      toggle.onclick = () => {
+        const body = $("#miniBody");
+        body.hidden = !body.hidden;
+        toggle.setAttribute("aria-expanded", String(!body.hidden));
+        $("span", toggle).textContent = body.hidden ? "Show" : "Hide";
+      };
+  }
+
+  const brandChips = (brands = []) =>
+    brands.filter((b) => b && b.name).map((b) => (b.url ? ext(b.url, esc(b.name), "tag tag-link") : `<span class="tag">${esc(b.name)}</span>`)).join("");
+
+  function experienceRow(x, path) {
+    return `
+      <div class="row" data-open="${path}" id="exp-${slug(x.company)}" tabindex="0" role="button" aria-label="Open ${esc(x.company)}">
+        <div>
+          <p class="row-company">${esc(x.company)}</p>
+          ${x.location ? `<p class="row-sub">${esc(x.location)}</p>` : ""}
+          ${(x.brands || []).length ? `<div class="tags">${brandChips(x.brands)}</div>` : ""}
+        </div>
+        <div>${(x.roles || [])
+          .map((r) => `<div class="role"><p class="role-title">${esc(r.title)}${r.period ? `<span class="role-period">${esc(r.period)}</span>` : ""}</p>${r.summary ? `<p class="role-summary">${esc(r.summary)}</p>` : ""}</div>`)
+          .join("")}</div>
+        <div class="row-period"><p class="${x.current ? "current" : ""}">${esc(x.period)}</p>${x.duration ? `<p class="row-duration">${esc(x.duration)}</p>` : ""}</div>
+      </div>`;
+  }
+
+  function renderExperience() {
+    $("#experienceGroups").innerHTML = D.experience
+      .map((g, gi) => {
+        const items = g.items || [];
+        const head = `<h3 class="group-title">${esc(g.title)}</h3>`;
+        if ((g.display || (gi === 0 ? "list" : "cards")) === "cards") {
+          const cards = items.map((x, ii) => {
+            const role = (x.roles || [])[0];
+            return card({
+              path: `experience.${gi}.items.${ii}`, id: `exp-${slug(x.company)}`, title: x.company, badge: dateBadge(x),
+              text: x.summary || (role ? role.title : ""), meta: [x.location, x.duration].filter(Boolean).join(" · "),
+            });
+          });
+          return `<div class="exp-group">${head}<div class="carousel">${carousel(cards)}</div></div>`;
+        }
+        return `<div class="exp-group">${head}<div class="list">${items.map((x, ii) => experienceRow(x, `experience.${gi}.items.${ii}`)).join("")}</div></div>`;
+      })
+      .join("");
+  }
+
+  function logoHTML(logo = {}) {
+    if (!logo || !logo.src) return `<div class="cert-logo cert-logo-empty"></div>`;
+    const z = Number(logo.zoom) || 1, x = Number(logo.x) || 0, y = Number(logo.y) || 0;
+    return `<div class="cert-logo"><div class="cert-logo-inner" style="transform: translate(${x}%, ${y}%) scale(${z})">${media(logo.src, "")}</div></div>`;
+  }
+  function renderCertificates() {
+    $("#certCarousel").innerHTML = carousel(
+      D.certificates.map(
+        (c) => `
+      <article class="cert" id="cert-${slug(c.title)}">
+        ${c.pdf ? ext(c.pdf, ICON.clip, "cert-clip", `title="Open PDF copy" aria-label="Open PDF copy of ${esc(c.title)}"`) : ""}
+        ${logoHTML(c.logo)}
+        ${c.issuer ? `<p class="cert-issuer">${esc(c.issuer)}</p>` : ""}
+        <h3 class="cert-title">${esc(c.title)}</h3>
+        ${c.date ? `<p class="cert-date">Issued on ${esc(c.date)}</p>` : ""}
+        ${clean(c.tools).length ? `<div class="tags cert-tags">${clean(c.tools).map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>` : ""}
+        <div class="cert-foot">
+          ${c.verifyUrl ? ext(c.verifyUrl, "Verify", "btn btn-dark btn-sm") : ""}
+          ${c.credentialId ? `<p class="cert-id">Credential ID: ${esc(c.credentialId)}</p>` : ""}
+        </div>
+      </article>`
+      )
+    );
+  }
+
+  /* =========================================================
+     POPUPS
+     ========================================================= */
+  const stack = [];
+  function openOverlay(el) {
+    el.classList.add("is-open");
+    el.setAttribute("aria-hidden", "false");
+    if (!stack.includes(el)) stack.push(el);
+    document.body.classList.add("is-locked");
+  }
+  function closeOverlay(el) {
+    if (!el) return;
+    el.classList.remove("is-open");
+    el.setAttribute("aria-hidden", "true");
+    const i = stack.indexOf(el);
+    if (i > -1) stack.splice(i, 1);
+    if (!stack.length) document.body.classList.remove("is-locked");
+    if (el.id === "preview") el.innerHTML = "";
+  }
+  const closeAll = () => [...stack].forEach(closeOverlay);
+  const flash = (el) => { el.classList.add("is-flash"); setTimeout(() => el.classList.remove("is-flash"), 1600); };
+
+  /* ---------- image slider ---------- */
+  const slidesMarkup = (shots, fallback) =>
+    shots.length ? shots.map((sh) => `<figure class="slide">${media(sh.src, sh.title || "")}</figure>`).join("") : `<div class="slide">${fallback}</div>`;
+  const sliderFrame = (inner, extraBtn = "") => `
+    <div class="slides-viewport"><div class="slides-track">${inner}</div></div>
+    <button class="slide-arrow slide-prev" type="button" aria-label="Previous image">${ICON.left}</button>
+    <button class="slide-arrow slide-next" type="button" aria-label="Next image">${ICON.right}</button>
+    <div class="slide-dots"></div>${extraBtn}`;
+  function makeSlider(root, count, onChange) {
+    const track = $(".slides-track", root), prev = $(".slide-prev", root), next = $(".slide-next", root), dots = $(".slide-dots", root);
+    let index = 0;
+    root.classList.toggle("has-many", count > 1);
+    dots.innerHTML = count > 1 ? Array.from({ length: count }, (_, i) => `<button type="button" aria-label="Image ${i + 1}"></button>`).join("") : "";
+    function go(i) {
+      index = Math.max(0, Math.min(count - 1, i));
+      track.style.transform = `translateX(${-index * 100}%)`;
+      prev.disabled = index === 0;
+      next.disabled = index >= count - 1;
+      $$("button", dots).forEach((d, di) => d.classList.toggle("is-active", di === index));
+      onChange && onChange(index);
+    }
+    prev.onclick = () => go(index - 1);
+    next.onclick = () => go(index + 1);
+    dots.onclick = (e) => { const b = e.target.closest("button"); if (b) go($$("button", dots).indexOf(b)); };
+    let sx = null;
+    track.ontouchstart = (e) => (sx = e.touches[0].clientX);
+    track.ontouchend = (e) => {
+      if (sx === null) return;
+      const dx = e.changedTouches[0].clientX - sx;
+      if (Math.abs(dx) > 40) go(index + (dx < 0 ? 1 : -1));
+      sx = null;
+    };
+    go(0);
+    return { go, get index() { return index; } };
+  }
+  let detailSlider = null, lbSlider = null;
+
+  /* ---------- detail popup (services, projects, experience) ---------- */
+  function findExperience(name) {
+    for (let gi = 0; gi < D.experience.length; gi++) {
+      const ii = (D.experience[gi].items || []).findIndex((x) => same(x.company, name) || (x.brands || []).some((b) => same(b.name, name)));
+      if (ii > -1) return `experience.${gi}.items.${ii}`;
+    }
+    return null;
+  }
+  function chipGroup(title, items, kind) {
+    const list = clean(items);
+    if (!list.length) return "";
+    const chips = list
+      .map((t) => {
+        if (kind === "experience") { const p = findExperience(t); if (p) return `<button class="tag tag-link" type="button" data-open="${p}">${esc(t)}</button>`; }
+        if (kind === "projects") { const i = D.projects.findIndex((x) => same(x.title, t)); if (i > -1) return `<button class="tag tag-link" type="button" data-open="projects.${i}">${esc(t)}</button>`; }
+        if (kind === "certificates" && D.certificates.some((c) => same(c.title, t))) return `<button class="tag tag-link" type="button" data-cert="${esc(t)}">${esc(t)}</button>`;
+        return `<span class="tag">${esc(t)}</span>`;
+      })
+      .join("");
+    return `<div class="chip-group"><p class="group-label">${esc(title)}</p><div class="tags">${chips}</div></div>`;
+  }
+  function achievements(list = []) {
+    const items = (list || []).filter((a) => a.value || a.icon || a.label).slice(0, 3);
+    if (!items.length) return "";
+    return `<div class="achievements" style="--n:${items.length}">${items
+      .map((a) => `<div class="achievement"><div class="ach-main">${a.icon ? media(a.icon, a.label, "ach-icon") : esc(a.value)}</div>${a.label ? `<p class="ach-label">${esc(a.label)}</p>` : ""}</div>`)
+      .join("")}</div>`;
+  }
+  const closeBtn = `<button class="icon-btn" type="button" data-close aria-label="Close">${ICON.close}</button>`;
+
+  function info(item, root) {
+    if (root === "experience") {
+      return `
+        <div class="detail-head"><div>
+          <p class="detail-kicker">Experience ${dateBadge(item)}</p>
+          <h2 class="detail-title" id="detailTitle">${esc(item.company)}</h2>
+          ${item.location || item.duration ? `<p class="detail-meta">${esc([item.location, item.duration].filter(Boolean).join(" · "))}</p>` : ""}
+        </div>${closeBtn}</div>
+        ${item.url ? `<div class="actions">${ext(item.url, "Visit website", "btn btn-dark")}</div>` : ""}
+        ${(item.roles || []).filter((r) => r.title || r.summary).map((r) => `<div class="detail-role"><p class="role-title">${esc(r.title)}${r.period ? `<span class="role-period">${esc(r.period)}</span>` : ""}</p>${r.summary ? `<p class="detail-desc">${esc(r.summary)}</p>` : ""}</div>`).join("")}
+        ${achievements(item.achievements)}
+        ${(item.brands || []).some((b) => b.name) ? `<div class="chip-group"><p class="group-label">Brands</p><div class="tags">${brandChips(item.brands)}</div></div>` : ""}
+        ${chipGroup("Tools", item.tools)}
+        ${chipGroup("Skills", item.skills)}
+        ${chipGroup("Projects", item.projects, "projects")}
+        ${chipGroup("Certificates", item.certificates, "certificates")}
+        ${item.disclaimer ? `<p class="fine">${esc(item.disclaimer)}</p>` : ""}`;
+    }
+    const isProject = root === "projects" || root === "miniProjects";
+    return `
+      <div class="detail-head"><div>
+        <p class="detail-kicker">${isProject ? "Project" : "Service"} ${isProject ? statusBadge(item) : ""}</p>
+        <h2 class="detail-title" id="detailTitle">${esc(item.title)}</h2>
+      </div>${closeBtn}</div>
+      ${item.description ? `<p class="detail-desc">${esc(item.description)}</p>` : ""}
+      ${isProject ? projectButtons(item) : ""}
+      ${achievements(item.achievements)}
+      ${chipGroup("Tools", item.tools)}
+      ${chipGroup("Skills", item.skills)}
+      ${chipGroup(item.experienceLabel || "Experience", item.experience, "experience")}
+      ${chipGroup("Projects", item.projects, "projects")}
+      ${chipGroup("Certificates", item.certificates, "certificates")}
+      ${item.disclaimer ? `<p class="fine">${esc(item.disclaimer)}</p>` : ""}`;
+  }
+
+  function openDetail(path, slide = 0) {
+    const item = getAt(path);
+    if (!item) return;
+    const root = rootOf(path);
+    const el = $("#detail");
+    const shots = (item.screenshots || []).filter((s) => s.src);
+    const title = item.title || item.company || "";
+    el.innerHTML = `
+      <div class="backdrop" data-close></div>
+      <div class="detail${root === "projects" || root === "miniProjects" ? " reverse" : ""}" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+        <div class="detail-media">
+          <div class="frame slider" id="detailSlider">${sliderFrame(
+            slidesMarkup(shots, item.cover ? media(item.cover, title) : `<span class="frame-empty">Screenshots coming soon</span>`),
+            shots.length ? `<button class="frame-btn" type="button" data-expand aria-label="View bigger">${ICON.expand}</button>` : ""
+          )}</div>
+          <div class="shot-info" id="shotInfo"></div>
+        </div>
+        <div class="detail-info">${info(item, root)}</div>
+      </div>`;
+    const infoEl = $("#shotInfo", el);
+    detailSlider = makeSlider($("#detailSlider", el), Math.max(shots.length, 1), (i) => {
+      const sh = shots[i];
+      if (!sh) { infoEl.innerHTML = ""; return; }
+      const tags = [...clean(sh.projects), ...clean(sh.brands)].map((n) => `<span class="tag">${esc(n)}</span>`);
+      infoEl.innerHTML = `${sh.title ? `<h3 class="shot-title">${esc(sh.title)}</h3>` : ""}${sh.caption ? `<p class="shot-caption">${esc(sh.caption)}</p>` : ""}${tags.length ? `<div class="tags shot-tags">${tags.join("")}</div>` : ""}${sh.disclaimer ? `<p class="fine">${esc(sh.disclaimer)}</p>` : ""}`;
+    });
+    const expand = $("[data-expand]", el);
+    if (expand) expand.onclick = () => openLightbox(title, shots, detailSlider.index);
+    if (!el.classList.contains("is-open")) openOverlay(el);
+    $(".detail", el).scrollTop = 0;
+    detailSlider.go(slide);
+  }
+
+  function openLightbox(title, shots, start) {
+    const el = $("#lightbox");
+    el.innerHTML = `
+      <div class="backdrop backdrop-dark" data-close></div>
+      <div class="lb" role="dialog" aria-modal="true" aria-label="${esc(title)} screenshots">
+        <div class="lb-bar"><span class="lb-title" id="lbTitle"></span><span class="lb-count" id="lbCount"></span>
+          <button class="icon-btn icon-btn-dark" type="button" data-close aria-label="Close">${ICON.close}</button></div>
+        <div class="lb-frame slider" id="lbSlider">${sliderFrame(slidesMarkup(shots, ""))}</div>
+      </div>`;
+    lbSlider = makeSlider($("#lbSlider", el), shots.length, (i) => {
+      $("#lbTitle", el).textContent = shots[i]?.title || title;
+      $("#lbCount", el).textContent = shots.length > 1 ? `${i + 1} / ${shots.length}` : "";
+      detailSlider && detailSlider.go(i);
+    });
+    lbSlider.go(start);
+    openOverlay(el);
+  }
+
+  /* ---------- website preview (desktop / phone) ---------- */
+  let sbWidth = null;
+  function scrollbarWidth() {
+    if (sbWidth !== null) return sbWidth;
+    const d = document.createElement("div");
+    d.style.cssText = "position:absolute;top:-999px;width:100px;height:100px;overflow:scroll";
+    document.body.append(d);
+    sbWidth = d.offsetWidth - d.clientWidth;
+    d.remove();
+    return sbWidth;
+  }
+  function fitPhone() {
+    const stage = $("#pvStage"), phone = stage && $(".phone", stage);
+    if (!phone || !stage.classList.contains("is-mobile")) return;
+    const s = Math.min(1, (stage.clientHeight - 32) / 868, (stage.clientWidth - 32) / 414);
+    // zoom re-lays out and re-renders the page at the smaller size, so text stays sharp
+    phone.style.zoom = s;
+  }
+  window.addEventListener("resize", fitPhone);
+  function openPreview(url, title) {
+    const el = $("#preview");
+    const now = new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }).replace(/\s?[AP]M$/i, "");
+    el.innerHTML = `
+      <div class="backdrop backdrop-dark" data-close></div>
+      <div class="pv" role="dialog" aria-modal="true" aria-label="Preview ${esc(title)}">
+        <div class="pv-bar">
+          <span class="pv-title">${esc(title)}</span>
+          <div class="pv-toggle" role="group" aria-label="Device">
+            <button type="button" data-device="desktop">${ICON.desktop}<span>Desktop</span></button>
+            <button type="button" data-device="mobile">${ICON.phone}<span>Mobile</span></button>
+          </div>
+          ${ext(url, "Open in new tab", "pv-open")}
+          <button class="icon-btn icon-btn-dark" type="button" data-close aria-label="Close">${ICON.close}</button>
+        </div>
+        <div class="pv-stage" id="pvStage">
+          <div class="pv-desktop"></div>
+          <div class="phone" style="--sb:${scrollbarWidth()}px"><div class="phone-screen">
+            <div class="phone-status"><span>${esc(now)}</span><span class="phone-island"></span>
+              <span class="phone-icons" aria-hidden="true"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 26 12"><rect x="0.5" y="0.5" width="22" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".45"/><rect x="2.5" y="2.5" width="16" height="7" rx="1.6"/><rect x="24" y="4" width="1.6" height="4" rx=".8" opacity=".45"/></svg></span></div>
+            <div class="phone-viewport"></div><div class="phone-home"></div>
+          </div></div>
+        </div>
+      </div>`;
+    const frame = document.createElement("iframe");
+    frame.src = url;
+    frame.title = `${title} preview`;
+    frame.referrerPolicy = "no-referrer";
+    const stage = $("#pvStage", el);
+    const setDevice = (device) => {
+      $$("[data-device]", el).forEach((x) => x.classList.toggle("is-active", x.dataset.device === device));
+      stage.classList.toggle("is-mobile", device === "mobile");
+      const target = $(device === "mobile" ? ".phone-viewport" : ".pv-desktop", el);
+      if (frame.parentNode !== target) target.append(frame);
+      fitPhone();
+    };
+    el.querySelector(".pv-toggle").onclick = (e) => { const b = e.target.closest("[data-device]"); if (b) setDevice(b.dataset.device); };
+    openOverlay(el);
+    setDevice(window.innerWidth < 700 ? "mobile" : "desktop");
+  }
+
+  /* ---------- contact popup ---------- */
+  function openContact() {
+    const s = D.site;
+    const el = $("#contact");
+    const dl = (url, label) =>
+      url ? ext(url, `${ICON.download}<span>${label}</span>`, "cv-btn", "download") : "";
+    const downloads = [dl(s.cvUrl, "Download Curriculum Vitae (CV)"), dl(s.resumeUrl, "Download Resume")].filter(Boolean).join("");
+    el.innerHTML = `
+      <div class="backdrop" data-close></div>
+      <div class="contact" role="dialog" aria-modal="true" aria-labelledby="contactTitle">
+        <div class="detail-head"><h2 class="contact-title" id="contactTitle">Get in touch</h2>${closeBtn}</div>
+        <p class="contact-sub">The fastest way to reach me is email.</p>
+        ${s.email ? `<div class="email-box"><a href="mailto:${esc(s.email)}">${ICON.mail}<span>${esc(s.email)}</span></a><button type="button" class="icon-btn" id="copyEmail" aria-label="Copy email address" title="Copy">${ICON.copy}</button></div>` : ""}
+        ${downloads ? `<div class="cv-btns">${downloads}</div>` : ""}
+        <div class="contact-links">${linkChips(false)}</div>
+      </div>`;
+    const copy = $("#copyEmail", el);
+    if (copy)
+      copy.onclick = async () => {
+        try { await navigator.clipboard.writeText(s.email); copy.innerHTML = ICON.check; setTimeout(() => (copy.innerHTML = ICON.copy), 1500); } catch (_) {}
+      };
+    openOverlay(el);
+  }
+
+  /* ---------- one click handler for the page ---------- */
+  function goToCert(name) {
+    closeAll();
+    const el = document.getElementById(`cert-${slug(name)}`);
+    if (el) { el.scrollIntoView({ block: "center", inline: "center" }); flash(el); }
+  }
+  document.addEventListener("click", (e) => {
+    const t = e.target;
+    const closer = t.closest("[data-close]");
+    if (closer) return closeOverlay(closer.closest(".overlay"));
+    if (t.closest("[data-contact]")) return openContact();
+    const pv = t.closest("[data-preview]");
+    if (pv) { e.preventDefault(); return openPreview(pv.dataset.preview, pv.dataset.title || ""); }
+    const cert = t.closest("[data-cert]");
+    if (cert) return goToCert(cert.dataset.cert);
+    if (t.closest("a")) return;
+    const op = t.closest("[data-open]");
+    if (op) openDetail(op.dataset.open);
+  });
+  document.addEventListener("keydown", (e) => {
+    const top = stack[stack.length - 1];
+    if (e.key === "Escape" && top) return closeOverlay(top);
+    if ((e.key === "Enter" || e.key === " ") && e.target.matches(".row[data-open], .mini-row[data-open]")) { e.preventDefault(); openDetail(e.target.dataset.open); }
+    if (top && (e.key === "ArrowLeft" || e.key === "ArrowRight")) {
+      const d = e.key === "ArrowRight" ? 1 : -1;
+      if (top.id === "lightbox" && lbSlider) lbSlider.go(lbSlider.index + d);
+      else if (top.id === "detail" && detailSlider) detailSlider.go(detailSlider.index + d);
+    }
+  });
+
+  /* ---------------- go ---------------- */
+  renderHeader();
+  renderHero();
+  renderStats();
+  renderAreas();
+  renderProjects();
+  renderExperience();
+  renderCertificates();
+  $$(".carousel").forEach(wireCarousel);
+})();

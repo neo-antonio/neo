@@ -12,7 +12,6 @@ window.SITE_DATA = {
     "intro": "I help grow and sustain your brand with user acquisition, customer lifecycle management, and performance marketing powered by martech and automations.",
     "heroImage": "assets/onigiri_office.jpeg",
     "logo": "assets/icons/onigiri-logo.png",
-    "email": "neoantonio.work@gmail.com",
     "links": [
       {
         "label": "LinkedIn",
@@ -28,10 +27,17 @@ window.SITE_DATA = {
         "label": "Blog",
         "icon": "blog",
         "url": "https://neushimo.com"
+      },
+      {
+        "label": "Facebook",
+        "icon": "facebook",
+        "url": "https://facebook.com/neoantonio.work",
+        "header": false
       }
     ],
     "cvUrl": "",
-    "resumeUrl": ""
+    "resumeUrl": "",
+    "email": "hello@neoantonio.com"
   },
   "services": [
     {
@@ -39,64 +45,121 @@ window.SITE_DATA = {
       "title": "Paid Advertising",
       "cover": "",
       "description": "End-to-end paid acquisition across Google, Meta and TikTok: account setup, conversion tracking, campaign structure, creative testing, budgeting and scaling. Built a Google Ads account from scratch with GTM tracking for Rapide.ph, ran 100+ Meta ads a month across four brands at Blue Aurora Solutions, and drove first-time purchasers for Pick.A.Roo at Agile Digital Ventures.",
-      "screenshots": [],
+      "screenshots": [
+        {
+          "chart": "pickaroo-cac-clv",
+          "src": "",
+          "title": "Pick.A.Roo's Google Ads Performance (February 2026)",
+          "caption": "Pick.A.Roo's tracking was messy through 2023–2024, and no one managed performance marketing from January to mid-September 2025, when customer acquisition cost (CAC) reached its peak. After I took over, CAC dropped sharply within the first month and kept falling until it came close to the CLV benchmark (one-third of customer lifetime value, an industry standard) by January 2026. In February, cost per sign-up and CAC fell further, and by early March CAC was well below the benchmark. The campaign was then stopped early after management set a target CAC far below the CLV benchmark.",
+          "audio": "assets/audio/pickaroo paid media.mp3",
+          "disclaimer": "",
+          "projects": [],
+          "brands": [
+            "Pick.A.Roo"
+          ],
+          "note": "I'm not allowed to reveal exact figures under a non-disclosure agreement (NDA). The values shown are adjusted from the real numbers but follow the same trend.",
+          "noteLabel": "Adjusted data"
+        },
+        {
+          "chart": "pickaroo-feb-2026",
+          "src": "",
+          "title": "Pick.A.Roo's Google Ads Performance (February 2026)",
+          "caption": "Pick.A.Roo's tracking was messy through 2023–2024, and no one managed performance marketing from January to mid-September 2025, when customer acquisition cost (CAC) reached its peak. After I took over, CAC dropped sharply within the first month and kept falling until it came close to the CLV benchmark (one-third of customer lifetime value, an industry standard) by January 2026. In February, cost per sign-up and CAC fell further, and by early March CAC was well below the benchmark. The campaign was then stopped early after management set a target CAC far below the CLV benchmark.",
+          "audio": "assets/audio/pickaroo paid media.mp3",
+          "disclaimer": "",
+          "projects": [],
+          "brands": [
+            "Pick.A.Roo"
+          ],
+          "note": "I'm not allowed to reveal exact figures under a non-disclosure agreement (NDA). The values shown are adjusted from the real numbers but follow the same trend.",
+          "noteLabel": "Adjusted data"
+        }
+      ],
       "achievements": [
         {
-          "value": "11.2x",
+          "value": "13x",
           "icon": "",
-          "label": "ROAS on B2C Google Ads*"
+          "label": "ROAS on Google Ads¹"
         },
         {
           "value": "₱220",
           "icon": "",
-          "label": "CAC across Meta, TikTok & Google"
+          "label": "CAC on Google Ads²"
         },
         {
           "value": "100+",
           "icon": "",
-          "label": "ads published monthly"
+          "label": "ad media published monthly³"
         }
       ],
       "tools": [
         "Google Ads",
         "Meta Ads",
         "TikTok Ads",
-        "Google Tag Manager",
-        "AppsFlyer"
+        "Apple Ads",
+        "AppLovin",
+        "Pokkt",
+        "GTM",
+        "AppsFlyer",
+        "Shopify",
+        "Meta Pixel"
       ],
       "skills": [
         "Media Buying",
         "User Acquisition",
-        "Conversion Tracking"
+        "Conversion Tracking",
+        "Programmatic Advertising"
       ],
       "experience": [
         "Rapide.ph",
-        "Blue Aurora Solutions Inc.",
-        "Agile Digital Ventures Inc."
+        "FlowerStore.ph",
+        "Potico.ph",
+        "Potico.sg",
+        "Bull Audio",
+        "Pick.A.Roo",
+        "Boozy.ph"
       ],
       "projects": [],
       "certificates": [],
-      "disclaimer": "*lower",
+      "disclaimer": "¹ ² Best results achieved in a February 2026 app install campaign, USP with no offer.\n³ A mix of static and video ads across FlowerStore.ph, Potico.ph and Potico.sg.",
       "icon": "megaphone",
       "tint": "rose",
-      "lead": "Acquire customers profitably.",
-      "text": "Search, social and app campaigns built from scratch, tracked properly and scaled on ROAS."
+      "lead": "Acquire high-value customers.",
+      "text": "I set up web, app and lead-generation campaigns and strategies from scratch, with automated reports, dashboards, and ongoing optimization and retargeting.",
+      "experienceLabel": "Brands",
+      "mediaLabel": "Case Reviews",
+      "filesTitle": "More files on paid media",
+      "files": [
+        {
+          "name": "Google Ads Plan (Mar 2026)",
+          "type": "pdf",
+          "url": "assets/files/Boozy Ads March 2026 Google Ads Plan.pdf",
+          "brand": "Boozy.ph",
+          "description": "Boozy.ph started as a standalone Shopify store and now runs as an integrated store inside Pick.A.Roo. In this proposal, I assessed the Shopify and Meta Pixel connection and the fixes it needed, then outlined a Google Ads strategy for a web search campaign, covering competitor research from public data, the media to use and budget distribution.",
+          "tools": [
+            "Google Ads",
+            "Shopify",
+            "Meta Pixel"
+          ],
+          "notices": [
+            {
+              "icon": "lock",
+              "text": "Some specific figures in this file have been redacted as part of a non-disclosure agreement (NDA)."
+            },
+            {
+              "icon": "info",
+              "text": "This presentation was a proposal, not the final marketing strategy. All competitive analysis uses publicly available data."
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "analytics",
-      "title": "Analytics & Report",
+      "title": "Analytics & Reporting",
       "cover": "",
       "description": "Tracking setup, funnel analysis and reporting that teams can act on. Analyzing conversion drop-offs in GA4, product behavior and heatmaps in Amplitude, and building dashboards in Looker Studio, PowerBI and AppScript web apps.",
-      "screenshots": [
-        {
-          "src": "assets/Court-Vision-Thumbnails-5-.png",
-          "title": "",
-          "caption": "",
-          "disclaimer": "",
-          "projects": [],
-          "brands": []
-        }
-      ],
+      "screenshots": [],
       "achievements": [],
       "tools": [
         "GA4",
@@ -111,22 +174,19 @@ window.SITE_DATA = {
         "Dashboards",
         "Forecasting"
       ],
-      "experience": [
-        "Rapide.ph",
-        "Blue Aurora Solutions Inc.",
-        "Agile Digital Ventures Inc."
-      ],
+      "experience": [],
       "projects": [],
       "certificates": [],
       "disclaimer": "",
       "icon": "chart",
       "tint": "blue",
-      "lead": "Know what is working.",
-      "text": "Tracking, funnel analysis and dashboards your team can act on, without manual pulls."
+      "lead": "Know what's working.",
+      "text": "Get custom dashboards, ad data analysis, customer journey funnels and any other metrics your business needs.",
+      "files": []
     },
     {
       "id": "offline-b2b",
-      "title": "Offline Ads & B2B Partnerships",
+      "title": "Offline Ads & Partnerships",
       "cover": "",
       "description": "Revenue from brand partnerships: offline sampling projects, in-app ad space sold through Osmos, KOL and influencer contracts, and the research and pitch decks behind them.",
       "screenshots": [],
@@ -148,8 +208,12 @@ window.SITE_DATA = {
         "Pitch Decks"
       ],
       "experience": [
-        "Agile Digital Ventures Inc.",
-        "Blue Aurora Solutions Inc."
+        "Pick.A.Roo",
+        "Boozy.ph",
+        "FlowerStore.ph",
+        "Potico.ph",
+        "Potico.sg",
+        "Bull Audio"
       ],
       "projects": [],
       "certificates": [],
@@ -157,7 +221,8 @@ window.SITE_DATA = {
       "icon": "handshake",
       "tint": "peach",
       "lead": "Grow beyond digital.",
-      "text": "Sampling programs, in-app ad sales and KOL partnerships that bring in revenue."
+      "text": "I handle sampling programs, in-app ad sales and KOL partnerships that bring in revenue.",
+      "experienceLabel": "Brands"
     },
     {
       "id": "lifecycle",
@@ -176,7 +241,8 @@ window.SITE_DATA = {
         "Voucher Flows"
       ],
       "experience": [
-        "Agile Digital Ventures Inc."
+        "Pick.A.Roo",
+        "Boozy.ph"
       ],
       "projects": [],
       "certificates": [],
@@ -184,7 +250,8 @@ window.SITE_DATA = {
       "icon": "loop",
       "tint": "mint",
       "lead": "Keep customers coming back.",
-      "text": "Email, push, SMS and voucher flows triggered by real customer behavior."
+      "text": "I plan email, SMS and voucher flows triggered by real customer behavior to reduce churn and grow higher-value customers.",
+      "experienceLabel": "Brands"
     },
     {
       "id": "creatives",
@@ -218,7 +285,10 @@ window.SITE_DATA = {
         "AI Media Generation"
       ],
       "experience": [
-        "Blue Aurora Solutions Inc.",
+        "FlowerStore.ph",
+        "Potico.ph",
+        "Potico.sg",
+        "Bull Audio",
         "Churro Crema",
         "Court Vision"
       ],
@@ -227,8 +297,9 @@ window.SITE_DATA = {
       "disclaimer": "",
       "icon": "pen",
       "tint": "lilac",
-      "lead": "Creative that performs.",
-      "text": "Ad creatives, social posts, short-form video and AI-generated media for fast testing."
+      "lead": "Simple creatives and mockups.",
+      "text": "I write briefs and make mockups for ads, social posts, short-form videos and AI-generated media, with variations for fast testing.",
+      "experienceLabel": "Brands"
     },
     {
       "id": "copy-seo",
@@ -260,8 +331,9 @@ window.SITE_DATA = {
       "disclaimer": "",
       "icon": "text",
       "tint": "sage",
-      "lead": "Get found.",
-      "text": "Content written and optimized for search and AI answer engines."
+      "lead": "Get your content found.",
+      "text": "I write ad and social media copy that works, optimized for search and AI answer engines, not just spun out by an AI chatbot.",
+      "experienceLabel": "Brands"
     }
   ],
   "projects": [
@@ -302,7 +374,64 @@ window.SITE_DATA = {
         }
       ],
       "description": "A food and nutrition tracker for logging meals, macros and daily intake, with an AI food lookup and a library of saved foods.",
-      "screenshots": [],
+      "screenshots": [
+        {
+          "src": "assets/project/eatshimo 1.png",
+          "title": "",
+          "caption": "",
+          "disclaimer": "",
+          "projects": [],
+          "brands": []
+        },
+        {
+          "src": "assets/project/eatshimo 2.png",
+          "title": "",
+          "caption": "",
+          "disclaimer": "",
+          "projects": [],
+          "brands": []
+        },
+        {
+          "src": "assets/project/eatshimo 3.png",
+          "title": "",
+          "caption": "",
+          "disclaimer": "",
+          "projects": [],
+          "brands": []
+        },
+        {
+          "src": "assets/project/eatshimo 4.png",
+          "title": "",
+          "caption": "",
+          "disclaimer": "",
+          "projects": [],
+          "brands": []
+        },
+        {
+          "src": "assets/project/eatshimo 5.png",
+          "title": "",
+          "caption": "",
+          "disclaimer": "",
+          "projects": [],
+          "brands": []
+        },
+        {
+          "src": "assets/project/eatshimo 6.png",
+          "title": "",
+          "caption": "",
+          "disclaimer": "",
+          "projects": [],
+          "brands": []
+        },
+        {
+          "src": "assets/project/eatshimo 7.png",
+          "title": "",
+          "caption": "",
+          "disclaimer": "",
+          "projects": [],
+          "brands": []
+        }
+      ],
       "achievements": [],
       "tools": [],
       "skills": [
@@ -346,7 +475,7 @@ window.SITE_DATA = {
       "description": "ShrimGen lets you run an offline AI chatbot right in your browser, using models like Llama, Qwen and Gemma.",
       "screenshots": [
         {
-          "src": "https://neushimo.com/wp-content/uploads/2026/09/shrimgen-features-3.png",
+          "src": "assets/project/shrimgen 1.png",
           "title": "",
           "caption": "",
           "disclaimer": "",
@@ -354,7 +483,7 @@ window.SITE_DATA = {
           "brands": []
         },
         {
-          "src": "https://neushimo.com/wp-content/uploads/2026/09/shrimgen-features-2.png",
+          "src": "assets/project/shrimgen 2.png",
           "title": "",
           "caption": "",
           "disclaimer": "",
@@ -362,7 +491,7 @@ window.SITE_DATA = {
           "brands": []
         },
         {
-          "src": "https://neushimo.com/wp-content/uploads/2026/09/shrimgen-features-4.png",
+          "src": "assets/project/shrimgen 3.png",
           "title": "",
           "caption": "",
           "disclaimer": "",
@@ -370,7 +499,7 @@ window.SITE_DATA = {
           "brands": []
         },
         {
-          "src": "https://neushimo.com/wp-content/uploads/2026/09/shrimgen-features-1.png",
+          "src": "assets/project/shrimgen 4.png",
           "title": "",
           "caption": "",
           "disclaimer": "",
@@ -378,7 +507,7 @@ window.SITE_DATA = {
           "brands": []
         },
         {
-          "src": "https://neushimo.com/wp-content/uploads/2026/09/shrimgen-features-6.png",
+          "src": "assets/project/shrimgen 5.png",
           "title": "",
           "caption": "",
           "disclaimer": "",
@@ -576,10 +705,19 @@ window.SITE_DATA = {
               "summary": "In charge of passenger acquisition and generating demand through paid media, campaigns and customer lifecycle flows. Manages performance marketing in paid ads, including programmatic and DSP channels, and helps ideate social media content."
             }
           ],
-          "screenshots": [],
           "achievements": [],
-          "tools": [],
-          "skills": [],
+          "tools": [
+            "Google Ads",
+            "Meta Ads",
+            "TikTok Ads"
+          ],
+          "skills": [
+            "Passenger Acquisition",
+            "Demand Generation",
+            "Programmatic Advertising",
+            "Customer Lifecycle",
+            "Social Media Content"
+          ],
           "projects": [],
           "certificates": []
         },
@@ -603,10 +741,19 @@ window.SITE_DATA = {
               "summary": "Freelance consultant for B2C Google Ads campaigns, achieving a ₱215 CPA and 11.2x ROAS that generated ₱1.6M gross revenue. Set up the Google Ads account from scratch with GTM conversion tracking, started with Search and scaled with Performance Max, and analyzed funnel performance and conversion drop-offs in GA4."
             }
           ],
-          "screenshots": [],
           "achievements": [],
-          "tools": [],
-          "skills": [],
+          "tools": [
+            "Google Ads",
+            "Google Tag Manager",
+            "GA4",
+            "Looker Studio"
+          ],
+          "skills": [
+            "Search Campaigns",
+            "Performance Max",
+            "Conversion Tracking",
+            "Funnel Analysis"
+          ],
           "projects": [],
           "certificates": []
         },
@@ -642,10 +789,21 @@ window.SITE_DATA = {
               "summary": "Handled both organic and paid channels. Interim Facebook Social Media Manager for 3 months, publishing 300+ posts and stories monthly. Ideated, requested, edited and published 100+ ads monthly, keeping CPA below $5 and CIR below 20% in Meta Ads. Also involved in TikTok and Google Ads campaigns, KOL and influencer marketing, content shoots and campaign planning."
             }
           ],
-          "screenshots": [],
           "achievements": [],
-          "tools": [],
-          "skills": [],
+          "tools": [
+            "Meta Ads",
+            "TikTok Ads",
+            "Google Ads",
+            "GA4",
+            "Canva"
+          ],
+          "skills": [
+            "Social Media Management",
+            "Ad Creatives",
+            "KOL & Influencer Marketing",
+            "Content Shoots",
+            "Campaign Planning"
+          ],
           "projects": [],
           "certificates": []
         },
@@ -678,10 +836,26 @@ window.SITE_DATA = {
               "summary": "Managed end-to-end user acquisition campaigns across Meta, TikTok and Google Ads, driving 100+ monthly first-time purchasers at ₱220 CAC and 13x ROAS. Managed budgeting, testing and funnel optimization, and assisted retention campaigns while tracking performance in GA4, Klaviyo and MoEngage."
             }
           ],
-          "screenshots": [],
           "achievements": [],
-          "tools": [],
-          "skills": [],
+          "tools": [
+            "Google Ads",
+            "Meta Ads",
+            "TikTok Ads",
+            "GA4",
+            "Klaviyo",
+            "MoEngage",
+            "Osmos",
+            "Canva"
+          ],
+          "skills": [
+            "User Acquisition",
+            "Budgeting",
+            "Funnel Optimization",
+            "Retention",
+            "B2B Partnerships",
+            "Ad Sales",
+            "Project Management"
+          ],
           "projects": [],
           "certificates": []
         }
@@ -706,12 +880,24 @@ window.SITE_DATA = {
               "summary": "Founded and manages neushimo.com, a blog and content platform with ~500 weekly active visitors. Responsible for the full web design, content creation and site management, overseeing every part of the platform's operation and user experience."
             }
           ],
-          "screenshots": [],
           "achievements": [],
-          "tools": [],
-          "skills": [],
+          "tools": [
+            "WordPress",
+            "Google Search Console"
+          ],
+          "skills": [
+            "Web Design",
+            "Content Writing",
+            "SEO",
+            "Site Management"
+          ],
           "projects": [],
-          "certificates": []
+          "certificates": [],
+          "legacy": {
+            "url": "assets/brands/neushimo.html",
+            "label": "Legacy website",
+            "title": "Neushimo (legacy version)"
+          }
         },
         {
           "company": "Churro Crema",
@@ -728,10 +914,18 @@ window.SITE_DATA = {
               "summary": "Founded and managed a sole proprietorship food business in Tondo that generated ₱150,000+ in sales as part of an OJT requirement. Led marketing, social media and design in Canva, while handling operations, basic accounting and staff management. Gained end-to-end experience in business operations, customer engagement and sales."
             }
           ],
-          "screenshots": [],
           "achievements": [],
-          "tools": [],
-          "skills": [],
+          "tools": [
+            "Canva",
+            "Facebook"
+          ],
+          "skills": [
+            "Social Media Marketing",
+            "Graphic Design",
+            "Operations",
+            "Basic Accounting",
+            "Staff Management"
+          ],
           "projects": [],
           "certificates": []
         },
@@ -750,10 +944,19 @@ window.SITE_DATA = {
               "summary": "A Manila-based NBA card collecting and reselling brand run by five friends. We buy, sell and trade NBA cards nationwide through Facebook, shipping locally via LBC, Lalamove and J&T and internationally via DHL, and share the hobby through vlogs. I designed the brand identity and social media posts, and built the app the team uses to track sales, trades and finances."
             }
           ],
-          "screenshots": [],
           "achievements": [],
-          "tools": [],
-          "skills": [],
+          "tools": [
+            "Canva",
+            "AppScript",
+            "Claude Code",
+            "Facebook"
+          ],
+          "skills": [
+            "Brand Design",
+            "Social Media Design",
+            "App Development",
+            "Sales & Trading"
+          ],
           "projects": [],
           "certificates": []
         }

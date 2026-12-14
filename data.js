@@ -49,30 +49,30 @@ window.SITE_DATA = {
         {
           "chart": "pickaroo-cac-clv",
           "src": "",
-          "title": "Pick.A.Roo's Google Ads Performance (February 2026)",
-          "caption": "Pick.A.Roo's tracking was messy through 2023–2024, and no one managed performance marketing from January to mid-September 2025, when customer acquisition cost (CAC) reached its peak. After I took over, CAC dropped sharply within the first month and kept falling until it came close to the CLV benchmark (one-third of customer lifetime value, an industry standard) by January 2026. In February, cost per sign-up and CAC fell further, and by early March CAC was well below the benchmark. The campaign was then stopped early after management set a target CAC far below the CLV benchmark.",
-          "audio": "assets/audio/pickaroo paid media.mp3",
+          "title": "Brand A's Google Ads Performance",
+          "caption": "Brand A's tracking was messy in years 1 and 2, and no one managed its performance marketing for most of year 3, when customer acquisition cost (CAC) peaked. After I took over, CAC dropped sharply within a month and reached the CLV benchmark (one-third of customer lifetime value) by early year 4, then fell well below it, up to 3x lower. Unfortunately, the campaign was stopped early when management asked for a $0.40–$0.70 (~₱24–₱42) CAC, a target I considered impossible for an app campaign.",
+          "audio": "assets/audio/paid media.mp3",
           "disclaimer": "",
           "projects": [],
           "brands": [
-            "Pick.A.Roo"
+            "Brand A"
           ],
-          "note": "I'm not allowed to reveal exact figures under a non-disclosure agreement (NDA). The values shown are adjusted from the real numbers but follow the same trend.",
-          "noteLabel": "Adjusted data"
+          "note": "This case study comes from an anonymized brand. The figures are adjusted, but they stay faithful to the real campaign's results and trends.",
+          "noteLabel": "Anonymized data"
         },
         {
           "chart": "pickaroo-feb-2026",
           "src": "",
-          "title": "Pick.A.Roo's Google Ads Performance (February 2026)",
-          "caption": "Pick.A.Roo's tracking was messy through 2023–2024, and no one managed performance marketing from January to mid-September 2025, when customer acquisition cost (CAC) reached its peak. After I took over, CAC dropped sharply within the first month and kept falling until it came close to the CLV benchmark (one-third of customer lifetime value, an industry standard) by January 2026. In February, cost per sign-up and CAC fell further, and by early March CAC was well below the benchmark. The campaign was then stopped early after management set a target CAC far below the CLV benchmark.",
-          "audio": "assets/audio/pickaroo paid media.mp3",
+          "title": "Brand A's Google Ads Performance",
+          "caption": "Brand A's tracking was messy in years 1 and 2, and no one managed its performance marketing for most of year 3, when customer acquisition cost (CAC) peaked. After I took over, CAC dropped sharply within a month and reached the CLV benchmark (one-third of customer lifetime value) by early year 4, then fell well below it, up to 3x lower. Unfortunately, the campaign was stopped early when management asked for a $0.40–$0.70 (~₱24–₱42) CAC, a target I considered impossible for an app campaign.",
+          "audio": "assets/audio/paid media.mp3",
           "disclaimer": "",
           "projects": [],
           "brands": [
-            "Pick.A.Roo"
+            "Brand A"
           ],
-          "note": "I'm not allowed to reveal exact figures under a non-disclosure agreement (NDA). The values shown are adjusted from the real numbers but follow the same trend.",
-          "noteLabel": "Adjusted data"
+          "note": "This case study comes from an anonymized brand. The figures are adjusted, but they stay faithful to the real campaign's results and trends.",
+          "noteLabel": "Anonymized data"
         }
       ],
       "achievements": [
@@ -156,10 +156,53 @@ window.SITE_DATA = {
     },
     {
       "id": "analytics",
-      "title": "Analytics & Reporting",
+      "title": "Research & Analytics",
       "cover": "",
       "description": "Tracking setup, funnel analysis and reporting that teams can act on. Analyzing conversion drop-offs in GA4, product behavior and heatmaps in Amplitude, and building dashboards in Looker Studio, PowerBI and AppScript web apps.",
-      "screenshots": [],
+      "screenshots": [
+        {
+          "chart": "brandb-spend-purchase",
+          "src": "",
+          "title": "Brand B: Spend and Purchases",
+          "caption": "I launched Brand B's search campaign in April, then added Performance Max once it had enough conversions, which let me scale from May to July. In August, Google's Smart Bidding update made budget-limited campaigns bid toward their stated CPA and ROAS targets instead of winning cheaper clicks. Smaller accounts like Brand B took a hit: cost per click rose and purchases dropped. By reworking bidding and targeting and tracking keywords daily, I brought performance back by November. A dedicated dashboard made that possible. I moved reporting from Looker Studio to a custom web app that uses AppScript to pull Google Ads results daily and paid funnel drop-offs from GA4, so I spent my time optimizing instead of filling in reports.",
+          "note": "This case study comes from an anonymized brand. The figures are adjusted, but they stay faithful to the real campaign's results and trends.",
+          "noteLabel": "Anonymized data",
+          "disclaimer": "",
+          "projects": [],
+          "brands": [
+            "Brand B"
+          ],
+          "audio": "assets/audio/analytics.mp3"
+        },
+        {
+          "chart": "brandb-clicks",
+          "src": "",
+          "title": "Brand B: Click Performance",
+          "caption": "I launched Brand B's search campaign in April, then added Performance Max once it had enough conversions, which let me scale from May to July. In August, Google's Smart Bidding update made budget-limited campaigns bid toward their stated CPA and ROAS targets instead of winning cheaper clicks. Smaller accounts like Brand B took a hit: cost per click rose and purchases dropped. By reworking bidding and targeting and tracking keywords daily, I brought performance back by November. A dedicated dashboard made that possible. I moved reporting from Looker Studio to a custom web app that uses AppScript to pull Google Ads results daily and paid funnel drop-offs from GA4, so I spent my time optimizing instead of filling in reports.",
+          "note": "This case study comes from an anonymized brand. The figures are adjusted, but they stay faithful to the real campaign's results and trends.",
+          "noteLabel": "Anonymized data",
+          "disclaimer": "",
+          "projects": [],
+          "brands": [
+            "Brand B"
+          ],
+          "audio": "assets/audio/analytics.mp3"
+        },
+        {
+          "chart": "brandb-funnel",
+          "src": "",
+          "title": "Brand B: Paid Funnel Conversion",
+          "caption": "I launched Brand B's search campaign in April, then added Performance Max once it had enough conversions, which let me scale from May to July. In August, Google's Smart Bidding update made budget-limited campaigns bid toward their stated CPA and ROAS targets instead of winning cheaper clicks. Smaller accounts like Brand B took a hit: cost per click rose and purchases dropped. By reworking bidding and targeting and tracking keywords daily, I brought performance back by November. A dedicated dashboard made that possible. I moved reporting from Looker Studio to a custom web app that uses AppScript to pull Google Ads results daily and paid funnel drop-offs from GA4, so I spent my time optimizing instead of filling in reports.",
+          "note": "This case study comes from an anonymized brand. The figures are adjusted, but they stay faithful to the real campaign's results and trends.",
+          "noteLabel": "Anonymized data",
+          "disclaimer": "",
+          "projects": [],
+          "brands": [
+            "Brand B"
+          ],
+          "audio": "assets/audio/analytics.mp3"
+        }
+      ],
       "achievements": [],
       "tools": [
         "GA4",
@@ -182,7 +225,66 @@ window.SITE_DATA = {
       "tint": "blue",
       "lead": "Know what's working.",
       "text": "Get custom dashboards, ad data analysis, customer journey funnels and any other metrics your business needs.",
-      "files": []
+      "files": [
+        {
+          "name": "Franchising Proposal and Plan (2024)",
+          "type": "pdf",
+          "url": "assets/files/Franchising Proposal and Plan - Potato Corner (2024).pdf",
+          "brand": "Potato Corner",
+          "description": "An academic paper with a franchising proposal and plan for Potato Corner.",
+          "tools": [],
+          "notices": [
+            {
+              "icon": "info",
+              "text": "Academic paper, written for school. It is not affiliated with or endorsed by the brand."
+            }
+          ]
+        },
+        {
+          "name": "Strategic Initiative Portfolio (2024)",
+          "type": "pdf",
+          "url": "assets/files/Strategic Initiative Portfolio - San Miguel Corporation (2024).pdf",
+          "brand": "San Miguel Corporation",
+          "description": "An academic paper mapping a portfolio of strategic initiatives for San Miguel Corporation.",
+          "tools": [],
+          "notices": [
+            {
+              "icon": "info",
+              "text": "Academic paper, written for school. It is not affiliated with or endorsed by the brand."
+            }
+          ]
+        },
+        {
+          "name": "Strategic Management Plan (2025)",
+          "type": "pdf",
+          "url": "assets/files/Strategic Management Plan - PXP Energy (2025).pdf",
+          "brand": "PXP Energy",
+          "description": "An academic paper with a strategic management plan for PXP Energy.",
+          "tools": [],
+          "notices": [
+            {
+              "icon": "info",
+              "text": "Academic paper, written for school. It is not affiliated with or endorsed by the brand."
+            }
+          ]
+        },
+        {
+          "name": "Supply Chain Management Case Studies (2024)",
+          "type": "pdf",
+          "url": "assets/files/Supply Chain Management - Case Studies (2024).pdf",
+          "brand": "",
+          "description": "An academic paper of supply chain management case studies.",
+          "tools": [],
+          "notices": [
+            {
+              "icon": "info",
+              "text": "Academic paper, written for school."
+            }
+          ]
+        }
+      ],
+      "filesTitle": "Research papers",
+      "mediaLabel": "Case Reviews"
     },
     {
       "id": "offline-b2b",
@@ -387,7 +489,7 @@ window.SITE_DATA = {
           "scanLabel": ""
         }
       ],
-      "description": "Eatshimo is a free, open-source calorie and fitness tracker with no ads, subscriptions or tracking. Log meals from your own editable food library, adjust portions by grams, and follow your progress with charts and statistics. It also has a fasting timer, a food moderation tracker that sets cooldowns for foods like sugary drinks, a simple exercise tracker and a daily health routine checklist. It installs as an app on Android, iOS or desktop without an app store, works offline in about 250KB, and keeps all data on your device.",
+      "description": "A free, open-source calorie and fitness tracker with no ads, subscriptions or tracking. Log meals from your own food library, adjust portions by grams, and follow your progress with charts, a fasting timer, a food moderation tracker and a daily routine checklist. It installs on any device, works offline in about 250KB and keeps your data on your device.",
       "screenshots": [
         {
           "src": "assets/project/eatshimo 1.png",
@@ -530,7 +632,7 @@ window.SITE_DATA = {
           "url": "https://github.com/neo-antonio/shrimgen"
         }
       ],
-      "description": "ShrimGen is a free, private AI chatbot that runs entirely in your browser and keeps working offline once installed. Pick from eight open models, from the light SmolShrim (SmolLM2, 360M) to ShrimGemm (Gemma 2, 9B), depending on what your device can handle, and switch models mid-chat without losing context. Chats, models and memory stay on your device. It has no message limits, lets you pin, edit and copy chats, learns from your likes and dislikes locally, and can optionally search DuckDuckGo and Wikipedia. It installs on Android, iOS or desktop and needs a browser with WebGPU.",
+      "description": "A free, private AI chatbot that runs entirely in your browser and works offline once installed. Choose from eight open models, from SmolLM2 (360M) to Gemma 2 (9B), and switch mid-chat without losing context. Chats and memory stay on your device, with no message limits and optional web search. Needs a browser with WebGPU.",
       "screenshots": [
         {
           "src": "assets/project/shrimgen 1.png",
@@ -609,7 +711,7 @@ window.SITE_DATA = {
         {
           "type": "preview",
           "style": "soft",
-          "icon": "",
+          "icon": "eye",
           "label": "Preview",
           "url": "https://neo-antonio.github.io/memojap/index.html"
         },
@@ -1002,7 +1104,7 @@ window.SITE_DATA = {
           "projects": [],
           "certificates": [],
           "about": "Xpress Super App is a Filipino mobility super app backed by the PJ Lhuillier Group, known for Cebuana Lhuillier. Founded in 2023, it began with ride-hailing in Boracay, expanded to Metro Manila, and has grown into lifestyle and fintech services with a push into electric vehicles. It was named to Forbes Asia's 100 to Watch list in 2025.",
-          "banner": ""
+          "banner": "assets/brands/xpress.jpg"
         },
         {
           "company": "Golden Point Auto Care Inc.",
@@ -1040,7 +1142,7 @@ window.SITE_DATA = {
           "projects": [],
           "certificates": [],
           "about": "Golden Point Auto Care Inc. is behind Rapide.ph, the online home of Rapide Auto Service Experts. Rapide has served Filipino car owners since 1998, offering CASA-quality maintenance at more affordable prices, from oil changes and brake inspections to steering and suspension work, through branches nationwide.",
-          "banner": ""
+          "banner": "assets/brands/rapide.jpg"
         },
         {
           "company": "Blue Aurora Solutions Inc.",
@@ -1092,7 +1194,7 @@ window.SITE_DATA = {
           "projects": [],
           "certificates": [],
           "about": "Blue Aurora Solutions Inc. is the company behind FlowerStore.ph, one of the largest online flower and gift delivery services in the Philippines, and Potico, its gifting platform in the Philippines, Singapore, Thailand and Vietnam. It also runs the audio brand Bull Audio.",
-          "banner": ""
+          "banner": "assets/brands/flowerstore.jpg"
         },
         {
           "company": "Agile Digital Ventures Inc.",
@@ -1146,7 +1248,7 @@ window.SITE_DATA = {
           "projects": [],
           "certificates": [],
           "about": "Agile Digital Ventures Inc. runs Pick.A.Roo, a Philippine shopping and delivery app for groceries, food, drinks and everyday essentials. It also runs Boozy.ph, an alcohol delivery store that started on Shopify and now runs inside Pick.A.Roo.",
-          "banner": ""
+          "banner": "assets/brands/pickaroo.jpg"
         }
       ],
       "display": "list"
@@ -1357,16 +1459,16 @@ window.SITE_DATA = {
           {
             "type": "link",
             "style": "round",
-            "icon": "github",
-            "label": "GitHub",
-            "url": "https://github.com/neo-antonio/stashimo"
+            "icon": "open",
+            "label": "Open in new tab",
+            "url": "https://neo-antonio.github.io/stashimo/index.html"
           },
           {
             "type": "link",
             "style": "round",
-            "icon": "open",
-            "label": "Open in new tab",
-            "url": "https://neo-antonio.github.io/stashimo/index.html"
+            "icon": "github",
+            "label": "GitHub",
+            "url": "https://github.com/neo-antonio/stashimo"
           }
         ]
       },
@@ -1392,16 +1494,16 @@ window.SITE_DATA = {
           {
             "type": "link",
             "style": "round",
-            "icon": "github",
-            "label": "GitHub",
-            "url": "https://github.com/neo-antonio/niktin"
+            "icon": "open",
+            "label": "Open in new tab",
+            "url": "https://neo-antonio.github.io/niktin/niktin.html"
           },
           {
             "type": "link",
             "style": "round",
-            "icon": "open",
-            "label": "Open in new tab",
-            "url": "https://neo-antonio.github.io/niktin/niktin.html"
+            "icon": "github",
+            "label": "GitHub",
+            "url": "https://github.com/neo-antonio/niktin"
           }
         ]
       },
@@ -1427,16 +1529,16 @@ window.SITE_DATA = {
           {
             "type": "link",
             "style": "round",
-            "icon": "github",
-            "label": "GitHub",
-            "url": "https://github.com/neo-antonio/startpage"
+            "icon": "open",
+            "label": "Open in new tab",
+            "url": "https://neo-antonio.github.io/startpage/startpage.html"
           },
           {
             "type": "link",
             "style": "round",
-            "icon": "open",
-            "label": "Open in new tab",
-            "url": "https://neo-antonio.github.io/startpage/startpage.html"
+            "icon": "github",
+            "label": "GitHub",
+            "url": "https://github.com/neo-antonio/startpage"
           }
         ]
       },
@@ -1462,16 +1564,16 @@ window.SITE_DATA = {
           {
             "type": "link",
             "style": "round",
-            "icon": "github",
-            "label": "GitHub",
-            "url": "https://github.com/neo-antonio/questbits"
+            "icon": "open",
+            "label": "Open in new tab",
+            "url": "https://neo-antonio.github.io/questbits/index.html"
           },
           {
             "type": "link",
             "style": "round",
-            "icon": "open",
-            "label": "Open in new tab",
-            "url": "https://neo-antonio.github.io/questbits/index.html"
+            "icon": "github",
+            "label": "GitHub",
+            "url": "https://github.com/neo-antonio/questbits"
           }
         ]
       },
@@ -1497,16 +1599,16 @@ window.SITE_DATA = {
           {
             "type": "link",
             "style": "round",
-            "icon": "github",
-            "label": "GitHub",
-            "url": "https://github.com/neo-antonio/wermny"
+            "icon": "open",
+            "label": "Open in new tab",
+            "url": "https://neo-antonio.github.io/wermny/index.html"
           },
           {
             "type": "link",
             "style": "round",
-            "icon": "open",
-            "label": "Open in new tab",
-            "url": "https://neo-antonio.github.io/wermny/index.html"
+            "icon": "github",
+            "label": "GitHub",
+            "url": "https://github.com/neo-antonio/wermny"
           }
         ]
       },
@@ -1532,16 +1634,16 @@ window.SITE_DATA = {
           {
             "type": "link",
             "style": "round",
-            "icon": "github",
-            "label": "GitHub",
-            "url": "https://github.com/neo-antonio/jobmiw"
+            "icon": "open",
+            "label": "Open in new tab",
+            "url": "https://neo-antonio.github.io/jobmiw/index.html"
           },
           {
             "type": "link",
             "style": "round",
-            "icon": "open",
-            "label": "Open in new tab",
-            "url": "https://neo-antonio.github.io/jobmiw/index.html"
+            "icon": "github",
+            "label": "GitHub",
+            "url": "https://github.com/neo-antonio/jobmiw"
           }
         ]
       },
@@ -1567,16 +1669,16 @@ window.SITE_DATA = {
           {
             "type": "link",
             "style": "round",
-            "icon": "github",
-            "label": "GitHub",
-            "url": "https://github.com/neo-antonio/trakks"
+            "icon": "open",
+            "label": "Open in new tab",
+            "url": "https://neo-antonio.github.io/trakks/index.html"
           },
           {
             "type": "link",
             "style": "round",
-            "icon": "open",
-            "label": "Open in new tab",
-            "url": "https://neo-antonio.github.io/trakks/index.html"
+            "icon": "github",
+            "label": "GitHub",
+            "url": "https://github.com/neo-antonio/trakks"
           }
         ]
       },
@@ -1602,16 +1704,16 @@ window.SITE_DATA = {
           {
             "type": "link",
             "style": "round",
-            "icon": "github",
-            "label": "GitHub",
-            "url": "https://github.com/neo-antonio/cvrecgen"
+            "icon": "open",
+            "label": "Open in new tab",
+            "url": "https://neo-antonio.github.io/cvrecgen/index.html"
           },
           {
             "type": "link",
             "style": "round",
-            "icon": "open",
-            "label": "Open in new tab",
-            "url": "https://neo-antonio.github.io/cvrecgen/index.html"
+            "icon": "github",
+            "label": "GitHub",
+            "url": "https://github.com/neo-antonio/cvrecgen"
           }
         ]
       },
@@ -1637,16 +1739,16 @@ window.SITE_DATA = {
           {
             "type": "link",
             "style": "round",
-            "icon": "github",
-            "label": "GitHub",
-            "url": "https://github.com/neo-antonio/mimo-python"
+            "icon": "open",
+            "label": "Open in new tab",
+            "url": "https://neo-antonio.github.io/mimo-python/index.html"
           },
           {
             "type": "link",
             "style": "round",
-            "icon": "open",
-            "label": "Open in new tab",
-            "url": "https://neo-antonio.github.io/mimo-python/index.html"
+            "icon": "github",
+            "label": "GitHub",
+            "url": "https://github.com/neo-antonio/mimo-python"
           }
         ]
       },

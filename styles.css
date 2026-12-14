@@ -739,3 +739,48 @@ button, a, [role="button"] { -webkit-tap-highlight-color: transparent; }
 .detail-shell:has(.detail.vertical) .detail-x { display: grid; }
 .detail-shell .detail.vertical .detail-head > .icon-btn[data-close] { display: none; }
 .detail-shell .detail.vertical .detail-media { padding-top: 62px; }
+
+/* project popup: buttons sit under the screenshots */
+.media-actions { margin-top: 16px; }
+.media-actions .project-btns, .media-actions > * { margin-top: 0; }
+
+/* experience popup: role timeline under location / tenure */
+.role-line { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 12px; position: relative; }
+.role-line li { position: relative; display: flex; align-items: center; gap: 12px; }
+.role-ic { position: relative; z-index: 1; width: 36px; height: 36px; flex: none; display: grid; place-items: center; border-radius: 11px; background: var(--accent-soft); color: var(--accent-ink); }
+.role-ic svg { width: 18px; height: 18px; }
+.role-name { font-size: 15.5px; font-weight: 500; color: var(--ink); line-height: 1.3; }
+.role-when { margin-top: 1px; font-size: 13px; color: var(--muted, #6b6d66); }
+.role-line.is-multi::before { content: ""; position: absolute; left: 17.5px; top: 22px; bottom: 22px; width: 1.5px; background: var(--line-2); }
+.role-line.is-multi li:first-child .role-ic { background: var(--accent); color: var(--ink); }
+.media-actions .actions { margin-top: 0; }
+
+/* buttons on the light popup panels: white fill + outline so they stand out */
+.detail-media .btn-soft, .detail-media .btn-round,
+.detail.vertical .btn-soft, .detail.vertical .btn-round { background: var(--card); box-shadow: inset 0 0 0 1px var(--line-2); }
+.detail-media .btn-soft:hover, .detail-media .btn-round:hover,
+.detail.vertical .btn-soft:hover, .detail.vertical .btn-round:hover { background: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+
+/* services with files but no slides: the media side shows only the files */
+.detail-media.files-only > .frame, .detail-media.files-only > .slide-nav, .detail-media.files-only > .shot-info { display: none; }
+.detail-media.files-only .more-files { margin-top: 0; padding-top: 0; border-top: 0; }
+.detail-media.files-only .more-files .group-label { font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-ink); margin-bottom: 12px; }
+
+/* auto-play toggle in the slide bar */
+.slide-auto { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 11px 0 9px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--card); color: var(--ink-2); font-size: 12.5px; font-weight: 500; margin-left: auto; transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease; }
+.slide-auto svg { width: 13px; height: 13px; }
+.slide-auto.is-on { background: var(--accent); border-color: var(--accent); color: var(--ink); }
+.slide-nav .slide-dots { flex: 1; }
+.slide-nav .slide-auto + .slide-arrow { margin-left: 0; }
+.detail-info .more-files { margin-top: 24px; }
+
+/* two-column popups: each side scrolls on its own, scrollbars hidden */
+@media (min-width: 1081px) {
+  .detail.is-fitted { overflow: hidden; }
+  .detail.is-fitted > .detail-media, .detail.is-fitted > .detail-info { overflow-y: auto; scrollbar-width: none; overscroll-behavior: contain; min-height: 0; }
+  .detail.is-fitted > .detail-media::-webkit-scrollbar, .detail.is-fitted > .detail-info::-webkit-scrollbar { display: none; }
+  .detail.is-measuring { align-items: start; height: auto !important; max-height: none !important; overflow: visible; }
+  .detail.is-fitted > .has-more { -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 56px), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 56px), transparent); }
+  /* title and close button stay put while the text side scrolls */
+  .detail.is-fitted .detail-info > .detail-head { position: sticky; top: -14px; z-index: 3; margin: -26px -28px 0; padding: 26px 28px 10px; background: var(--card); }
+}

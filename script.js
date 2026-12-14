@@ -26,8 +26,10 @@
     linkedin: '<svg class="fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 8C7.33 8 8 7.33 8 6.5S7.33 5 6.5 5 5 5.67 5 6.5 5.67 8 6.5 8Z"/><path d="M5 10a1 1 0 0 1 1-1h1a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-8Z"/><path d="M11 19h1a1 1 0 0 0 1-1v-4.5c0-1.5 3-2.5 3-.5v5a1 1 0 0 0 1 1h1a1 1 0 0 0 1-1v-6c0-2-1.5-3-3.5-3S13 10.5 13 10.5V10a1 1 0 0 0-1-1h-1a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M20 1a3 3 0 0 1 3 3v16a3 3 0 0 1-3 3H4a3 3 0 0 1-3-3V4a3 3 0 0 1 3-3h16Zm0 2a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h16Z"/></svg>',
     github: '<svg class="fill gh" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.5c.5.08.66-.23.66-.5v-1.69C6.73 19.91 6.14 18 6.14 18A2.69 2.69 0 0 0 5 16.5c-.91-.62.07-.6.07-.6a2.1 2.1 0 0 1 1.53 1 2.15 2.15 0 0 0 2.91.83 2.16 2.16 0 0 1 .63-1.34C8 16.17 5.62 15.31 5.62 11.5a3.87 3.87 0 0 1 1-2.71 3.58 3.58 0 0 1 .1-2.64s.84-.27 2.75 1a9.63 9.63 0 0 1 5 0c1.91-1.29 2.75-1 2.75-1a3.58 3.58 0 0 1 .1 2.64 3.87 3.87 0 0 1 1 2.71c0 3.82-2.34 4.66-4.57 4.91a2.39 2.39 0 0 1 .69 1.85V21c0 .27.16.59.67.5A10 10 0 0 0 12 2Z"/></svg>',
     facebook: '<svg class="fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-1.56 19.88v-7h-2.54V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v7A10 10 0 0 0 12 2Z"/></svg>',
+    briefcase: svg('<rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3 12.5h18"/>'),
     alert: svg('<path d="M12 4 2.8 19.5h18.4z"/><path d="M12 10v4.5M12 17.3v.2"/>'),
     speaker: svg('<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/>'),
+    play: svg('<path d="M8 5.5v13l10-6.5z"/>'),
     pause: svg('<path d="M9 6v12M15 6v12"/>'),
     lock: svg('<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'),
     chevDown: svg('<path d="m6 9 6 6 6-6"/>'),
@@ -63,6 +65,7 @@
     download: ICON.download,
     github: ICON.github,
     open: ICON.open,
+    eye: svg('<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/>'),
     globe: svg('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/>'),
     android: '<svg class="fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.2 4.1 8.6 6.4A8.6 8.6 0 0 1 12 5.7c1.2 0 2.4.25 3.4.7l1.4-2.3a.45.45 0 0 1 .77.47L16.2 6.8A7.6 7.6 0 0 1 20 13H4a7.6 7.6 0 0 1 3.8-6.2L6.4 4.57a.45.45 0 0 1 .78-.47ZM8.6 9.3a.95.95 0 1 0 0 1.9.95.95 0 0 0 0-1.9Zm6.8 0a.95.95 0 1 0 0 1.9.95.95 0 0 0 0-1.9ZM4 14h16v4.5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5Z"/></svg>',
     ios: '<svg class="fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.15-2.8.85-3.5.85-.73 0-1.85-.83-3.04-.81A4.5 4.5 0 0 0 4.66 9.6c-1.63 2.8-.42 7 1.17 9.3.78 1.12 1.7 2.38 2.9 2.33 1.17-.05 1.6-.75 3-.75s1.8.75 3.03.72c1.25-.02 2.04-1.14 2.8-2.27a9.8 9.8 0 0 0 1.27-2.6 3.9 3.9 0 0 1-2.43-3.73ZM14.1 5.8c.64-.78 1.07-1.85.95-2.92-.92.04-2.03.61-2.7 1.38-.59.68-1.11 1.78-.97 2.83 1.03.08 2.07-.52 2.72-1.29Z"/></svg>',
@@ -164,14 +167,14 @@
     $("#areas").innerHTML = D.services
       .map(
         (s, i) => `
-      <article class="area${(s.screenshots || []).some(hasShot) ? " area-link" : ""}"${(s.screenshots || []).some(hasShot) ? ` data-open="services.${i}"` : ""}>
+      <article class="area${hasWork(s) ? " area-link" : ""}"${hasWork(s) ? ` data-open="services.${i}"` : ""}>
         <div class="area-head">
           <span class="area-icon tint-${esc(s.tint || "sage")}">${ICON[s.icon] || ""}</span>
           <h3 class="area-title">${esc(s.title)}</h3>
         </div>
         ${clean(s.tools).length ? `<div class="tags">${clean(s.tools).map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>` : ""}
         <p class="area-text">${s.lead ? `<strong>${esc(s.lead)}</strong> ` : ""}${esc(s.text || "")}</p>
-        ${(s.screenshots || []).some(hasShot)
+        ${hasWork(s)
           ? `<div class="area-foot"><button type="button" class="btn-soft" data-open="services.${i}">See the work ${ICON.arrow}</button></div>`
           : ""}
       </article>`
@@ -200,8 +203,11 @@
 
   // shorter button names on phones, so buttons fit on one row
   const SHORT_LABELS = { "Install APK": "APK", "Web App": "Web" };
-  function projectButtons(p) {
-    const btns = (p.buttons || []).filter((b) => b.label || b.url);
+  function projectButtons(p, inPopup = false) {
+    let btns = (p.buttons || []).filter((b) => b.label || b.url);
+    if (inPopup && btns.every((b) => (b.style || "") === "round"))
+      // smaller projects: the open link turns into a clear "Try this project" button
+      btns = btns.map((b) => (b.icon === "open" ? { ...b, style: "dark", label: "Try this project" } : b));
     if (!btns.length) return "";
     return `<div class="actions">${btns
       .map((b, bi) => {
@@ -466,6 +472,7 @@
   const flash = (el) => { el.classList.add("is-flash"); setTimeout(() => el.classList.remove("is-flash"), 1600); };
 
   /* ---------- image slider ---------- */
+  const hasWork = (s) => (s.screenshots || []).some(hasShot) || (s.files || []).some((f) => f.url);
   const hasShot = (sh) => sh && (sh.src || (sh.chart && window.Charts && Charts.has(sh.chart)));
   const slidesMarkup = (shots, fallback) =>
     shots.length
@@ -488,16 +495,49 @@
     <div class="slide-nav${dark ? " slide-nav-dark" : ""}">
       <button class="slide-arrow slide-prev" type="button" aria-label="Previous">${ICON.left}</button>
       <div class="slide-dots"></div>
+      ${dark ? "" : `<button class="slide-auto" type="button" aria-pressed="true" title="Auto-play slides">${ICON.pause}<span>Auto</span></button>`}
       <button class="slide-arrow slide-next" type="button" aria-label="Next">${ICON.right}</button>
     </div>`;
-  function makeSlider(root, count, onChange) {
+  // auto-play: on by default, the choice is remembered on this device
+  const AUTO_KEY = "portfolio-autoslide";
+  const autoPref = () => { try { return localStorage.getItem(AUTO_KEY) !== "off"; } catch (_) { return true; } };
+  const saveAuto = (on) => { try { localStorage.setItem(AUTO_KEY, on ? "on" : "off"); } catch (_) {} };
+
+  function makeSlider(root, count, onChange, opts = {}) {
     const nav = root.nextElementSibling && root.nextElementSibling.classList.contains("slide-nav") ? root.nextElementSibling : root;
     const track = $(".slides-track", root), prev = $(".slide-prev", nav), next = $(".slide-next", nav), dots = $(".slide-dots", nav);
     let index = 0;
     root.classList.toggle("has-many", count > 1);
     nav.classList.toggle("has-many", count > 1);
     dots.innerHTML = count > 1 ? Array.from({ length: count }, (_, i) => `<button type="button" aria-label="Image ${i + 1}"></button>`).join("") : "";
-    function go(i) {
+    const autoBtn = $(".slide-auto", nav);
+    let auto = !!autoBtn && count > 1 && !reduceMotion() && autoPref();
+    let timer = null, hover = false;
+    const stop = () => { clearInterval(timer); timer = null; };
+    const tick = () => {
+      if (!root.isConnected) return stop();
+      if (hover || document.hidden || !root.closest(".overlay.is-open")) return;
+      const slide = root.querySelectorAll(".slide")[index];
+      const v = slide && slide.querySelector("video[controls]");
+      if (v && !v.paused) return; // let a playing video finish
+      go(index + 1 >= count ? 0 : index + 1, true);
+    };
+    const start = () => { stop(); if (auto) timer = setInterval(tick, opts.interval || 8000); };
+    const syncAuto = () => {
+      if (!autoBtn) return;
+      autoBtn.classList.toggle("is-on", auto);
+      autoBtn.setAttribute("aria-pressed", String(auto));
+      autoBtn.setAttribute("aria-label", auto ? "Turn off auto-play" : "Turn on auto-play");
+      autoBtn.innerHTML = `${auto ? ICON.pause : ICON.play}<span>Auto</span>`;
+    };
+    if (autoBtn) {
+      autoBtn.onclick = () => { auto = !auto; saveAuto(auto); syncAuto(); start(); };
+      root.addEventListener("mouseenter", () => (hover = true));
+      root.addEventListener("mouseleave", () => (hover = false));
+      syncAuto();
+    }
+    function go(i, fromAuto = false) {
+      if (!fromAuto) start();
       index = Math.max(0, Math.min(count - 1, i));
       track.style.transform = `translateX(${-index * 100}%)`;
       prev.disabled = index === 0;
@@ -517,6 +557,7 @@
       sx = null;
     };
     go(0);
+    start();
     return { go, get index() { return index; } };
   }
   let detailSlider = null, lbSlider = null;
@@ -658,15 +699,14 @@
           <p class="detail-kicker">Experience ${dateBadge(item)}</p>
           <h2 class="detail-title" id="detailTitle">${esc(item.company)}</h2>
           ${item.location || item.duration ? `<p class="detail-meta">${esc([item.location, item.duration].filter(Boolean).join(" · "))}</p>` : ""}
+          ${roles.length ? `
+          <ol class="role-line${roles.length > 1 ? " is-multi" : ""}" aria-label="${roles.length > 1 ? "My roles" : "My role"}">
+            ${roles.map((r) => `<li><span class="role-ic" aria-hidden="true">${ICON.briefcase}</span><div><p class="role-name">${esc(r.title)}</p>${r.period ? `<p class="role-when">${esc(r.period)}</p>` : ""}</div></li>`).join("")}
+          </ol>` : ""}
         </div>${closeBtn}</div>
         ${item.notice && item.notice.text ? `<div class="warn-note"><span class="warn-chip">${ICON.alert || ""}${esc(item.notice.label || "Heads up")}</span><p>${esc(item.notice.text)}</p></div>` : ""}
         ${item.banner ? `<div class="exp-banner">${media(item.banner, item.company)}</div>` : ""}
         ${item.about ? `<p class="detail-desc exp-about">${esc(item.about)}</p>` : ""}
-        ${roles.length ? `
-        <div class="exp-roles">
-          <p class="group-label">${roles.length > 1 ? "My roles" : "My role"}</p>
-          ${roles.map((r) => `<div class="exp-role"><span class="exp-role-dot" aria-hidden="true"></span><p><strong>${esc(r.title)}</strong>${r.period ? `<span class="role-period">${esc(r.period)}</span>` : ""}</p></div>`).join("")}
-        </div>` : ""}
         ${item.url || (item.legacy && item.legacy.url && !legacyThumb) ? `<div class="actions">${item.url ? ext(item.url, "Visit website", "btn btn-dark") : ""}${
           item.legacy && item.legacy.url && !legacyThumb ? legacyBtn(item, "btn btn-soft") : ""
         }</div>` : ""}
@@ -686,14 +726,16 @@
         <h2 class="detail-title" id="detailTitle">${esc(item.title)}</h2>
       </div>${closeBtn}</div>
       ${item.description ? `<p class="detail-desc">${esc(item.description)}</p>` : ""}
-      ${isProject ? projectButtons(item) : ""}
+      ${root === "miniProjects" ? projectButtons(item, true) : ""}
       ${achievements(item.achievements)}
+      ${root === "projects" ? versionLog(item) : ""}
       ${chipGroup("Tools", item.tools)}
       ${chipGroup("Skills", item.skills)}
       ${chipGroup(item.experienceLabel || "Experience", item.experience, "experience")}
       ${chipGroup("Projects", item.projects, "projects")}
       ${chipGroup("Certificates", item.certificates, "certificates")}
-      ${item.disclaimer ? `<p class="fine">${esc(item.disclaimer).replace(/\n/g, "<br>")}</p>` : ""}`;
+      ${item.disclaimer ? `<p class="fine">${esc(item.disclaimer).replace(/\n/g, "<br>")}</p>` : ""}
+      ${root === "services" && (item.screenshots || []).some(hasShot) ? filesHTML(item, path) : ""}`;
   }
 
   function openDetail(path, slide = 0) {
@@ -729,6 +771,7 @@
       if (!el.classList.contains("is-open")) openOverlay(el);
       requestAnimationFrame(fit);
       $(".detail", el).scrollTop = 0;
+      fitDetail();
       return;
     }
     if (root === "experience") {
@@ -747,16 +790,16 @@
       <div class="detail-shell">
       <button class="icon-btn detail-x" type="button" data-close aria-label="Close">${ICON.close}</button>
       <div class="detail${root === "projects" ? " reverse" : root === "miniProjects" ? " vertical" : ""}" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
-        <div class="detail-media">
+        <div class="detail-media${!shots.length && root === "services" && (item.files || []).length ? " files-only" : ""}">
           ${item.mediaLabel && shots.length ? `<p class="media-label">${esc(item.mediaLabel)}</p>` : ""}
           <div class="frame slider${item.verticalMedia ? " is-vertical" : ""}" id="detailSlider">${sliderFrame(
             slidesMarkup(shots, item.cover ? media(item.cover, title) : `<span class="frame-empty">Screenshots coming soon</span>`),
             shots.length ? `<button class="frame-btn" type="button" data-expand aria-label="View bigger">${ICON.expand}</button>` : ""
           )}</div>
           ${slideNav()}
+          ${root === "projects" ? `<div class="media-actions">${projectButtons(item)}</div>` : ""}
           <div class="shot-info" id="shotInfo"></div>
-          ${root === "projects" ? versionLog(item) : ""}
-          ${filesHTML(item, path)}
+          ${root !== "services" || !shots.length ? filesHTML(item, path) : ""}
         </div>
         <div class="detail-info">${info(item, root, path)}</div>
       </div>
@@ -778,14 +821,58 @@
       const meta = chips.length || note || voiceBtn ? `<div class="shot-meta">${chips.join("")}${note}${voiceBtn ? `<span class="meta-spacer"></span>${voiceBtn}` : ""}</div>` : "";
       const html = `${sh.title ? `<h3 class="shot-title">${esc(sh.title)}</h3>` : ""}${meta}${sh.caption ? `<p class="shot-caption">${esc(sh.caption)}</p>` : ""}${sh.disclaimer ? `<p class="fine">${esc(sh.disclaimer)}</p>` : ""}`;
       // slides that share the same story keep the text (and the voiceover) as is
-      if (html !== lastInfo) { infoEl.innerHTML = html; lastInfo = html; syncVoiceButtons(); }
+      if (html !== lastInfo) { infoEl.innerHTML = html; lastInfo = html; syncVoiceButtons(); refit(); }
     });
     const expand = $("[data-expand]", el);
     if (expand) expand.onclick = () => openLightbox(title, shots, detailSlider.index);
     if (!el.classList.contains("is-open")) openOverlay(el);
     $(".detail", el).scrollTop = 0;
     detailSlider.go(slide);
+    $$(".detail-media, .detail-info", el).forEach((c) => (c.scrollTop = 0));
+    fitDetail();
   }
+
+  /* two-column popups: height follows the shorter side, the longer side scrolls on its own */
+  const TWO_COL = window.matchMedia ? matchMedia("(min-width: 1081px)") : { matches: true };
+  function fitDetail(again = false) {
+    const d = $("#detail .detail:not(.vertical):not(.no-media)");
+    if (!d) return;
+    const cols = [$(".detail-media", d), $(".detail-info", d)].filter(Boolean);
+    const vframe = $(".frame.is-vertical", d);
+    if (vframe && !again) vframe.style.width = "";
+    d.classList.remove("is-fitted");
+    d.style.height = "";
+    cols.forEach((c) => c.classList.remove("has-more"));
+    if (!TWO_COL.matches || cols.length < 2) return;
+    // measure each side at its natural height
+    d.classList.add("is-fitted", "is-measuring");
+    const [h1, h2] = cols.map((c) => c.scrollHeight);
+    d.classList.remove("is-fitted", "is-measuring");
+    const maxH = window.innerHeight - 48, minH = 460;
+    const target = Math.min(maxH, Math.max(Math.min(h1, h2), Math.min(Math.max(h1, h2), minH)));
+    // both sides fit, or the difference is too small to bother scrolling
+    if (Math.max(h1, h2) <= target + 60 && Math.max(h1, h2) <= maxH) return;
+    // a vertical video shrinks to fit instead of being cut off
+    if (vframe && !again && h1 > target) {
+      const fh = vframe.offsetHeight, newH = Math.max(340, fh - (h1 - target));
+      vframe.style.width = `${Math.round((newH * 9) / 16)}px`;
+      return fitDetail(true);
+    }
+    d.style.height = `${target}px`;
+    d.classList.add("is-fitted");
+    cols.forEach(markMore);
+  }
+  // soft fade at the bottom while a side still has more to scroll
+  function markMore(c) {
+    c.classList.toggle("has-more", c.scrollTop + c.clientHeight < c.scrollHeight - 4);
+  }
+  document.addEventListener("scroll", (e) => { const c = e.target; if (c && c.classList && (c.classList.contains("detail-media") || c.classList.contains("detail-info"))) markMore(c); }, true);
+  let fitRaf = 0;
+  const refit = () => { cancelAnimationFrame(fitRaf); fitRaf = requestAnimationFrame(fitDetail); };
+  window.addEventListener("resize", refit);
+  // images, version history and slide text can change a side's height
+  document.addEventListener("load", (e) => { if (e.target.closest && e.target.closest("#detail")) refit(); }, true);
+  document.addEventListener("toggle", (e) => { if (e.target.closest && e.target.closest("#detail")) refit(); }, true);
 
   function openLightbox(title, shots, start) {
     const el = $("#lightbox");

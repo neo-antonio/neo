@@ -179,19 +179,16 @@ svg.fill { fill: currentColor; stroke: none; }
 
 /* ---------- cards + carousel ---------- */
 .carousel { position: relative; }
-.car-track { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 36px) / 3); gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 2px; }
+.car-track { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 36px) / 3); gap: 18px; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+  /* room for the hover lift and shadow, without an inner scroll box */
+  padding: 8px 2px 22px; margin: -8px -2px -22px; }
 .car-track > * { scroll-snap-align: start; }
-.car-arrow {
-  position: absolute; top: 50%; z-index: 3; width: 46px; height: 46px; display: none; place-items: center;
-  border-radius: 50%; background: var(--card); border: 1px solid var(--line-2); transform: translateY(-50%);
-  box-shadow: 0 6px 18px rgba(35, 36, 31, 0.12);
-}
-.car-arrow svg { width: 20px; height: 20px; }
-.car-arrow:hover { background: var(--accent); }
-.car-prev { left: -22px; }
-.car-next { right: -22px; }
-.is-scrollable .car-arrow { display: grid; }
-.car-arrow:disabled { visibility: hidden; }
+.car-nav { display: none; justify-content: flex-end; gap: 10px; margin-top: 14px; }
+.is-scrollable .car-nav { display: flex; }
+.car-arrow { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; background: var(--card); border: 1px solid var(--line-2); color: var(--ink); }
+.car-arrow svg { width: 19px; height: 19px; }
+.car-arrow:hover:not(:disabled) { background: var(--ink); border-color: var(--ink); color: #fff; }
+.car-arrow:disabled { opacity: 0.35; cursor: default; }
 
 .card { cursor: pointer; display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
 .card-cover { display: block; width: 100%; }
@@ -314,15 +311,20 @@ svg.fill { fill: currentColor; stroke: none; }
 .slide { flex: 0 0 100%; height: 100%; display: grid; place-items: center; }
 .slide img, .slide video { width: 100%; height: 100%; object-fit: contain; user-select: none; -webkit-user-drag: none; }
 .frame-empty { color: var(--accent-ink); font-size: 14.5px; }
-.slide-arrow { position: absolute; top: 50%; z-index: 2; width: 38px; height: 38px; display: none; place-items: center; border-radius: 50%; background: rgba(255, 255, 255, 0.95); transform: translateY(-50%); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18); }
+.slide-nav { display: none; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; }
+.slide-nav.has-many { display: flex; }
+.slide-arrow { width: 40px; height: 40px; flex: none; display: grid; place-items: center; border-radius: 50%; background: var(--card); border: 1px solid var(--line-2); color: var(--ink); transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease; }
 .slide-arrow svg { width: 18px; height: 18px; }
-.slide-prev { left: 10px; }
-.slide-next { right: 10px; }
-.has-many .slide-arrow { display: grid; }
-.slide-arrow:disabled { visibility: hidden; }
-.slide-dots { position: absolute; left: 50%; bottom: 10px; z-index: 2; display: flex; gap: 6px; transform: translateX(-50%); }
-.slide-dots button { width: 7px; height: 7px; border-radius: 50%; background: rgba(255, 255, 255, 0.6); box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.18); }
-.slide-dots button.is-active { background: #fff; }
+.slide-arrow:hover:not(:disabled) { background: var(--ink); border-color: var(--ink); color: #fff; }
+.slide-arrow:disabled { opacity: 0.35; cursor: default; }
+.slide-dots { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; }
+.slide-dots button { width: 8px; height: 8px; border-radius: 999px; background: var(--line-2); transition: width 0.25s ease, background-color 0.25s ease; }
+.slide-dots button.is-active { width: 22px; background: var(--ink); }
+.slide-nav-dark { margin: 0; padding: 10px 12px; background: #1f1f1d; }
+.slide-nav-dark .slide-arrow { background: #34342f; border-color: #34342f; color: #eee; }
+.slide-nav-dark .slide-arrow:hover:not(:disabled) { background: var(--accent); border-color: var(--accent); color: var(--ink); }
+.slide-nav-dark .slide-dots button { background: #55554f; }
+.slide-nav-dark .slide-dots button.is-active { background: var(--accent); }
 .frame-btn { position: absolute; top: 10px; right: 10px; z-index: 3; width: 38px; height: 38px; display: grid; place-items: center; border-radius: 50%; background: rgba(255, 255, 255, 0.95); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18); }
 .frame-btn svg { width: 17px; height: 17px; }
 .shot-info { margin-top: 16px; }
@@ -346,7 +348,7 @@ svg.fill { fill: currentColor; stroke: none; }
 .group-label { margin-bottom: 8px; font-size: 13px; color: var(--muted); }
 
 /* ---------- bigger view ---------- */
-.lb { position: relative; width: min(calc(100vw - 48px), calc((100vh - 96px) * 1.5), 1600px); border-radius: 20px; overflow: hidden; background: #1f1f1d; }
+.lb { position: relative; width: min(calc(100vw - 48px), calc((100vh - 160px) * 1.5), 1600px); border-radius: 20px; overflow: hidden; background: #1f1f1d; }
 .lb-bar { height: 48px; display: flex; align-items: center; gap: 12px; padding: 0 8px 0 18px; color: #eee; font-size: 14px; }
 .lb-title { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .lb-count { color: #aaa; }
@@ -407,9 +409,7 @@ svg.fill { fill: currentColor; stroke: none; }
   .menu-btn { display: block; }
   .stats, .areas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .car-track { grid-auto-columns: calc((100% - 18px) / 2); }
-  .car-prev { left: -10px; }
-  .car-next { right: -10px; }
-  .hero { grid-template-columns: 1fr; min-height: 0; }
+    .hero { grid-template-columns: 1fr; min-height: 0; }
   .hero-text { padding: 44px 32px 0; }
   .hero-art { position: relative; inset: auto; height: 300px; margin-top: 8px; }
   .hero-art img { -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 35%); mask-image: linear-gradient(180deg, transparent 0%, #000 35%); }
@@ -535,7 +535,7 @@ svg.fill { fill: currentColor; stroke: none; }
 .mini-more { margin-top: 18px; }
 
 /* case reviews: no slide counter dots */
-.frame:has(.chart-slide) .slide-dots, .lb-frame:has(.chart-slide) .slide-dots { display: none; }
+.detail-media:has(.chart-slide) .slide-dots, .lb:has(.chart-slide) .slide-dots { visibility: hidden; }
 /* info notice (file popup) */
 .notice + .notice { margin-top: 8px; }
 .notice-info { background: var(--accent-soft); color: var(--accent-ink); }
@@ -547,3 +547,73 @@ svg.fill { fill: currentColor; stroke: none; }
 @media (max-width: 600px) {
   .detail.no-media { width: 100%; }
 }
+
+/* =========================================================
+   MOBILE POLISH
+   ========================================================= */
+html { -webkit-tap-highlight-color: transparent; }
+button, a, [role="button"] { -webkit-tap-highlight-color: transparent; }
+
+/* short button names on phones */
+.lbl-short { display: none; }
+@media (max-width: 600px) {
+  .lbl-long { display: none; }
+  .lbl-short { display: inline; }
+}
+
+/* touch screens: no sticky hover lift */
+@media (hover: none) {
+  .stat:hover, .area:hover, .card:hover, .cert:hover { transform: none; box-shadow: none; }
+  .card:hover .cover img { transform: none; }
+}
+
+/* phones: cards centred with even space on both sides */
+@media (max-width: 600px) {
+  .car-track {
+    grid-auto-columns: calc(100vw - 56px); gap: 12px;
+    margin: -8px -14px -22px; padding: 8px 28px 22px; scroll-padding-inline: 28px;
+  }
+  .car-track > * { scroll-snap-align: center; }
+  .car-nav { justify-content: center; }
+}
+
+/* popups: close button always visible at the top */
+.detail-shell { position: relative; }
+.detail-x { position: absolute; top: 12px; right: 12px; z-index: 6; display: none; background: rgba(253, 252, 250, 0.96); box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15); }
+@media (max-width: 1080px) {
+  .detail-x { display: grid; }
+  .detail-shell .detail-head > .icon-btn[data-close] { display: none; }
+  .detail-shell .detail-media { padding-top: 62px; }
+  .detail-shell .media-label { position: absolute; top: 24px; left: 18px; margin: 0; }
+}
+
+/* (i) only on phones */
+@media (max-width: 600px) {
+  .info-label { display: none; }
+  .info-pill { padding: 0; width: 32px; justify-content: center; }
+  /* full-width note under the (i), so it never runs off screen */
+  .info-tip { position: fixed; top: auto; left: 24px; right: 24px; width: auto; margin-top: 42px; }
+}
+
+/* popups close with a short fade */
+@keyframes fadeOut { to { opacity: 0; } }
+@keyframes popOut { to { opacity: 0; transform: translateY(10px) scale(0.98); } }
+.overlay.is-closing { pointer-events: none; }
+.overlay.is-closing .backdrop { animation: fadeOut 0.2s ease both; }
+.overlay.is-closing .detail-shell, .overlay.is-closing .detail.no-media, .overlay.is-closing .contact, .overlay.is-closing .lb, .overlay.is-closing .pv { animation: popOut 0.2s ease both; }
+
+/* More projects: rows slide in / fade out */
+@keyframes rowIn { from { opacity: 0; transform: translateY(10px); } }
+@keyframes rowOut { to { opacity: 0; transform: translateY(-6px); } }
+.mini-row.is-entering { animation: rowIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: calc(var(--i, 0) * 45ms); }
+.mini-row.is-leaving { animation: rowOut 0.25s ease both; }
+
+/* Other brands: logo cards */
+.brand-card { padding: 20px; gap: 6px; }
+.brand-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+.brand-logo-tile { position: relative; width: 64px; height: 64px; flex: none; display: grid; place-items: center; overflow: hidden; border-radius: 16px; background: var(--accent-soft); color: var(--accent-ink); font-size: 20px; font-weight: 700; letter-spacing: 0.02em; }
+.brand-logo-tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #fff; }
+.brand-card .card-title { font-size: 19px; }
+.brand-role { font-size: 14px; font-weight: 500; color: var(--ink-2); }
+.brand-desc { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.brand-card .card-meta { margin-top: auto; padding-top: 6px; }

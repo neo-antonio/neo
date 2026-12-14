@@ -897,7 +897,8 @@ window.SITE_DATA = {
             "url": "assets/brands/neushimo.html",
             "label": "Legacy website",
             "title": "Neushimo (legacy version)"
-          }
+          },
+          "logo": "assets/brands/neushimo-logo.png"
         },
         {
           "company": "Churro Crema",
@@ -927,7 +928,8 @@ window.SITE_DATA = {
             "Staff Management"
           ],
           "projects": [],
-          "certificates": []
+          "certificates": [],
+          "logo": "assets/brands/churro-crema-logo.png"
         },
         {
           "company": "Court Vision",
@@ -958,7 +960,8 @@ window.SITE_DATA = {
             "Sales & Trading"
           ],
           "projects": [],
-          "certificates": []
+          "certificates": [],
+          "logo": "assets/brands/court-vision-logo.png"
         }
       ],
       "display": "cards"
@@ -1017,7 +1020,7 @@ window.SITE_DATA = {
   },
   "miniProjects": {
     "title": "More projects",
-    "subtitle": "Smaller tools, internal apps and practice builds.",
+    "subtitle": "",
     "items": [
       {
         "id": "stashimo",
@@ -1359,7 +1362,7 @@ window.SITE_DATA = {
       }
     ],
     "visible": 5,
-    "collapsible": true,
+    "collapsible": false,
     "startCollapsed": false
   }
 };

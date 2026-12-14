@@ -197,6 +197,8 @@
   // relative files (like assets/project/apk/eatshimo v4.2.apk) need their spaces encoded
   const href = (u = "") => (/^(https?:|mailto:|data:|#)/i.test(u) ? u : mediaSrc(u));
 
+  // shorter button names on phones, so buttons fit on one row
+  const SHORT_LABELS = { "Install APK": "APK", "Web App": "Web" };
   function projectButtons(p) {
     const btns = (p.buttons || []).filter((b) => b.label || b.url);
     if (!btns.length) return "";
@@ -205,7 +207,8 @@
         const style = b.style || (bi === 0 ? "dark" : "soft");
         const label = esc(b.label || (b.type === "download" ? "Download" : b.type === "preview" ? "Preview" : "Open"));
         const round = style === "round";
-        const inner = round ? buttonIcon(b) || label : `${buttonIcon(b)}<span>${label}</span>`;
+        const short = esc(b.short || SHORT_LABELS[b.label] || "");
+        const inner = round ? buttonIcon(b) || label : `${buttonIcon(b)}${short ? `<span class="lbl-long">${label}</span><span class="lbl-short">${short}</span>` : `<span>${label}</span>`}`;
         const cls = `btn btn-${style}${b.icon === "custom" && b.keepColors ? " keep-colors" : ""}`;
         const tip = round ? `aria-label="${label}" title="${label}"` : "";
         if (b.type === "preview") return `<button class="${cls}" type="button" data-preview="${esc(b.url)}" data-title="${esc(p.title)}" ${tip}>${inner}</button>`;
@@ -238,9 +241,11 @@
 
   function carousel(cards) {
     return `
-      <button class="car-arrow car-prev" type="button" aria-label="Previous">${ICON.left}</button>
       <div class="car-track">${cards.join("")}</div>
-      <button class="car-arrow car-next" type="button" aria-label="Next">${ICON.right}</button>`;
+      <div class="car-nav">
+        <button class="car-arrow car-prev" type="button" aria-label="Previous">${ICON.left}</button>
+        <button class="car-arrow car-next" type="button" aria-label="Next">${ICON.right}</button>
+      </div>`;
   }
   function wireCarousel(root) {
     const track = $(".car-track", root);
@@ -252,7 +257,7 @@
       prev.disabled = track.scrollLeft <= 2;
       next.disabled = track.scrollLeft >= max;
     };
-    const step = () => (track.firstElementChild ? track.firstElementChild.getBoundingClientRect().width + 18 : track.clientWidth);
+    const step = () => (track.firstElementChild ? track.firstElementChild.getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || 18) : track.clientWidth);
     prev.onclick = () => track.scrollBy({ left: -step(), behavior: "smooth" });
     next.onclick = () => track.scrollBy({ left: step(), behavior: "smooth" });
     track.onscroll = update;
@@ -273,14 +278,12 @@
     $("#miniProjects").innerHTML = `
       <div class="mini-head">
         <h3 class="group-title">${esc(mini.title || "More projects")}</h3>
-        ${mini.subtitle ? `<p class="mini-sub">${esc(mini.subtitle)}</p>` : ""}
-        ${mini.collapsible ? `<button type="button" class="mini-toggle" id="miniToggle" aria-expanded="${!mini.startCollapsed}" aria-controls="miniBody">${ICON.left}<span>${mini.startCollapsed ? "Show" : "Hide"}</span></button>` : ""}
       </div>
-      <div class="mini-body" id="miniBody"${mini.collapsible && mini.startCollapsed ? " hidden" : ""}>
+      <div class="mini-body" id="miniBody">
         <div class="list mini-list${hasMore ? " is-collapsed" : ""}">${mini.items
           .map(
             (m, i) => `
-          <div class="mini-row${i >= visible ? " mini-extra" : ""}" id="proj-${slug(m.title)}" data-open="miniProjects.items.${i}" tabindex="0" role="button" aria-label="Open ${esc(m.title)}">
+          <div class="mini-row${i >= visible ? " mini-extra" : ""}" id="proj-${slug(m.title)}" data-open="miniProjects.items.${i}" tabindex="0" role="button" aria-label="Open ${esc(m.title)}"${i >= visible ? ` style="--i:${i - visible}"` : ""}>
             <div class="mini-main">
               <p class="mini-title">${esc(m.title)}</p>
               <p class="mini-desc">${esc(m.summary || m.description)}</p>
@@ -296,21 +299,35 @@
       </div>`;
     const list = $(".mini-list");
     const more = $("#miniMore");
-    if (more)
-      more.onclick = () => {
-        const collapsed = list.classList.toggle("is-collapsed");
-        $("span", more).textContent = collapsed ? `Load all ${mini.items.length} projects` : "Show fewer projects";
-        more.setAttribute("aria-expanded", String(!collapsed));
-        if (collapsed) $("#miniProjects").scrollIntoView({ block: "start" });
-      };
-    const toggle = $("#miniToggle");
-    if (toggle)
-      toggle.onclick = () => {
-        const body = $("#miniBody");
-        body.hidden = !body.hidden;
-        toggle.setAttribute("aria-expanded", String(!body.hidden));
-        $("span", toggle).textContent = body.hidden ? "Show" : "Hide";
-      };
+    if (!more) return;
+    const label = (open) => {
+      $("span", more).textContent = open ? "Show fewer projects" : `Load all ${mini.items.length} projects`;
+      more.setAttribute("aria-expanded", String(open));
+    };
+    let busy = false;
+    more.onclick = () => {
+      if (busy) return;
+      const extras = $$(".mini-extra", list);
+      if (list.classList.contains("is-collapsed")) {
+        // open: rows slide in one after another
+        list.classList.remove("is-collapsed");
+        extras.forEach((r) => { r.classList.remove("is-leaving"); r.classList.add("is-entering"); });
+        setTimeout(() => extras.forEach((r) => r.classList.remove("is-entering")), 600 + extras.length * 45);
+        label(true);
+      } else {
+        // close: rows fade out, then the list folds back
+        busy = true;
+        extras.forEach((r) => r.classList.add("is-leaving"));
+        label(false);
+        setTimeout(() => {
+          list.classList.add("is-collapsed");
+          extras.forEach((r) => r.classList.remove("is-leaving"));
+          busy = false;
+          const top = $("#miniProjects").getBoundingClientRect().top;
+          if (top < 0) $("#miniProjects").scrollIntoView({ behavior: "smooth", block: "start" });
+        }, 260);
+      }
+    };
   }
 
   const brandChips = (brands = []) =>
@@ -331,19 +348,31 @@
       </div>`;
   }
 
+  // small logo tile; falls back to the brand's initials if the logo file is missing
+  const initials = (name = "") => name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join("").toUpperCase();
+  function brandCard(x, path) {
+    const role = (x.roles || [])[0] || {};
+    const logo = x.logo && x.logo.src ? x.logo.src : x.logo || x.cover || "";
+    return `
+      <article class="card brand-card" id="exp-${slug(x.company)}" data-open="${path}">
+        <div class="brand-top">
+          <div class="brand-logo-tile"><span>${esc(initials(x.company))}</span>${logo ? `<img src="${esc(mediaSrc(logo))}" alt="" onerror="this.remove()" />` : ""}</div>
+          ${dateBadge(x)}
+        </div>
+        <h3 class="card-title"><button type="button" data-open="${path}">${esc(x.company)}</button></h3>
+        ${role.title ? `<p class="brand-role">${esc(role.title)}</p>` : ""}
+        ${x.summary || role.summary ? `<p class="card-text brand-desc">${esc(x.summary || role.summary)}</p>` : ""}
+        ${x.duration || x.location ? `<p class="card-meta">${esc([x.location, x.duration].filter(Boolean).join(" · "))}</p>` : ""}
+      </article>`;
+  }
+
   function renderExperience() {
     $("#experienceGroups").innerHTML = D.experience
       .map((g, gi) => {
         const items = g.items || [];
         const head = `<h3 class="group-title">${esc(g.title)}</h3>`;
         if ((g.display || (gi === 0 ? "list" : "cards")) === "cards") {
-          const cards = items.map((x, ii) => {
-            const role = (x.roles || [])[0];
-            return card({
-              path: `experience.${gi}.items.${ii}`, id: `exp-${slug(x.company)}`, title: x.company, badge: dateBadge(x),
-              text: x.summary || (role ? role.title : ""), meta: [x.location, x.duration].filter(Boolean).join(" · "),
-            });
-          });
+          const cards = items.map((x, ii) => brandCard(x, `experience.${gi}.items.${ii}`));
           return `<div class="exp-group">${head}<div class="carousel">${carousel(cards)}</div></div>`;
         }
         return `<div class="exp-group">${head}<div class="list">${items.map((x, ii) => experienceRow(x, `experience.${gi}.items.${ii}`)).join("")}</div></div>`;
@@ -380,21 +409,30 @@
      POPUPS
      ========================================================= */
   const stack = [];
+  const closeTimers = new WeakMap();
   function openOverlay(el) {
+    clearTimeout(closeTimers.get(el));
+    el.classList.remove("is-closing");
     el.classList.add("is-open");
     el.setAttribute("aria-hidden", "false");
     if (!stack.includes(el)) stack.push(el);
     document.body.classList.add("is-locked");
   }
+  const reduceMotion = () => window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   function closeOverlay(el) {
-    if (!el) return;
-    el.classList.remove("is-open");
+    if (!el || !el.classList.contains("is-open")) return;
     el.setAttribute("aria-hidden", "true");
     const i = stack.indexOf(el);
     if (i > -1) stack.splice(i, 1);
     if (!stack.length) document.body.classList.remove("is-locked");
-    if (el.id === "preview") el.innerHTML = "";
     if (el.id === "detail") stopVoice();
+    const finish = () => {
+      el.classList.remove("is-open", "is-closing");
+      if (el.id === "preview") el.innerHTML = "";
+    };
+    if (reduceMotion()) return finish();
+    el.classList.add("is-closing");
+    closeTimers.set(el, setTimeout(finish, 200));
   }
   const closeAll = () => [...stack].forEach(closeOverlay);
   const flash = (el) => { el.classList.add("is-flash"); setTimeout(() => el.classList.remove("is-flash"), 1600); };
@@ -412,14 +450,20 @@
     if (chart && window.Charts) Charts.play(chart);
   };
   const sliderFrame = (inner, extraBtn = "") => `
-    <div class="slides-viewport"><div class="slides-track">${inner}</div></div>
-    <button class="slide-arrow slide-prev" type="button" aria-label="Previous image">${ICON.left}</button>
-    <button class="slide-arrow slide-next" type="button" aria-label="Next image">${ICON.right}</button>
-    <div class="slide-dots"></div>${extraBtn}`;
+    <div class="slides-viewport"><div class="slides-track">${inner}</div></div>${extraBtn}`;
+  // arrows sit under the picture so they never cover it
+  const slideNav = (dark = false) => `
+    <div class="slide-nav${dark ? " slide-nav-dark" : ""}">
+      <button class="slide-arrow slide-prev" type="button" aria-label="Previous">${ICON.left}</button>
+      <div class="slide-dots"></div>
+      <button class="slide-arrow slide-next" type="button" aria-label="Next">${ICON.right}</button>
+    </div>`;
   function makeSlider(root, count, onChange) {
-    const track = $(".slides-track", root), prev = $(".slide-prev", root), next = $(".slide-next", root), dots = $(".slide-dots", root);
+    const nav = root.nextElementSibling && root.nextElementSibling.classList.contains("slide-nav") ? root.nextElementSibling : root;
+    const track = $(".slides-track", root), prev = $(".slide-prev", nav), next = $(".slide-next", nav), dots = $(".slide-dots", nav);
     let index = 0;
     root.classList.toggle("has-many", count > 1);
+    nav.classList.toggle("has-many", count > 1);
     dots.innerHTML = count > 1 ? Array.from({ length: count }, (_, i) => `<button type="button" aria-label="Image ${i + 1}"></button>`).join("") : "";
     function go(i) {
       index = Math.max(0, Math.min(count - 1, i));
@@ -595,6 +639,8 @@
     }
     el.innerHTML = `
       <div class="backdrop" data-close></div>
+      <div class="detail-shell">
+      <button class="icon-btn detail-x" type="button" data-close aria-label="Close">${ICON.close}</button>
       <div class="detail${root === "projects" || root === "miniProjects" ? " reverse" : ""}" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
         <div class="detail-media">
           ${item.mediaLabel && shots.length ? `<p class="media-label">${esc(item.mediaLabel)}</p>` : ""}
@@ -602,10 +648,12 @@
             slidesMarkup(shots, item.cover ? media(item.cover, title) : `<span class="frame-empty">Screenshots coming soon</span>`),
             shots.length ? `<button class="frame-btn" type="button" data-expand aria-label="View bigger">${ICON.expand}</button>` : ""
           )}</div>
+          ${slideNav()}
           <div class="shot-info" id="shotInfo"></div>
           ${filesHTML(item, path)}
         </div>
         <div class="detail-info">${info(item, root)}</div>
+      </div>
       </div>`;
     if (window.Charts) Charts.mount(el);
     const infoEl = $("#shotInfo", el);
@@ -618,7 +666,7 @@
       const tags = [...clean(sh.projects), ...clean(sh.brands)].map((n) => `<span class="tag">${esc(n)}</span>`);
       const chips = [...clean(sh.brands).map((n) => `<span class="brand-chip">${esc(n)}</span>`), ...clean(sh.projects).map((n) => `<span class="tag">${esc(n)}</span>`)];
       const note = sh.note
-        ? `<span class="info-wrap"><button type="button" class="info-pill" aria-describedby="shotNote">${INFO_ICON}${esc(sh.noteLabel || "About this data")}</button><span class="info-tip" role="tooltip" id="shotNote">${esc(sh.note)}</span></span>`
+        ? `<span class="info-wrap"><button type="button" class="info-pill" aria-describedby="shotNote">${INFO_ICON}<span class="info-label">${esc(sh.noteLabel || "About this data")}</span></button><span class="info-tip" role="tooltip" id="shotNote">${esc(sh.note)}</span></span>`
         : "";
       const voiceBtn = sh.audio ? `<button type="button" class="btn-voice" data-audio="${esc(sh.audio)}" aria-pressed="false" aria-label="Listen to the voiceover">${voiceInner(false)}</button>` : "";
       const meta = chips.length || note || voiceBtn ? `<div class="shot-meta">${chips.join("")}${note}${voiceBtn ? `<span class="meta-spacer"></span>${voiceBtn}` : ""}</div>` : "";
@@ -641,12 +689,13 @@
         <div class="lb-bar"><span class="lb-title" id="lbTitle"></span><span class="lb-count" id="lbCount"></span>
           <button class="icon-btn icon-btn-dark" type="button" data-close aria-label="Close">${ICON.close}</button></div>
         <div class="lb-frame slider" id="lbSlider">${sliderFrame(slidesMarkup(shots, ""))}</div>
+        ${slideNav(true)}
       </div>`;
     if (window.Charts) Charts.mount(el);
     lbSlider = makeSlider($("#lbSlider", el), shots.length, (i) => {
       playSlide($("#lbSlider", el), i);
       $("#lbTitle", el).textContent = shots[i]?.title || title;
-      $("#lbCount", el).textContent = shots.length > 1 ? `${i + 1} / ${shots.length}` : "";
+      $("#lbCount", el).textContent = shots.length > 1 && !shots.some((x) => x.chart) ? `${i + 1} / ${shots.length}` : "";
       detailSlider && detailSlider.go(i);
     });
     lbSlider.go(start);
@@ -681,16 +730,13 @@ html,body{cursor:default!important}`;
     frame.addEventListener("load", () => {
       let doc = null;
       try { doc = frame.contentDocument; } catch (_) {}
-      if (!doc || !doc.head) {
-        // can't reach the page (e.g. opened from a file): cover it so nothing is clickable
-        if (!$(".pv-shield", wrap)) wrap.insertAdjacentHTML("beforeend", `<div class="pv-shield" aria-hidden="true"></div>`);
-        return;
-      }
+      // the legacy page carries its own lock styles too, so this is only a second layer
+      if (!doc || !doc.head) return;
       const st = doc.createElement("style");
       st.textContent = LOCK_CSS;
       doc.head.append(st);
       ["click", "auxclick", "dblclick", "submit", "contextmenu", "dragstart"].forEach((ev) => doc.addEventListener(ev, stop, true));
-      doc.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") stop(e); }, true);
+      doc.addEventListener("keydown", (e) => { if (e.key === "Enter") stop(e); }, true);
     });
   }
   function openPreview(url, title, locked = false) {

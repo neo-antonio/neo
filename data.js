@@ -447,9 +447,10 @@ window.SITE_DATA = {
         }
       ],
       "achievements": [],
-      "tools": [],
-      "skills": [
-        "Web Apps"
+      "tools": [
+        "JavaScript",
+        "HTML",
+        "CSS"
       ],
       "experience": [],
       "certificates": [],
@@ -574,12 +575,9 @@ window.SITE_DATA = {
       ],
       "achievements": [],
       "tools": [
-        "AppScript",
-        "Claude Code"
-      ],
-      "skills": [
-        "Web Apps",
-        "Automation"
+        "JavaScript",
+        "HTML",
+        "CSS"
       ],
       "experience": [],
       "certificates": [],
@@ -626,8 +624,11 @@ window.SITE_DATA = {
       "description": "Learn Japanese with flashcards, grammar lessons, kanji writing and real JLPT questions.",
       "screenshots": [],
       "achievements": [],
-      "tools": [],
-      "skills": [],
+      "tools": [
+        "JavaScript",
+        "HTML",
+        "CSS"
+      ],
       "experience": [],
       "certificates": [],
       "disclaimer": "",
@@ -999,7 +1000,9 @@ window.SITE_DATA = {
             "Social Media Content"
           ],
           "projects": [],
-          "certificates": []
+          "certificates": [],
+          "about": "Xpress Super App is a Filipino mobility super app backed by the PJ Lhuillier Group, known for Cebuana Lhuillier. Founded in 2023, it began with ride-hailing in Boracay, expanded to Metro Manila, and has grown into lifestyle and fintech services with a push into electric vehicles. It was named to Forbes Asia's 100 to Watch list in 2025.",
+          "banner": ""
         },
         {
           "company": "Golden Point Auto Care Inc.",
@@ -1035,7 +1038,9 @@ window.SITE_DATA = {
             "Funnel Analysis"
           ],
           "projects": [],
-          "certificates": []
+          "certificates": [],
+          "about": "Golden Point Auto Care Inc. is behind Rapide.ph, the online home of Rapide Auto Service Experts. Rapide has served Filipino car owners since 1998, offering CASA-quality maintenance at more affordable prices, from oil changes and brake inspections to steering and suspension work, through branches nationwide.",
+          "banner": ""
         },
         {
           "company": "Blue Aurora Solutions Inc.",
@@ -1085,7 +1090,9 @@ window.SITE_DATA = {
             "Campaign Planning"
           ],
           "projects": [],
-          "certificates": []
+          "certificates": [],
+          "about": "Blue Aurora Solutions Inc. is the company behind FlowerStore.ph, one of the largest online flower and gift delivery services in the Philippines, and Potico, its gifting platform in the Philippines, Singapore, Thailand and Vietnam. It also runs the audio brand Bull Audio.",
+          "banner": ""
         },
         {
           "company": "Agile Digital Ventures Inc.",
@@ -1137,7 +1144,9 @@ window.SITE_DATA = {
             "Project Management"
           ],
           "projects": [],
-          "certificates": []
+          "certificates": [],
+          "about": "Agile Digital Ventures Inc. runs Pick.A.Roo, a Philippine shopping and delivery app for groceries, food, drinks and everyday essentials. It also runs Boozy.ph, an alcohol delivery store that started on Shopify and now runs inside Pick.A.Roo.",
+          "banner": ""
         }
       ],
       "display": "list"
@@ -1163,7 +1172,8 @@ window.SITE_DATA = {
           "achievements": [],
           "tools": [
             "WordPress",
-            "Google Search Console"
+            "Google Search Console",
+            "Hostinger"
           ],
           "skills": [
             "Web Design",
@@ -1175,10 +1185,18 @@ window.SITE_DATA = {
           "certificates": [],
           "legacy": {
             "url": "assets/brands/neushimo.html",
-            "label": "Legacy website",
-            "title": "Neushimo (legacy version)"
+            "label": "Load legacy website",
+            "title": "Neushimo (legacy version)",
+            "thumb": true
           },
-          "logo": "assets/brands/neushimo.png"
+          "logo": "assets/brands/neushimo.png",
+          "about": "Neushimo.com is my blog and content platform, where I publish guides and releases for my free, open-source apps and tools.",
+          "banner": "",
+          "notice": {
+            "tone": "warn",
+            "label": "Website down",
+            "text": "neushimo.com is currently down while I migrate it from WordPress.com to a blog I'm building from scratch, on third-party hosting."
+          }
         },
         {
           "company": "Court Vision",
@@ -1210,7 +1228,9 @@ window.SITE_DATA = {
           ],
           "projects": [],
           "certificates": [],
-          "logo": "assets/brands/court vision.png"
+          "logo": "assets/brands/court vision.png",
+          "about": "Court Vision is a Manila-based NBA card collecting and reselling brand run by five friends. We buy, sell and trade cards nationwide through Facebook, ship locally and abroad, and share the hobby through vlogs.",
+          "banner": ""
         },
         {
           "company": "Churro Crema",
@@ -1252,7 +1272,9 @@ window.SITE_DATA = {
               "description": "The business plan I wrote for Churro Crema in July 2024.",
               "tools": []
             }
-          ]
+          ],
+          "about": "Churro Crema was a small food business in Tondo, Manila, that I started as a sole proprietorship for an OJT requirement. It made over ₱150,000 in sales.",
+          "banner": ""
         }
       ],
       "display": "cards"
@@ -1323,8 +1345,11 @@ window.SITE_DATA = {
         "cover": "",
         "screenshots": [],
         "achievements": [],
-        "tools": [],
-        "skills": [],
+        "tools": [
+          "JavaScript",
+          "HTML",
+          "CSS"
+        ],
         "experience": [],
         "certificates": [],
         "disclaimer": "",
@@ -1355,8 +1380,11 @@ window.SITE_DATA = {
         "cover": "",
         "screenshots": [],
         "achievements": [],
-        "tools": [],
-        "skills": [],
+        "tools": [
+          "JavaScript",
+          "HTML",
+          "CSS"
+        ],
         "experience": [],
         "certificates": [],
         "disclaimer": "",
@@ -1387,8 +1415,11 @@ window.SITE_DATA = {
         "cover": "",
         "screenshots": [],
         "achievements": [],
-        "tools": [],
-        "skills": [],
+        "tools": [
+          "JavaScript",
+          "HTML",
+          "CSS"
+        ],
         "experience": [],
         "certificates": [],
         "disclaimer": "",
@@ -1419,8 +1450,11 @@ window.SITE_DATA = {
         "cover": "",
         "screenshots": [],
         "achievements": [],
-        "tools": [],
-        "skills": [],
+        "tools": [
+          "JavaScript",
+          "HTML",
+          "CSS"
+        ],
         "experience": [],
         "certificates": [],
         "disclaimer": "",
@@ -1451,8 +1485,11 @@ window.SITE_DATA = {
         "cover": "",
         "screenshots": [],
         "achievements": [],
-        "tools": [],
-        "skills": [],
+        "tools": [
+          "JavaScript",
+          "HTML",
+          "CSS"
+        ],
         "experience": [],
         "certificates": [],
         "disclaimer": "",
@@ -1483,8 +1520,11 @@ window.SITE_DATA = {
         "cover": "",
         "screenshots": [],
         "achievements": [],
-        "tools": [],
-        "skills": [],
+        "tools": [
+          "JavaScript",
+          "HTML",
+          "CSS"
+        ],
         "experience": [],
         "certificates": [],
         "disclaimer": "",
@@ -1515,8 +1555,11 @@ window.SITE_DATA = {
         "cover": "",
         "screenshots": [],
         "achievements": [],
-        "tools": [],
-        "skills": [],
+        "tools": [
+          "JavaScript",
+          "HTML",
+          "CSS"
+        ],
         "experience": [],
         "certificates": [],
         "disclaimer": "",
@@ -1547,8 +1590,11 @@ window.SITE_DATA = {
         "cover": "",
         "screenshots": [],
         "achievements": [],
-        "tools": [],
-        "skills": [],
+        "tools": [
+          "JavaScript",
+          "HTML",
+          "CSS"
+        ],
         "experience": [],
         "certificates": [],
         "disclaimer": "",
@@ -1579,8 +1625,11 @@ window.SITE_DATA = {
         "cover": "",
         "screenshots": [],
         "achievements": [],
-        "tools": [],
-        "skills": [],
+        "tools": [
+          "JavaScript",
+          "HTML",
+          "CSS"
+        ],
         "experience": [],
         "certificates": [],
         "disclaimer": "",
@@ -1611,8 +1660,9 @@ window.SITE_DATA = {
         "cover": "",
         "screenshots": [],
         "achievements": [],
-        "tools": [],
-        "skills": [],
+        "tools": [
+          "Python"
+        ],
         "experience": [],
         "certificates": [],
         "disclaimer": "",
@@ -1636,8 +1686,11 @@ window.SITE_DATA = {
         "cover": "",
         "screenshots": [],
         "achievements": [],
-        "tools": [],
-        "skills": [],
+        "tools": [
+          "JavaScript",
+          "HTML",
+          "CSS"
+        ],
         "experience": [],
         "certificates": [],
         "disclaimer": "",

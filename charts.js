@@ -34,7 +34,7 @@
         ["2026", "january", ""],
       ],
       series: [
-        { name: "CLV Benchmark", color: COLORS.clv, values: [340, 410, 410, 460, 600], pills: "below" },
+        { name: "CLV Benchmark", color: COLORS.clv, values: [340, 410, 410, 460, 600], pills: "below", pillText: ["???", "???", "???", "???", null] },
         { name: CAC, color: COLORS.cac, values: [3100, 4000, 13900, 3800, 650], pills: "above", highlightLast: true },
       ],
       legend: [[CAC, COLORS.cac], ["CLV Benchmark", COLORS.clv]],
@@ -170,7 +170,9 @@
             el("rect", { width: 52, height: 56, rx: 12, fill: COLORS.good }, arrow);
             el("path", { d: "M26 14v26M15 30l11 11 11-11", fill: "none", stroke: "#fff", "stroke-width": 5, "stroke-linecap": "round", "stroke-linejoin": "round" }, arrow);
           } else {
-            pill(labels, x, s.pills === "above" ? y - 40 : bottom + 34, peso(s.values[i]), { bg: s.color, size: 22 });
+            const txt = s.pillText && s.pillText[i] != null ? s.pillText[i] : peso(s.values[i]);
+            const unknown = s.pillText && s.pillText[i] != null;
+            pill(labels, x, s.pills === "above" ? y - 40 : bottom + 34, txt, unknown ? { bg: "#e2e1dc", fg: "#6b6d66", size: 22 } : { bg: s.color, size: 22 });
           }
         });
       }

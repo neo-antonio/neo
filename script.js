@@ -26,6 +26,7 @@
     linkedin: '<svg class="fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 8C7.33 8 8 7.33 8 6.5S7.33 5 6.5 5 5 5.67 5 6.5 5.67 8 6.5 8Z"/><path d="M5 10a1 1 0 0 1 1-1h1a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-8Z"/><path d="M11 19h1a1 1 0 0 0 1-1v-4.5c0-1.5 3-2.5 3-.5v5a1 1 0 0 0 1 1h1a1 1 0 0 0 1-1v-6c0-2-1.5-3-3.5-3S13 10.5 13 10.5V10a1 1 0 0 0-1-1h-1a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M20 1a3 3 0 0 1 3 3v16a3 3 0 0 1-3 3H4a3 3 0 0 1-3-3V4a3 3 0 0 1 3-3h16Zm0 2a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h16Z"/></svg>',
     github: '<svg class="fill gh" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.5c.5.08.66-.23.66-.5v-1.69C6.73 19.91 6.14 18 6.14 18A2.69 2.69 0 0 0 5 16.5c-.91-.62.07-.6.07-.6a2.1 2.1 0 0 1 1.53 1 2.15 2.15 0 0 0 2.91.83 2.16 2.16 0 0 1 .63-1.34C8 16.17 5.62 15.31 5.62 11.5a3.87 3.87 0 0 1 1-2.71 3.58 3.58 0 0 1 .1-2.64s.84-.27 2.75 1a9.63 9.63 0 0 1 5 0c1.91-1.29 2.75-1 2.75-1a3.58 3.58 0 0 1 .1 2.64 3.87 3.87 0 0 1 1 2.71c0 3.82-2.34 4.66-4.57 4.91a2.39 2.39 0 0 1 .69 1.85V21c0 .27.16.59.67.5A10 10 0 0 0 12 2Z"/></svg>',
     facebook: '<svg class="fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-1.56 19.88v-7h-2.54V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v7A10 10 0 0 0 12 2Z"/></svg>',
+    alert: svg('<path d="M12 4 2.8 19.5h18.4z"/><path d="M12 10v4.5M12 17.3v.2"/>'),
     speaker: svg('<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/>'),
     pause: svg('<path d="M9 6v12M15 6v12"/>'),
     lock: svg('<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'),
@@ -163,7 +164,7 @@
     $("#areas").innerHTML = D.services
       .map(
         (s, i) => `
-      <article class="area">
+      <article class="area${(s.screenshots || []).some(hasShot) ? " area-link" : ""}"${(s.screenshots || []).some(hasShot) ? ` data-open="services.${i}"` : ""}>
         <div class="area-head">
           <span class="area-icon tint-${esc(s.tint || "sage")}">${ICON[s.icon] || ""}</span>
           <h3 class="area-title">${esc(s.title)}</h3>
@@ -645,18 +646,30 @@
         ${rest.length ? `<details class="ver-more"><summary><span class="when-closed">Show ${rest.length} older versions</span><span class="when-open">Hide older versions</span></summary><ul class="ver-list">${rest.map(row).join("")}</ul></details>` : ""}
       </div>`;
   }
+  const legacyBtn = (item, cls) =>
+    `<button type="button" class="${cls}" data-preview="${esc(item.legacy.url)}" data-title="${esc(item.legacy.title || `${item.company} (legacy)`)}" data-locked="1">${BTN_ICONS.globe}<span>${esc(item.legacy.label || "Legacy website")}</span></button>`;
+
   function info(item, root, path = "") {
     if (root === "experience") {
+      const roles = (item.roles || []).filter((r) => r.title);
+      const legacyThumb = item.legacy && item.legacy.url && item.legacy.thumb;
       return `
         <div class="detail-head"><div>
           <p class="detail-kicker">Experience ${dateBadge(item)}</p>
           <h2 class="detail-title" id="detailTitle">${esc(item.company)}</h2>
           ${item.location || item.duration ? `<p class="detail-meta">${esc([item.location, item.duration].filter(Boolean).join(" · "))}</p>` : ""}
         </div>${closeBtn}</div>
-        ${item.url || item.legacy ? `<div class="actions">${item.url ? ext(item.url, "Visit website", "btn btn-dark") : ""}${
-          item.legacy && item.legacy.url ? `<button type="button" class="btn btn-soft" data-preview="${esc(item.legacy.url)}" data-title="${esc(item.legacy.title || `${item.company} (legacy)`)}" data-locked="1">${BTN_ICONS.globe}<span>${esc(item.legacy.label || "Legacy website")}</span></button>` : ""
+        ${item.notice && item.notice.text ? `<div class="warn-note"><span class="warn-chip">${ICON.alert || ""}${esc(item.notice.label || "Heads up")}</span><p>${esc(item.notice.text)}</p></div>` : ""}
+        ${item.banner ? `<div class="exp-banner">${media(item.banner, item.company)}</div>` : ""}
+        ${item.about ? `<p class="detail-desc exp-about">${esc(item.about)}</p>` : ""}
+        ${roles.length ? `
+        <div class="exp-roles">
+          <p class="group-label">${roles.length > 1 ? "My roles" : "My role"}</p>
+          ${roles.map((r) => `<div class="exp-role"><span class="exp-role-dot" aria-hidden="true"></span><p><strong>${esc(r.title)}</strong>${r.period ? `<span class="role-period">${esc(r.period)}</span>` : ""}</p></div>`).join("")}
+        </div>` : ""}
+        ${item.url || (item.legacy && item.legacy.url && !legacyThumb) ? `<div class="actions">${item.url ? ext(item.url, "Visit website", "btn btn-dark") : ""}${
+          item.legacy && item.legacy.url && !legacyThumb ? legacyBtn(item, "btn btn-soft") : ""
         }</div>` : ""}
-        ${(item.roles || []).filter((r) => r.title || r.summary).map((r) => `<div class="detail-role"><p class="role-title">${esc(r.title)}${r.period ? `<span class="role-period">${esc(r.period)}</span>` : ""}</p>${r.summary ? `<p class="detail-desc">${esc(r.summary)}</p>` : ""}</div>`).join("")}
         ${achievements(item.achievements)}
         ${(item.brands || []).some((b) => b.name) ? `<div class="chip-group"><p class="group-label">Brands</p><div class="tags">${brandChips(item.brands)}</div></div>` : ""}
         ${chipGroup("Tools", item.tools)}
@@ -675,7 +688,6 @@
       ${item.description ? `<p class="detail-desc">${esc(item.description)}</p>` : ""}
       ${isProject ? projectButtons(item) : ""}
       ${achievements(item.achievements)}
-      ${versionLog(item)}
       ${chipGroup("Tools", item.tools)}
       ${chipGroup("Skills", item.skills)}
       ${chipGroup(item.experienceLabel || "Experience", item.experience, "experience")}
@@ -692,6 +704,33 @@
     const shots = (item.screenshots || []).filter(hasShot);
     const title = item.title || item.company || "";
     stopVoice();
+    if (root === "experience" && item.legacy && item.legacy.url && item.legacy.thumb) {
+      const L = item.legacy;
+      el.innerHTML = `
+        <div class="backdrop" data-close></div>
+        <div class="detail-shell">
+        <button class="icon-btn detail-x" type="button" data-close aria-label="Close">${ICON.close}</button>
+        <div class="detail reverse" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+          <div class="detail-media">
+            <p class="media-label">${esc(L.thumbLabel || "Legacy website")}</p>
+            <div class="frame site-thumb" role="button" tabindex="0" aria-label="Open the legacy website" data-preview="${esc(L.url)}" data-title="${esc(L.title || `${item.company} (legacy)`)}" data-locked="1">
+              <iframe src="${esc(mediaSrc(L.url))}" sandbox="allow-same-origin" tabindex="-1" aria-hidden="true" loading="lazy" title=""></iframe>
+            </div>
+            <div class="actions site-thumb-actions">${legacyBtn(item, "btn btn-dark")}</div>
+          </div>
+          <div class="detail-info">${info(item, root, path)}</div>
+        </div>
+        </div>`;
+      detailSlider = null;
+      const thumb = $(".site-thumb", el), fr = $("iframe", thumb);
+      const fit = () => { fr.style.transform = `scale(${thumb.clientWidth / 1280})`; };
+      fit();
+      if (window.ResizeObserver) new ResizeObserver(fit).observe(thumb);
+      if (!el.classList.contains("is-open")) openOverlay(el);
+      requestAnimationFrame(fit);
+      $(".detail", el).scrollTop = 0;
+      return;
+    }
     if (root === "experience") {
       el.innerHTML = `
         <div class="backdrop" data-close></div>
@@ -707,7 +746,7 @@
       <div class="backdrop" data-close></div>
       <div class="detail-shell">
       <button class="icon-btn detail-x" type="button" data-close aria-label="Close">${ICON.close}</button>
-      <div class="detail${root === "projects" || root === "miniProjects" ? " reverse" : ""}" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+      <div class="detail${root === "projects" ? " reverse" : root === "miniProjects" ? " vertical" : ""}" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
         <div class="detail-media">
           ${item.mediaLabel && shots.length ? `<p class="media-label">${esc(item.mediaLabel)}</p>` : ""}
           <div class="frame slider${item.verticalMedia ? " is-vertical" : ""}" id="detailSlider">${sliderFrame(
@@ -716,6 +755,7 @@
           )}</div>
           ${slideNav()}
           <div class="shot-info" id="shotInfo"></div>
+          ${root === "projects" ? versionLog(item) : ""}
           ${filesHTML(item, path)}
         </div>
         <div class="detail-info">${info(item, root, path)}</div>
@@ -911,6 +951,7 @@ html,body{cursor:default!important}`;
     const top = stack[stack.length - 1];
     if (e.key === "Escape" && top) return closeOverlay(top);
     if ((e.key === "Enter" || e.key === " ") && e.target.matches(".row[data-open], .mini-row[data-open]")) { e.preventDefault(); openDetail(e.target.dataset.open); }
+    if ((e.key === "Enter" || e.key === " ") && e.target.matches(".site-thumb[data-preview]")) { e.preventDefault(); openPreview(e.target.dataset.preview, e.target.dataset.title || "", true); }
     if (top && (e.key === "ArrowLeft" || e.key === "ArrowRight")) {
       const d = e.key === "ArrowRight" ? 1 : -1;
       if (top.id === "lightbox" && lbSlider) lbSlider.go(lbSlider.index + d);

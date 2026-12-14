@@ -258,7 +258,19 @@ window.SITE_DATA = {
       "title": "Creatives & Design",
       "cover": "",
       "description": "Ad creatives, social posts and short-form vertical videos, plus AI-generated images and video for fast creative testing. Published 300+ posts and stories a month as interim social media manager, and designed the brands for Churro Crema and Court Vision.",
-      "screenshots": [],
+      "screenshots": [
+        {
+          "src": "assets/videos/bull audio 1.mp4",
+          "controls": true,
+          "title": "Process vs. Result: Bull Audio",
+          "caption": "A process-versus-result skit for Bull Audio, ending on a shot generated with Google Veo. My goal is AI-assisted media that still feels crafted and on-brand, not generic AI slop.",
+          "disclaimer": "",
+          "projects": [],
+          "brands": [
+            "Bull Audio"
+          ]
+        }
+      ],
       "achievements": [
         {
           "value": "300+",
@@ -299,7 +311,9 @@ window.SITE_DATA = {
       "tint": "lilac",
       "lead": "Simple creatives and mockups.",
       "text": "I write briefs and make mockups for ads, social posts, short-form videos and AI-generated media, with variations for fast testing.",
-      "experienceLabel": "Brands"
+      "experienceLabel": "Brands",
+      "mediaLabel": "Video Work",
+      "verticalMedia": true
     },
     {
       "id": "copy-seo",
@@ -373,7 +387,7 @@ window.SITE_DATA = {
           "scanLabel": ""
         }
       ],
-      "description": "A food and nutrition tracker for logging meals, macros and daily intake, with an AI food lookup and a library of saved foods.",
+      "description": "Eatshimo is a free, open-source calorie and fitness tracker with no ads, subscriptions or tracking. Log meals from your own editable food library, adjust portions by grams, and follow your progress with charts and statistics. It also has a fasting timer, a food moderation tracker that sets cooldowns for foods like sugary drinks, a simple exercise tracker and a daily health routine checklist. It installs as an app on Android, iOS or desktop without an app store, works offline in about 250KB, and keeps all data on your device.",
       "screenshots": [
         {
           "src": "assets/project/eatshimo 1.png",
@@ -440,7 +454,50 @@ window.SITE_DATA = {
       "experience": [],
       "certificates": [],
       "disclaimer": "",
-      "projects": []
+      "projects": [],
+      "versionsTitle": "Version history",
+      "versions": [
+        {
+          "v": "4.2",
+          "notes": "Bug fixes"
+        },
+        {
+          "v": "4.0",
+          "notes": "Reverted to a simple exercise tracker"
+        },
+        {
+          "v": "3.0",
+          "notes": "Better charts and statistics"
+        },
+        {
+          "v": "2.1",
+          "notes": "Bug and UI fixes"
+        },
+        {
+          "v": "2.0",
+          "notes": "Added a fasting and food moderation tracker"
+        },
+        {
+          "v": "1.4",
+          "notes": "Added an exercise and health routine checklist"
+        },
+        {
+          "v": "1.3",
+          "notes": "Added the option to edit values by adjusting grams"
+        },
+        {
+          "v": "1.2",
+          "notes": "Added color theme options and a dark theme"
+        },
+        {
+          "v": "1.1",
+          "notes": "Locked screen orientation and fixed the date arrow color"
+        },
+        {
+          "v": "1.0",
+          "notes": "Initial stable release"
+        }
+      ]
     },
     {
       "id": "shrimgen",
@@ -472,7 +529,7 @@ window.SITE_DATA = {
           "url": "https://github.com/neo-antonio/shrimgen"
         }
       ],
-      "description": "ShrimGen lets you run an offline AI chatbot right in your browser, using models like Llama, Qwen and Gemma.",
+      "description": "ShrimGen is a free, private AI chatbot that runs entirely in your browser and keeps working offline once installed. Pick from eight open models, from the light SmolShrim (SmolLM2, 360M) to ShrimGemm (Gemma 2, 9B), depending on what your device can handle, and switch models mid-chat without losing context. Chats, models and memory stay on your device. It has no message limits, lets you pin, edit and copy chats, learns from your likes and dislikes locally, and can optionally search DuckDuckGo and Wikipedia. It installs on Android, iOS or desktop and needs a browser with WebGPU.",
       "screenshots": [
         {
           "src": "assets/project/shrimgen 1.png",
@@ -527,7 +584,14 @@ window.SITE_DATA = {
       "experience": [],
       "certificates": [],
       "disclaimer": "",
-      "projects": []
+      "projects": [],
+      "versionsTitle": "Version history",
+      "versions": [
+        {
+          "v": "1.0",
+          "notes": "Initial stable release"
+        }
+      ]
     },
     {
       "id": "memojap",
@@ -571,6 +635,24 @@ window.SITE_DATA = {
     }
   ],
   "certificates": [
+    {
+      "id": "tiktok-app-promotion",
+      "tools": [
+        "TikTok Ads"
+      ],
+      "verifyUrl": "https://www.tiktokacademy.com/student/award/PRXGqdTvkS9YJqtKCcfHbtR4",
+      "credentialId": "440808026",
+      "pdf": "",
+      "title": "TikTok App Promotion",
+      "issuer": "TikTok",
+      "date": "Dec 2026",
+      "logo": {
+        "src": "assets/certificates/tiktok.avif",
+        "zoom": 1,
+        "x": 0,
+        "y": 0
+      }
+    },
     {
       "id": "kn8qxyl",
       "title": "AI-Powered Performance Ads",
@@ -624,7 +706,36 @@ window.SITE_DATA = {
       ],
       "verifyUrl": "https://e-tesda.gov.ph/mod/customcert/view.php?id=63481&downloadown=1",
       "credentialId": "EPIXUE2V4U",
-      "pdf": ""
+      "pdf": "",
+      "units": [
+        "Introduction to Visual Graphic Design",
+        "Developing Designs for a Logo",
+        "Developing Designs for Print Media",
+        "Developing Designs for Product Packaging",
+        "Developing Designs for User Experience",
+        "Developing Designs for User Interface",
+        "Designing Booth and Product or Window Display"
+      ],
+      "unitsLabel": "Also earned a certificate for each unit:"
+    },
+    {
+      "id": "python-mimo",
+      "title": "Python AI Development",
+      "issuer": "Mimo",
+      "date": "Apr 2025",
+      "logo": {
+        "src": "https://play-lh.googleusercontent.com/ObrldQFJ5XfX1j8oBsG7rHIpn_0QBLHA1YPUgiB-KbLBHKwsWQtJc45wzPr7ognC=s188-rw",
+        "zoom": 1,
+        "x": 0,
+        "y": 0
+      },
+      "tools": [
+        "Python"
+      ],
+      "verifyUrl": "",
+      "credentialId": "",
+      "pdf": "assets/mimo python ai dev certificate.pdf",
+      "image": "assets/certificates/mimo python cert.jpg"
     },
     {
       "id": "r3pw3sd",
@@ -645,22 +756,132 @@ window.SITE_DATA = {
       "pdf": "assets/klaviyo-product-certificate.pdf"
     },
     {
-      "id": "python-mimo",
-      "title": "Python AI Development",
-      "issuer": "Mimo",
+      "id": "hubspot-digital-marketing",
+      "title": "Digital Marketing",
+      "issuer": "HubSpot Academy",
       "date": "Apr 2025",
       "logo": {
-        "src": "assets/mimo.webp",
+        "src": "https://www.google.com/s2/favicons?domain=hubspot.com&sz=128",
         "zoom": 1,
         "x": 0,
-        "y": -2
+        "y": 7
       },
       "tools": [
-        "Python"
+        "HubSpot"
       ],
+      "verifyUrl": "https://app-na2.hubspot.com/academy/achievements/zpp4fcqh/en/1/neo-antonio/digital-marketing",
+      "credentialId": "15d74fdd13f54d6ab7b73b2ed385e8af",
+      "pdf": "",
+      "skills": [
+        "Digital Marketing",
+        "SEO",
+        "Content Marketing",
+        "Email Marketing"
+      ]
+    },
+    {
+      "id": "social-media-marketing",
+      "tools": [
+        "HubSpot"
+      ],
+      "verifyUrl": "https://app-na2.hubspot.com/academy/achievements/qss2yrd9/en/1/neo-antonio/social-media-marketing",
+      "credentialId": "64874e8194254c91a3b008cb7ded6e94",
+      "pdf": "",
+      "title": "Social Media Marketing",
+      "issuer": "HubSpot Academy",
+      "date": "May 2025",
+      "logo": {
+        "src": "https://www.google.com/s2/favicons?domain=hubspot.com&sz=128",
+        "zoom": 1,
+        "x": 0,
+        "y": 7
+      },
+      "skills": [
+        "Social Media Marketing",
+        "Social Media Strategy",
+        "Content Planning"
+      ]
+    },
+    {
+      "id": "inbound-sales",
+      "tools": [
+        "HubSpot"
+      ],
+      "verifyUrl": "https://app-na2.hubspot.com/academy/achievements/8mvzpfql/en/1/neo-antonio/inbound-sales",
+      "credentialId": "996d449db62f4f24a9d02efad26239b9",
+      "pdf": "",
+      "title": "Inbound Sales",
+      "issuer": "HubSpot Academy",
+      "date": "May 2025",
+      "logo": {
+        "src": "https://www.google.com/s2/favicons?domain=hubspot.com&sz=128",
+        "zoom": 1,
+        "x": 0,
+        "y": 7
+      },
+      "skills": [
+        "Inbound Sales",
+        "Lead Qualification",
+        "Sales Prospecting"
+      ]
+    },
+    {
+      "id": "digital-marketing",
+      "tools": [],
       "verifyUrl": "",
       "credentialId": "",
-      "pdf": "assets/mimo python ai dev certificate.pdf"
+      "pdf": "",
+      "title": "Digital Marketing",
+      "issuer": "OpenAcademy",
+      "date": "Jun 2025",
+      "logo": {
+        "src": "https://play-lh.googleusercontent.com/WYKtmh7EWRXS8aLTrt7BblHItdsXzBHVO_hSnDLALXVd1C4wWGT6MX9jSoOuJtQ0uq5x_yB7i3Kz_KeahtJkxA=w240-h480-rw",
+        "zoom": 1,
+        "x": 0,
+        "y": 0
+      },
+      "image": "assets/certificates/openacademy digital marketing.jpg",
+      "skills": [
+        "Digital Marketing",
+        "SEO",
+        "Social Media Marketing"
+      ]
+    },
+    {
+      "id": "canva-essentials",
+      "tools": [
+        "Canva"
+      ],
+      "verifyUrl": "https://www.canva.com/design-school/certification-award/dddc6320-2e81-4143-9df2-b8b8c78c6f2a",
+      "credentialId": "dddc63",
+      "pdf": "",
+      "title": "Canva Essentials",
+      "issuer": "Canva",
+      "date": "Feb 2025",
+      "logo": {
+        "src": "https://www.google.com/s2/favicons?domain=canva.com&sz=128",
+        "zoom": 1,
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "id": "graphic-design-essentials",
+      "tools": [
+        "Canva"
+      ],
+      "verifyUrl": "https://www.canva.com/design-school/certification-award/b1922f19-81ee-40a8-a385-d231ad22dc86",
+      "credentialId": "b1922f",
+      "pdf": "",
+      "title": "Graphic Design Essentials",
+      "issuer": "Canva",
+      "date": "Feb 2025",
+      "logo": {
+        "src": "https://www.google.com/s2/favicons?domain=canva.com&sz=128",
+        "zoom": 1,
+        "x": 0,
+        "y": 0
+      }
     },
     {
       "id": "pdz2g52",
@@ -668,8 +889,8 @@ window.SITE_DATA = {
       "issuer": "ZScore Academy",
       "date": "Apr 2026",
       "logo": {
-        "src": "assets/zscore-academy.jpg",
-        "zoom": 1.2,
+        "src": "assets/certificates/zscore-z.png",
+        "zoom": 0.8,
         "x": 0,
         "y": 0
       },
@@ -678,7 +899,66 @@ window.SITE_DATA = {
       ],
       "verifyUrl": "",
       "credentialId": "cert_j7c28xms",
-      "pdf": ""
+      "pdf": "",
+      "image": "assets/certificates/zscore powerbi cert.jpg"
+    },
+    {
+      "id": "microsoft-skills-for-jobs-excel",
+      "tools": [
+        "Microsoft Excel"
+      ],
+      "verifyUrl": "",
+      "credentialId": "",
+      "pdf": "",
+      "title": "Microsoft Skills for Jobs (Excel)",
+      "issuer": "Microsoft",
+      "date": "May 2025",
+      "logo": {
+        "src": "https://www.google.com/s2/favicons?domain=microsoft.com&sz=128",
+        "zoom": 1,
+        "x": 0,
+        "y": 0
+      },
+      "image": "assets/certificates/microsoft excel cert.jpg"
+    },
+    {
+      "id": "microsoft-word-for-work",
+      "tools": [
+        "Microsoft Word"
+      ],
+      "verifyUrl": "",
+      "credentialId": "",
+      "pdf": "",
+      "title": "Microsoft Word for Work",
+      "issuer": "Microsoft",
+      "date": "Jun 2025",
+      "logo": {
+        "src": "https://www.google.com/s2/favicons?domain=microsoft.com&sz=128",
+        "zoom": 1,
+        "x": 0,
+        "y": 0
+      },
+      "image": "assets/certificates/microsoft word cert.jpg"
+    },
+    {
+      "id": "ef-set-english-certificate-77-100-c2-proficient",
+      "tools": [],
+      "verifyUrl": "https://cert.efset.org/en/FjYVFu",
+      "credentialId": "FjYVFu",
+      "pdf": "",
+      "title": "EF SET English Certificate 77/100 (C2 Proficient)",
+      "issuer": "EF SET",
+      "date": "Feb 2025",
+      "logo": {
+        "src": "https://www.google.com/s2/favicons?domain=efset.org&sz=128",
+        "zoom": 1,
+        "x": 0,
+        "y": 0
+      },
+      "skills": [
+        "English (C2 Proficient)",
+        "Business Communication"
+      ]
     }
   ],
   "experience": [
@@ -898,38 +1178,7 @@ window.SITE_DATA = {
             "label": "Legacy website",
             "title": "Neushimo (legacy version)"
           },
-          "logo": "assets/brands/neushimo-logo.png"
-        },
-        {
-          "company": "Churro Crema",
-          "url": "https://www.facebook.com/churrocremafood",
-          "location": "Manila, Philippines",
-          "period": "Aug 2024 - Jul 2025",
-          "duration": "1 yr",
-          "current": false,
-          "brands": [],
-          "roles": [
-            {
-              "title": "Business Owner",
-              "period": "",
-              "summary": "Founded and managed a sole proprietorship food business in Tondo that generated ₱150,000+ in sales as part of an OJT requirement. Led marketing, social media and design in Canva, while handling operations, basic accounting and staff management. Gained end-to-end experience in business operations, customer engagement and sales."
-            }
-          ],
-          "achievements": [],
-          "tools": [
-            "Canva",
-            "Facebook"
-          ],
-          "skills": [
-            "Social Media Marketing",
-            "Graphic Design",
-            "Operations",
-            "Basic Accounting",
-            "Staff Management"
-          ],
-          "projects": [],
-          "certificates": [],
-          "logo": "assets/brands/churro-crema-logo.png"
+          "logo": "assets/brands/neushimo.png"
         },
         {
           "company": "Court Vision",
@@ -961,7 +1210,49 @@ window.SITE_DATA = {
           ],
           "projects": [],
           "certificates": [],
-          "logo": "assets/brands/court-vision-logo.png"
+          "logo": "assets/brands/court vision.png"
+        },
+        {
+          "company": "Churro Crema",
+          "url": "https://www.facebook.com/churrocremafood",
+          "location": "Manila, Philippines",
+          "period": "Aug 2024 - Jul 2025",
+          "duration": "1 yr",
+          "current": false,
+          "brands": [],
+          "roles": [
+            {
+              "title": "Business Owner",
+              "period": "",
+              "summary": "Founded and managed a sole proprietorship food business in Tondo that generated ₱150,000+ in sales as part of an OJT requirement. Led marketing, social media and design in Canva, while handling operations, basic accounting and staff management. Gained end-to-end experience in business operations, customer engagement and sales."
+            }
+          ],
+          "achievements": [],
+          "tools": [
+            "Canva",
+            "Facebook"
+          ],
+          "skills": [
+            "Social Media Marketing",
+            "Graphic Design",
+            "Operations",
+            "Basic Accounting",
+            "Staff Management"
+          ],
+          "projects": [],
+          "certificates": [],
+          "logo": "assets/brands/churro crema.jpg",
+          "filesTitle": "More files on Churro Crema",
+          "files": [
+            {
+              "name": "Business Plan (Jul 2024)",
+              "type": "pdf",
+              "url": "assets/files/Churro Crema July 2024 Business Plan.pdf",
+              "brand": "Churro Crema",
+              "description": "The business plan I wrote for Churro Crema in July 2024.",
+              "tools": []
+            }
+          ]
         }
       ],
       "display": "cards"
@@ -1364,5 +1655,9 @@ window.SITE_DATA = {
     "visible": 5,
     "collapsible": false,
     "startCollapsed": false
+  },
+  "certificatesIntro": {
+    "text": "All my licenses and certifications, from ads and analytics to design, data and code.",
+    "url": "https://www.linkedin.com/in/neoantonio/details/certifications/"
   }
 };

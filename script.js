@@ -380,25 +380,51 @@
       .join("");
   }
 
-  function logoHTML(logo = {}) {
-    if (!logo || !logo.src) return `<div class="cert-logo cert-logo-empty"></div>`;
+  function logoHTML(logo = {}, name = "") {
+    if (!logo || !logo.src) return `<div class="cert-logo cert-logo-empty"><span>${esc(initials(name))}</span></div>`;
     const z = Number(logo.zoom) || 1, x = Number(logo.x) || 0, y = Number(logo.y) || 0;
     return `<div class="cert-logo"><div class="cert-logo-inner" style="transform: translate(${x}%, ${y}%) scale(${z})">${media(logo.src, "")}</div></div>`;
   }
   function renderCertificates() {
+    const intro = D.certificatesIntro;
+    const head = $("#certHead");
+    if (head && intro) {
+      const inner = `<h2 class="section-title">Certificates</h2>${intro.text ? `<p class="section-sub">${esc(intro.text)}</p>` : ""}`;
+      head.innerHTML = intro.url ? `<a class="head-link" href="${esc(intro.url)}" target="_blank" rel="noopener">${inner}</a>` : inner;
+    }
+    const usedIds = new Set();
+    const certId = (c) => {
+      let id = `cert-${slug(c.title)}`;
+      if (usedIds.has(id)) id = `${id}-${slug(c.issuer || c.id)}`;
+      usedIds.add(id);
+      return id;
+    };
+    // long credential IDs are shortened, with a "..." button to show all of it
+    const credential = (id) => {
+      id = String(id);
+      if (id.length <= 14) return `<p class="cert-id">Credential ID: ${esc(id)}</p>`;
+      return `<p class="cert-id cert-id-long">Credential ID: <span class="cid-short">${esc(id.slice(0, 8))}</span><span class="cid-full">${esc(id)}</span><button type="button" class="cid-more" aria-expanded="false" aria-label="Show full credential ID">...</button></p>`;
+    };
     $("#certCarousel").innerHTML = carousel(
       D.certificates.map(
-        (c) => `
-      <article class="cert" id="cert-${slug(c.title)}">
-        ${c.pdf ? ext(c.pdf, ICON.clip, "cert-clip", `title="Open PDF copy" aria-label="Open PDF copy of ${esc(c.title)}"`) : ""}
-        ${logoHTML(c.logo)}
+        (c, ci) => `
+      <article class="cert" id="${certId(c)}">
+        ${clean(c.units).length ? `
+        <div class="cert-units">
+          <button type="button" class="cert-info" aria-label="Unit certificates for ${esc(c.title)}" aria-describedby="units-${esc(c.id)}">${INFO_ICON}</button>
+          <div class="cert-units-tip" role="tooltip" id="units-${esc(c.id)}">
+            <p>${esc(c.unitsLabel || "Includes certificates for:")}</p>
+            <ul>${clean(c.units).map((u) => `<li>${esc(u)}</li>`).join("")}</ul>
+          </div>
+        </div>` : ""}
+        ${logoHTML(c.logo, c.issuer)}
         ${c.issuer ? `<p class="cert-issuer">${esc(c.issuer)}</p>` : ""}
         <h3 class="cert-title">${esc(c.title)}</h3>
         ${c.date ? `<p class="cert-date">Issued on ${esc(c.date)}</p>` : ""}
-        ${clean(c.tools).length ? `<div class="tags cert-tags">${clean(c.tools).map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>` : ""}
+        ${clean(c.tools).length || clean(c.skills).length ? `<div class="tags cert-tags">${clean(c.tools).map((t) => `<span class="tag">${esc(t)}</span>`).join("")}${clean(c.skills).map((t) => `<span class="tag tag-skill">${esc(t)}</span>`).join("")}</div>` : ""}
         <div class="cert-foot">
-          ${c.verifyUrl ? ext(c.verifyUrl, "Verify", "btn btn-dark btn-sm") : ""}
-          ${c.credentialId ? `<p class="cert-id">Credential ID: ${esc(c.credentialId)}</p>` : ""}
+          ${c.verifyUrl ? ext(c.verifyUrl, "Verify", "btn btn-dark btn-sm") : c.image ? `<button type="button" class="btn btn-dark btn-sm" data-certimg="${ci}">View</button>` : ""}
+          ${c.credentialId ? credential(c.credentialId) : `<p class="cert-id" aria-hidden="true">&nbsp;</p>`}
         </div>
       </article>`
       )
@@ -426,9 +452,10 @@
     if (i > -1) stack.splice(i, 1);
     if (!stack.length) document.body.classList.remove("is-locked");
     if (el.id === "detail") stopVoice();
+    $$("video[controls]", el).forEach((v) => v.pause());
     const finish = () => {
       el.classList.remove("is-open", "is-closing");
-      if (el.id === "preview") el.innerHTML = "";
+      if (el.id === "preview" || el.id === "certView") el.innerHTML = "";
     };
     if (reduceMotion()) return finish();
     el.classList.add("is-closing");
@@ -441,10 +468,14 @@
   const hasShot = (sh) => sh && (sh.src || (sh.chart && window.Charts && Charts.has(sh.chart)));
   const slidesMarkup = (shots, fallback) =>
     shots.length
-      ? shots.map((sh) => `<figure class="slide">${sh.chart ? `<div class="chart-slide" data-chart="${esc(sh.chart)}"></div>` : media(sh.src, sh.title || "")}</figure>`).join("")
+      ? shots.map((sh) => `<figure class="slide">${
+          sh.chart ? `<div class="chart-slide" data-chart="${esc(sh.chart)}"></div>`
+          : sh.controls && isVideo(sh.src) ? `<video src="${esc(mediaSrc(sh.src))}" controls playsinline preload="metadata"></video>`
+          : media(sh.src, sh.title || "")}</figure>`).join("")
       : `<div class="slide">${fallback}</div>`;
   // draw charts in a slider and replay the one on the current slide
   const playSlide = (root, i) => {
+    if (root) $$("video[controls]", root).forEach((v, k) => { if (!v.closest(".slide") || [...root.querySelectorAll(".slide")].indexOf(v.closest(".slide")) !== i) v.pause(); });
     const slide = root && root.querySelectorAll(".slide")[i];
     const chart = slide && slide.querySelector(".chart-slide");
     if (chart && window.Charts) Charts.play(chart);
@@ -490,6 +521,26 @@
   let detailSlider = null, lbSlider = null;
 
   const INFO_ICON = `<svg class="info-i fill" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10"/><circle class="ii" cx="10" cy="5.9" r="1.45"/><rect class="ii" x="8.7" y="8.4" width="2.6" height="6.8" rx="1.3"/></svg>`;
+
+  /* ---------- certificate picture: view only ---------- */
+  // Deterrent only: no right-click, drag, long-press save or selection. It can't stop screenshots.
+  function openCertImage(i) {
+    const c = D.certificates[i];
+    if (!c || !c.image) return;
+    const el = $("#certView");
+    el.innerHTML = `
+      <div class="backdrop" data-close></div>
+      <div class="cv" role="dialog" aria-modal="true" aria-label="${esc(c.title)} certificate">
+        <div class="lb-bar"><p class="lb-title">${esc(c.title)}</p>${closeBtn}</div>
+        <div class="cv-frame">
+          <img src="${esc(mediaSrc(c.image))}" alt="${esc(c.title)} certificate" draggable="false" />
+          <div class="cv-shield" aria-hidden="true"></div>
+        </div>
+      </div>`;
+    const block = (e) => e.preventDefault();
+    ["contextmenu", "dragstart", "selectstart", "copy"].forEach((ev) => el.addEventListener(ev, block));
+    openOverlay(el);
+  }
 
   /* ---------- voiceover ---------- */
   const voice = new Audio();
@@ -581,7 +632,20 @@
   }
   const closeBtn = `<button class="icon-btn" type="button" data-close aria-label="Close">${ICON.close}</button>`;
 
-  function info(item, root) {
+  // version history list (newest first); long lists fold after 4 entries
+  function versionLog(item) {
+    const list = (item.versions || []).filter((x) => x && (x.v || x.notes));
+    if (!list.length) return "";
+    const row = (x) => `<li><span class="ver-tag">${esc(verText(x.v))}</span><span>${esc(x.notes || "")}</span></li>`;
+    const head = list.slice(0, 4), rest = list.slice(4);
+    return `
+      <div class="chip-group ver-log">
+        <p class="group-label">${esc(item.versionsTitle || "Version history")}</p>
+        <ul class="ver-list">${head.map(row).join("")}</ul>
+        ${rest.length ? `<details class="ver-more"><summary><span class="when-closed">Show ${rest.length} older versions</span><span class="when-open">Hide older versions</span></summary><ul class="ver-list">${rest.map(row).join("")}</ul></details>` : ""}
+      </div>`;
+  }
+  function info(item, root, path = "") {
     if (root === "experience") {
       return `
         <div class="detail-head"><div>
@@ -599,7 +663,8 @@
         ${chipGroup("Skills", item.skills)}
         ${chipGroup("Projects", item.projects, "projects")}
         ${chipGroup("Certificates", item.certificates, "certificates")}
-        ${item.disclaimer ? `<p class="fine">${esc(item.disclaimer).replace(/\n/g, "<br>")}</p>` : ""}`;
+        ${item.disclaimer ? `<p class="fine">${esc(item.disclaimer).replace(/\n/g, "<br>")}</p>` : ""}
+        ${filesHTML(item, path)}`;
     }
     const isProject = root === "projects" || root === "miniProjects";
     return `
@@ -610,6 +675,7 @@
       ${item.description ? `<p class="detail-desc">${esc(item.description)}</p>` : ""}
       ${isProject ? projectButtons(item) : ""}
       ${achievements(item.achievements)}
+      ${versionLog(item)}
       ${chipGroup("Tools", item.tools)}
       ${chipGroup("Skills", item.skills)}
       ${chipGroup(item.experienceLabel || "Experience", item.experience, "experience")}
@@ -630,7 +696,7 @@
       el.innerHTML = `
         <div class="backdrop" data-close></div>
         <div class="detail no-media" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
-          <div class="detail-info">${info(item, root)}</div>
+          <div class="detail-info">${info(item, root, path)}</div>
         </div>`;
       detailSlider = null;
       if (!el.classList.contains("is-open")) openOverlay(el);
@@ -644,7 +710,7 @@
       <div class="detail${root === "projects" || root === "miniProjects" ? " reverse" : ""}" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
         <div class="detail-media">
           ${item.mediaLabel && shots.length ? `<p class="media-label">${esc(item.mediaLabel)}</p>` : ""}
-          <div class="frame slider" id="detailSlider">${sliderFrame(
+          <div class="frame slider${item.verticalMedia ? " is-vertical" : ""}" id="detailSlider">${sliderFrame(
             slidesMarkup(shots, item.cover ? media(item.cover, title) : `<span class="frame-empty">Screenshots coming soon</span>`),
             shots.length ? `<button class="frame-btn" type="button" data-expand aria-label="View bigger">${ICON.expand}</button>` : ""
           )}</div>
@@ -652,7 +718,7 @@
           <div class="shot-info" id="shotInfo"></div>
           ${filesHTML(item, path)}
         </div>
-        <div class="detail-info">${info(item, root)}</div>
+        <div class="detail-info">${info(item, root, path)}</div>
       </div>
       </div>`;
     if (window.Charts) Charts.mount(el);
@@ -818,6 +884,17 @@ html,body{cursor:default!important}`;
     const closer = t.closest("[data-close]");
     if (closer) return closeOverlay(closer.closest(".overlay"));
     if (t.closest("[data-contact]")) return openContact();
+    const ci = t.closest("[data-certimg]");
+    if (ci) return openCertImage(+ci.dataset.certimg);
+    const cm = t.closest(".cid-more");
+    if (cm) {
+      const p = cm.closest(".cert-id");
+      const open = p.classList.toggle("is-open");
+      cm.setAttribute("aria-expanded", String(open));
+      cm.textContent = open ? "Less" : "...";
+      cm.setAttribute("aria-label", open ? "Show shorter credential ID" : "Show full credential ID");
+      return;
+    }
     const vb = t.closest("[data-audio]");
     if (vb) return toggleVoice(vb.dataset.audio);
     const fr = t.closest("[data-file]");

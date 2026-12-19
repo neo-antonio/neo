@@ -60,6 +60,8 @@
     pen: svg('<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>'),
     text: svg('<path d="M4 6h16M4 10h16M4 14h10M4 18h7"/>'),
     arrow: svg('<path d="M5 12h14M13 6l6 6-6 6"/>'),
+    sun: svg('<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/>', 'class="ic-sun"'),
+    moon: svg('<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/>', 'class="ic-moon"'),
   };
   const BTN_ICONS = {
     download: ICON.download,
@@ -97,10 +99,51 @@
       ...(s.links || [])
         .filter((l) => !inHeader || l.header !== false)
         .map((l) => ext(l.url, `${ICON[l.icon] || ""}<span>${esc(l.label)}</span>`, "chip-link")),
+      inHeader ? themeButton() : "",
     ].join("");
   }
+
+  /* ---------- light / dark mode ---------- */
+  // Follows the system setting until the visitor picks one; picking the
+  // same mode as the system goes back to following the system.
+  const THEME_KEY = "portfolio-theme";
+  const sysDark = window.matchMedia ? matchMedia("(prefers-color-scheme: dark)") : { matches: false };
+  const systemTheme = () => (sysDark.matches ? "dark" : "light");
+  const savedTheme = () => { try { const t = localStorage.getItem(THEME_KEY); return t === "light" || t === "dark" ? t : null; } catch (_) { return null; } };
+  const currentTheme = () => (document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light");
+  function themeButton() {
+    return `<button type="button" class="chip-link theme-btn" data-theme-toggle><span class="theme-ic" aria-hidden="true">${ICON.sun}${ICON.moon}</span><span class="theme-lbl"></span></button>`;
+  }
+  const heroSrc = (t) => (t === "dark" && D.site.heroImageNight ? D.site.heroImageNight : D.site.heroImage);
+  function applyTheme(t) {
+    const root = document.documentElement;
+    root.setAttribute("data-theme", t);
+    const meta = $('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", t === "dark" ? "#161614" : "#ebe9e4");
+    const img = $("#hero .hero-art img");
+    const src = heroSrc(t);
+    if (img && src) img.src = mediaSrc(src);
+    const next = t === "dark" ? "light" : "dark";
+    $$("[data-theme-toggle]").forEach((b) => {
+      b.setAttribute("aria-label", `Switch to ${next} mode`);
+      b.title = `Switch to ${next} mode`;
+      $(".theme-lbl", b).textContent = next === "dark" ? "Dark mode" : "Light mode";
+    });
+  }
+  function setTheme(t) {
+    try { if (t === systemTheme()) localStorage.removeItem(THEME_KEY); else localStorage.setItem(THEME_KEY, t); } catch (_) {}
+    const run = () => applyTheme(t);
+    const still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (document.startViewTransition && !still) document.startViewTransition(run);
+    else run();
+  }
+  // system setting changed while the page is open: follow it unless the visitor picked a mode
+  const onSystem = () => { if (!savedTheme()) applyTheme(systemTheme()); };
+  if (sysDark.addEventListener) sysDark.addEventListener("change", onSystem);
+  else if (sysDark.addListener) sysDark.addListener(onSystem);
   function renderHeader() {
     $("#headerLinks").innerHTML = linkChips();
+    if (D.site.name) $("#brandName").textContent = D.site.name;
     $("#mobileMenu").innerHTML = `
       <nav class="mobile-nav">${$$(".nav-pill").map((a) => `<a href="${a.getAttribute("href")}">${a.textContent}</a>`).join("")}</nav>
       <div class="mobile-chips">${linkChips()}</div>`;
@@ -109,13 +152,28 @@
 
   const menuBtn = $("#menuBtn");
   const menu = $("#mobileMenu");
+  // the icon morphs between ☰ and ✕ (CSS); the panel slides in and fades out
+  let menuTimer = 0;
+  const menuOpen = () => !menu.hidden && !menu.classList.contains("is-closing");
   const setMenu = (open) => {
-    menu.hidden = !open;
+    clearTimeout(menuTimer);
     menuBtn.setAttribute("aria-expanded", String(open));
+    menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
     menuBtn.classList.toggle("is-open", open);
+    if (open) {
+      menu.classList.remove("is-closing");
+      menu.hidden = false;
+      return;
+    }
+    if (menu.hidden) return;
+    const still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (still) { menu.hidden = true; return; }
+    menu.classList.add("is-closing");
+    menuTimer = setTimeout(() => { menu.hidden = true; menu.classList.remove("is-closing"); }, 220);
   };
-  menuBtn.addEventListener("click", () => setMenu(menu.hidden));
-  menu.addEventListener("click", (e) => { if (e.target.closest("a, button")) setMenu(false); });
+  menuBtn.addEventListener("click", () => setMenu(!menuOpen()));
+  // the theme button keeps the menu open so you can see the change
+  menu.addEventListener("click", (e) => { if (e.target.closest("a, button:not([data-theme-toggle])")) setMenu(false); });
 
   // highlight the section you're in
   const pills = $$(".nav-pill");
@@ -141,10 +199,10 @@
         <h1 class="hero-title">${esc(s.headline || s.name)}</h1>
         <p class="hero-intro">${esc(s.intro)}</p>
         <div class="hero-actions">
-          <button type="button" class="btn-outline" data-contact>Get in touch</button>
+          <button type="button" class="btn-outline" data-contact>Let's talk</button>
         </div>
       </div>
-      <div class="hero-art" aria-hidden="true">${s.heroImage ? `<img src="${esc(mediaSrc(s.heroImage))}" alt="" />` : ""}</div>`;
+      <div class="hero-art" aria-hidden="true">${s.heroImage ? `<img src="${esc(mediaSrc(heroSrc(currentTheme())))}" alt="" />` : ""}</div>`;
   }
 
   function renderStats() {
@@ -203,7 +261,7 @@
 
   // shorter button names on phones, so buttons fit on one row
   const SHORT_LABELS = { "Install APK": "APK", "Web App": "Web" };
-  function projectButtons(p, inPopup = false) {
+  function projectButtons(p, inPopup = false, extra = "") {
     let btns = (p.buttons || []).filter((b) => b.label || b.url);
     if (inPopup && btns.every((b) => (b.style || "") === "round"))
       // smaller projects: the open link turns into a clear "Try this project" button
@@ -224,7 +282,7 @@
           return `<span class="dl-wrap"><a class="${cls}" href="${esc(href(b.url))}" download ${tip}>${inner}</a>${b.scanUrl ? ext(b.scanUrl, esc(b.scanLabel || "VirusTotal scan"), "scan-link") : ""}</span>`;
         return ext(href(b.url), inner, cls, tip);
       })
-      .join("")}</div>`;
+      .join("")}${extra}</div>`;
   }
 
   const cover = (x) =>
@@ -675,6 +733,28 @@
   const closeBtn = `<button class="icon-btn" type="button" data-close aria-label="Close">${ICON.close}</button>`;
 
   // version history list (newest first); long lists fold after 4 entries
+  const VERSION_SVG = `<svg viewBox="0 0 24 24" class="fill" aria-hidden="true"><path d="M12.93 2.88l7.19 3.8c1.06.56 1.06 2.09 0 2.65l-1.28.67 1.28.67c1.06.57 1.06 2.09 0 2.66l-1.28.67 1.28.67c1.06.56 1.06 2.09 0 2.65l-7.19 3.8c-.58.31-1.28.31-1.87 0l-7.18-3.8c-1.07-.56-1.07-2.09 0-2.65l1.27-.67-1.27-.67c-1.07-.57-1.07-2.09 0-2.66l1.27-.67-1.27-.67c-1.07-.56-1.07-2.09 0-2.65l7.18-3.8c.59-.31 1.29-.31 1.87 0zM16.7 15.13l-3.77 1.99c-.58.31-1.28.31-1.87 0L7.3 15.13 5.65 16 12 19.35 18.35 16l-1.65-.87zm0-4l-3.77 1.99c-.53.28-1.16.31-1.71.08l-.16-.08L7.3 11.13 5.65 12 12 15.35 18.35 12l-1.65-.87zM12 4.65L5.65 8 12 11.35 18.35 8 12 4.65z"/></svg>`;
+  const versionButton = (item, path) =>
+    (item.versions || []).filter((x) => x && (x.v || x.notes)).length > 1
+      ? `<button type="button" class="btn btn-round btn-version" data-versions="${esc(path)}" aria-label="Version history" title="Version history">${VERSION_SVG}</button>`
+      : "";
+  function openVersions(path) {
+    const item = getAt(path);
+    if (!item) return;
+    const list = (item.versions || []).filter((x) => x && (x.v || x.notes));
+    const el = $("#filePop");
+    el.innerHTML = `
+      <div class="backdrop" data-close></div>
+      <div class="contact ver-pop" role="dialog" aria-modal="true" aria-labelledby="verTitle">
+        <div class="detail-head"><div>
+          <p class="detail-kicker">${esc(item.title || "")} ${statusBadge(item)}</p>
+          <h2 class="contact-title" id="verTitle">${esc(item.versionsTitle || "Version history")}</h2>
+        </div>${closeBtn}</div>
+        <ol class="ver-list ver-list-pop">${list.map((x, i) => `<li${i === 0 ? ' class="is-latest"' : ""}><span class="ver-tag">${esc(verText(x.v))}</span><span>${esc(x.notes || "")}</span>${i === 0 ? '<span class="ver-now">Latest</span>' : ""}</li>`).join("")}</ol>
+      </div>`;
+    openOverlay(el);
+  }
+
   function versionLog(item) {
     const list = (item.versions || []).filter((x) => x && (x.v || x.notes));
     if (!list.length) return "";
@@ -705,7 +785,6 @@
           </ol>` : ""}
         </div>${closeBtn}</div>
         ${item.notice && item.notice.text ? `<div class="warn-note"><span class="warn-chip">${ICON.alert || ""}${esc(item.notice.label || "Heads up")}</span><p>${esc(item.notice.text)}</p></div>` : ""}
-        ${item.banner ? `<div class="exp-banner">${media(item.banner, item.company)}</div>` : ""}
         ${item.about ? `<p class="detail-desc exp-about">${esc(item.about)}</p>` : ""}
         ${item.url || (item.legacy && item.legacy.url && !legacyThumb) ? `<div class="actions">${item.url ? ext(item.url, "Visit website", "btn btn-dark") : ""}${
           item.legacy && item.legacy.url && !legacyThumb ? legacyBtn(item, "btn btn-soft") : ""
@@ -726,9 +805,9 @@
         <h2 class="detail-title" id="detailTitle">${esc(item.title)}</h2>
       </div>${closeBtn}</div>
       ${item.description ? `<p class="detail-desc">${esc(item.description)}</p>` : ""}
-      ${root === "miniProjects" ? projectButtons(item, true) : ""}
+      ${root === "miniProjects" ? projectButtons(item, true, versionButton(item, path)) : root === "projects" ? projectButtons(item, false, versionButton(item, path)) : ""}
       ${achievements(item.achievements)}
-      ${root === "projects" ? versionLog(item) : ""}
+
       ${chipGroup("Tools", item.tools)}
       ${chipGroup("Skills", item.skills)}
       ${chipGroup(item.experienceLabel || "Experience", item.experience, "experience")}
@@ -797,7 +876,6 @@
             shots.length ? `<button class="frame-btn" type="button" data-expand aria-label="View bigger">${ICON.expand}</button>` : ""
           )}</div>
           ${slideNav()}
-          ${root === "projects" ? `<div class="media-actions">${projectButtons(item)}</div>` : ""}
           <div class="shot-info" id="shotInfo"></div>
           ${root !== "services" || !shots.length ? filesHTML(item, path) : ""}
         </div>
@@ -986,7 +1064,7 @@ html,body{cursor:default!important}`;
     el.innerHTML = `
       <div class="backdrop" data-close></div>
       <div class="contact" role="dialog" aria-modal="true" aria-labelledby="contactTitle">
-        <div class="detail-head"><h2 class="contact-title" id="contactTitle">Get in touch</h2>${closeBtn}</div>
+        <div class="detail-head"><h2 class="contact-title" id="contactTitle">Let's talk</h2>${closeBtn}</div>
         <p class="contact-sub">Email is the fastest way to reach me.</p>
         ${s.email ? `<div class="email-box"><a href="mailto:${esc(s.email)}">${ICON.mail}<span>${esc(s.email)}</span></a><button type="button" class="icon-btn" id="copyEmail" aria-label="Copy email address" title="Copy">${ICON.copy}</button></div>` : ""}
         ${downloads ? `<div class="cv-btns">${downloads}</div>` : ""}
@@ -1011,6 +1089,9 @@ html,body{cursor:default!important}`;
     const closer = t.closest("[data-close]");
     if (closer) return closeOverlay(closer.closest(".overlay"));
     if (t.closest("[data-contact]")) return openContact();
+    if (t.closest("[data-theme-toggle]")) return setTheme(currentTheme() === "dark" ? "light" : "dark");
+    const vb2 = t.closest("[data-versions]");
+    if (vb2) return openVersions(vb2.dataset.versions);
     const ci = t.closest("[data-certimg]");
     if (ci) return openCertImage(+ci.dataset.certimg);
     const cm = t.closest(".cid-more");
@@ -1054,7 +1135,14 @@ html,body{cursor:default!important}`;
   renderProjects();
   renderExperience();
   renderCertificates();
+  applyTheme(currentTheme());
   $$(".carousel").forEach(wireCarousel);
+
+  // load the other hero picture in the background, so switching modes is instant
+  window.addEventListener("load", () => {
+    const other = heroSrc(currentTheme() === "dark" ? "light" : "dark");
+    if (other) setTimeout(() => { new Image().src = mediaSrc(other); }, 1200);
+  });
 
   /* ---------- simple animations: fade things up as they come into view ---------- */
   const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;

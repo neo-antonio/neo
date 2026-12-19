@@ -11,6 +11,7 @@ window.SITE_DATA = {
     "headline": "Neo Antonio",
     "intro": "I help grow and sustain your brand with user acquisition, customer lifecycle management, and performance marketing powered by martech and automations.",
     "heroImage": "assets/onigiri_office.jpeg",
+    "heroImageNight": "assets/onigiri_office_night.jpeg",
     "logo": "assets/icons/onigiri-logo.png",
     "links": [
       {
@@ -867,7 +868,7 @@ window.SITE_DATA = {
         "src": "https://www.google.com/s2/favicons?domain=hubspot.com&sz=128",
         "zoom": 1,
         "x": 0,
-        "y": 7
+        "y": 0
       },
       "tools": [
         "HubSpot"
@@ -897,7 +898,7 @@ window.SITE_DATA = {
         "src": "https://www.google.com/s2/favicons?domain=hubspot.com&sz=128",
         "zoom": 1,
         "x": 0,
-        "y": 7
+        "y": 0
       },
       "skills": [
         "Social Media Marketing",
@@ -920,7 +921,7 @@ window.SITE_DATA = {
         "src": "https://www.google.com/s2/favicons?domain=hubspot.com&sz=128",
         "zoom": 1,
         "x": 0,
-        "y": 7
+        "y": 0
       },
       "skills": [
         "Inbound Sales",
@@ -1445,7 +1446,16 @@ window.SITE_DATA = {
         "summary": "Meal planner, grocery list, pantry tracker and salary planner in one app.",
         "description": "Meal planner, grocery list, pantry tracker and salary planner in one app.",
         "cover": "",
-        "screenshots": [],
+        "screenshots": [
+          {
+            "src": "assets/project/stashimo.png",
+            "title": "",
+            "caption": "",
+            "disclaimer": "",
+            "projects": [],
+            "brands": []
+          }
+        ],
         "achievements": [],
         "tools": [
           "JavaScript",
@@ -1480,7 +1490,32 @@ window.SITE_DATA = {
         "summary": "A web page for filtering ad data in CSV and Excel files, with a database saved on your device.",
         "description": "A web page for filtering ad data in CSV and Excel files, with a database saved on your device.",
         "cover": "",
-        "screenshots": [],
+        "screenshots": [
+          {
+            "src": "assets/project/niktin 1.png",
+            "title": "",
+            "caption": "",
+            "disclaimer": "",
+            "projects": [],
+            "brands": []
+          },
+          {
+            "src": "assets/project/niktin 2.png",
+            "title": "",
+            "caption": "",
+            "disclaimer": "",
+            "projects": [],
+            "brands": []
+          },
+          {
+            "src": "assets/project/niktin 3.png",
+            "title": "",
+            "caption": "",
+            "disclaimer": "",
+            "projects": [],
+            "brands": []
+          }
+        ],
         "achievements": [],
         "tools": [
           "JavaScript",
@@ -1515,7 +1550,16 @@ window.SITE_DATA = {
         "summary": "A custom desktop browser start page for quick access to shortcuts and files.",
         "description": "A custom desktop browser start page for quick access to shortcuts and files.",
         "cover": "",
-        "screenshots": [],
+        "screenshots": [
+          {
+            "src": "assets/project/startpage.png",
+            "title": "",
+            "caption": "",
+            "disclaimer": "",
+            "projects": [],
+            "brands": []
+          }
+        ],
         "achievements": [],
         "tools": [
           "JavaScript",
@@ -1550,7 +1594,16 @@ window.SITE_DATA = {
         "summary": "Build and track habits RPG-style, with quests and a rewards system.",
         "description": "Build and track habits RPG-style, with quests and a rewards system.",
         "cover": "",
-        "screenshots": [],
+        "screenshots": [
+          {
+            "src": "assets/project/questbits.png",
+            "title": "",
+            "caption": "",
+            "disclaimer": "",
+            "projects": [],
+            "brands": []
+          }
+        ],
         "achievements": [],
         "tools": [
           "JavaScript",
@@ -1585,7 +1638,16 @@ window.SITE_DATA = {
         "summary": "A simple finance tracker with lend and borrow tracking.",
         "description": "A simple finance tracker with lend and borrow tracking.",
         "cover": "",
-        "screenshots": [],
+        "screenshots": [
+          {
+            "src": "assets/project/wermny.png",
+            "title": "",
+            "caption": "",
+            "disclaimer": "",
+            "projects": [],
+            "brands": []
+          }
+        ],
         "achievements": [],
         "tools": [
           "JavaScript",
@@ -1620,7 +1682,16 @@ window.SITE_DATA = {
         "summary": "A cute job application tracker that shows which applications you are most likely to land.",
         "description": "A cute job application tracker that shows which applications you are most likely to land.",
         "cover": "",
-        "screenshots": [],
+        "screenshots": [
+          {
+            "src": "assets/project/jobmiw.png",
+            "title": "",
+            "caption": "",
+            "disclaimer": "",
+            "projects": [],
+            "brands": []
+          }
+        ],
         "achievements": [],
         "tools": [
           "JavaScript",
